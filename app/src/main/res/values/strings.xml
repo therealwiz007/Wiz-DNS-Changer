@@ -1,0 +1,250 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">Wiz DNS</string>
+
+    <!-- Purposes and providers (provider names are brands: not translated) -->
+    <string name="purpose_general">General</string>
+    <string name="purpose_security">Security</string>
+    <string name="purpose_filtering">Ad &amp; tracker filtering</string>
+    <string name="purpose_family">Family filtering</string>
+    <string name="desc_cloudflare">Fast, general-purpose DNS resolution.</string>
+    <string name="desc_google">Reliable public DNS from Google.</string>
+    <string name="desc_quad9">Helps block known malicious domains.</string>
+    <string name="desc_adguard">DNS-level filtering for supported ads and trackers.</string>
+    <string name="desc_cleanbrowsing">Family-focused filtering for supported adult and unsafe domains.</string>
+
+    <!-- Profiles -->
+    <string name="profile_standard">Standard</string>
+    <string name="profile_security">Security</string>
+    <string name="profile_filtering">Ad &amp; Tracker Filtering</string>
+    <string name="profile_family">Family Protection</string>
+    <string name="profile_standard_blurb">Recommended for everyday use.</string>
+    <string name="profile_security_blurb">Helps block known malicious domains.</string>
+    <string name="profile_filtering_blurb">DNS-level filtering for supported ad and tracking domains.</string>
+    <string name="profile_family_blurb">Family-oriented domain filtering.</string>
+
+    <!-- Network types -->
+    <string name="net_wifi" translatable="false">Wi-Fi</string>
+    <string name="net_mobile">Mobile</string>
+    <string name="net_ethernet">Ethernet</string>
+    <string name="net_other">Other</string>
+    <string name="net_none">No network</string>
+
+    <!-- Errors -->
+    <string name="err_permission">VPN permission needed</string>
+    <string name="err_unavailable">Provider unavailable</string>
+    <string name="err_tls">Secure connection failed</string>
+    <string name="err_timeout">DNS is taking too long</string>
+    <string name="err_no_internet">No internet connection</string>
+    <string name="err_invalid">Invalid DNS response</string>
+    <string name="err_interrupted">Connection interrupted</string>
+    <string name="err_revoked">Wiz DNS was turned off</string>
+    <string name="err_unsupported">Not supported on this device</string>
+    <string name="err_generic">Something went wrong</string>
+    <string name="hint_permission">Tap Connect and choose OK in Android\'s VPN request. Wiz DNS uses it only for DNS.</string>
+    <string name="hint_unavailable">This provider can\'t be reached from your network. Try another provider.</string>
+    <string name="hint_tls">The encrypted connection couldn\'t be verified. Your network may block or intercept encrypted DNS. Try another provider or network.</string>
+    <string name="hint_timeout">The provider didn\'t answer in time. Check your signal or try another provider.</string>
+    <string name="hint_no_internet">Connect to Wi-Fi or mobile data. Wiz DNS reconnects by itself when the network is back.</string>
+    <string name="hint_invalid">The provider sent an answer that couldn\'t be used. Try again or pick another provider.</string>
+    <string name="hint_interrupted">The connection dropped. Reconnect Wiz DNS.</string>
+    <string name="hint_revoked">Another VPN started, or VPN permission was removed. Tap Connect to turn it back on.</string>
+    <string name="hint_unsupported">This configuration isn\'t supported here. Try the Private DNS option instead.</string>
+    <string name="hint_generic">Try again, or pick another provider.</string>
+
+    <!-- Common -->
+    <string name="back">Back</string>
+    <string name="settings">Settings</string>
+    <string name="change_provider">Change provider</string>
+    <string name="ms" translatable="false">%1$d ms</string>
+    <string name="copy">Copy</string>
+    <string name="cd_connect">Connect Wiz DNS</string>
+    <string name="cd_disconnect">Disconnect Wiz DNS</string>
+
+    <!-- Tabs -->
+    <string name="tab_home">Home</string>
+    <string name="tab_providers">Providers</string>
+    <string name="tab_speed">Speed Test</string>
+    <string name="tab_settings">Settings</string>
+
+    <!-- Home -->
+    <string name="brand_wiz" translatable="false">"Wiz "</string>
+    <string name="brand_rest" translatable="false">DNS Changer</string>
+    <string name="state_protected">Protected</string>
+    <string name="state_connecting">Connecting</string>
+    <string name="state_waiting">Waiting for network</string>
+    <string name="state_reconnecting">Reconnecting</string>
+    <string name="state_not_responding">DNS not responding</string>
+    <string name="state_failed">Connection failed</string>
+    <string name="state_not_protected">Not protected</string>
+    <string name="sub_connecting">Setting up encrypted DNS with %1$s</string>
+    <string name="sub_waiting">Wiz DNS will reconnect when the network is back</string>
+    <string name="sub_reconnecting">Network changed. Re-checking %1$s</string>
+    <string name="sub_not_responding">%1$s isn\'t answering right now</string>
+    <string name="sub_failed">Tap the button to try again</string>
+    <string name="sub_off">Tap to turn on encrypted DNS</string>
+    <string name="sub_connected">Encrypted DNS via %1$s · %2$s</string>
+    <string name="private_dns_on">Android Private DNS is on</string>
+    <string name="private_dns_on_body">Private DNS with a hostname overrides any VPN\'s DNS. Turn it to Automatic or Off in Android settings for Wiz DNS to take effect.</string>
+    <string name="private_dns_how">How to change it</string>
+    <string name="try_another">Try another provider</string>
+    <string name="dns_health">DNS Health</string>
+    <string name="stat_response">Response</string>
+    <string name="stat_network">Network</string>
+    <string name="stat_protocol">Protocol</string>
+    <string name="quick_profile">Quick profile</string>
+    <string name="row_health_sub">Check resolution, speed and connectivity</string>
+    <string name="row_private">Private DNS (no VPN)</string>
+    <string name="row_private_sub">Use Android\'s built-in encrypted DNS instead</string>
+
+    <!-- Providers -->
+    <string name="providers_title">DNS Providers</string>
+    <string name="providers_sub">Five trusted providers. All use encrypted DNS-over-HTTPS.</string>
+    <string name="profiles">Profiles</string>
+    <string name="providers">Providers</string>
+    <string name="connected">Connected</string>
+    <string name="switching">Switching…</string>
+    <string name="providers_privacy">DNS queries are answered by the provider you choose, under that provider\'s own privacy policy. Wiz DNS doesn\'t see, store or send your browsing history anywhere.</string>
+
+    <!-- Speed test -->
+    <string name="speed_title">Find Fastest DNS</string>
+    <string name="speed_sub">Measures real encrypted lookups from your network right now.</string>
+    <string name="speed_disclaimer">DNS response time measures domain lookup performance. It does not measure overall internet speed or guarantee lower gaming ping.</string>
+    <string name="speed_stays_on">Your Wiz DNS connection stays on during the test.</string>
+    <string name="speed_testing">Testing…</string>
+    <string name="speed_again">Test again</string>
+    <string name="speed_start">Start test</string>
+    <string name="speed_fastest">Fastest on this network</string>
+    <string name="speed_use">Use %1$s</string>
+    <string name="speed_already">You\'re already using it.</string>
+    <string name="speed_ranked">Ranked by median response</string>
+    <string name="speed_waiting">Waiting</string>
+    <string name="speed_not_tested">Not tested</string>
+    <string name="speed_answered">%1$d/%2$d answered</string>
+    <string name="speed_unavailable">Unavailable</string>
+    <string name="speed_unavailable_reason">Unavailable · %1$s</string>
+    <string name="in_use">In use</string>
+    <string name="use">Use</string>
+
+    <!-- Settings -->
+    <string name="appearance">Appearance</string>
+    <string name="theme_system">System</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="connection">Connection</string>
+    <string name="auto_connect">Auto-connect</string>
+    <string name="auto_connect_sub">Connect when you open the app</string>
+    <string name="start_after_restart">Start after restart</string>
+    <string name="start_after_restart_sub">Use Android\'s Always-on VPN for Wiz DNS</string>
+    <string name="remember_profile">Remember profile</string>
+    <string name="remember_profile_sub">Keep the last profile you picked</string>
+    <string name="conn_notification">Connection notification</string>
+    <string name="conn_notification_sub">Shown while Wiz DNS is on (required by Android)</string>
+    <string name="qs_tile">Quick Settings tile</string>
+    <string name="qs_tile_sub_add">Add the Wiz DNS tile</string>
+    <string name="qs_tile_sub_manual">Edit Quick Settings and drag in Wiz DNS</string>
+    <string name="tile_added">Tile added</string>
+    <string name="tile_already">The tile is already in Quick Settings</string>
+    <string name="tile_manual">Swipe down twice, tap the pencil (Edit), then drag Wiz DNS into your tiles.</string>
+    <string name="tools">Tools</string>
+    <string name="private_assistant">Private DNS Assistant</string>
+    <string name="about">About</string>
+    <string name="privacy_policy">Privacy policy</string>
+    <string name="privacy_options">Privacy options</string>
+    <string name="rate">Rate Wiz DNS</string>
+    <string name="share_app">Share app</string>
+    <string name="share_text">Wiz DNS Changer: encrypted DNS in one tap. %1$s</string>
+    <string name="about_wiz">About Wiz DNS</string>
+    <string name="version">Version %1$s (%2$d)</string>
+
+    <!-- Health -->
+    <string name="h_connection">DNS connection</string>
+    <string name="h_resolver">Resolver</string>
+    <string name="h_resolution">DNS resolution</string>
+    <string name="h_response">Response time</string>
+    <string name="h_reach">Resolver reachability</string>
+    <string name="h_internet">Internet connectivity</string>
+    <string name="h_network">Network type</string>
+    <string name="h_off">Off</string>
+    <string name="h_failed">Failed</string>
+    <string name="h_resolver_off">Your network\'s DNS (Wiz DNS is off)</string>
+    <string name="h_working">Working</string>
+    <string name="h_not_working">Not working</string>
+    <string name="h_reachable">%1$s reachable · %2$d ms</string>
+    <string name="h_unreachable" translatable="false">%1$s: %2$s</string>
+    <string name="h_available">Available</string>
+    <string name="h_not_available">Not available</string>
+    <string name="h_private_title">Private DNS is set to %1$s</string>
+    <string name="h_private_body">Android uses this hostname for DNS and it takes priority over Wiz DNS. Set Private DNS to Automatic or Off to use Wiz DNS.</string>
+    <string name="h_try">Try this</string>
+    <string name="h_tip1">Try another provider.</string>
+    <string name="h_tip2">Check that Wi-Fi or mobile data has internet.</string>
+    <string name="h_tip3">Disconnect Wiz DNS and test your network on its own.</string>
+    <string name="h_tip4">Reconnect Wiz DNS.</string>
+    <string name="disconnect">Disconnect</string>
+    <string name="connect">Connect</string>
+    <string name="h_checking">Checking…</string>
+    <string name="h_run_again">Run again</string>
+    <string name="h_footer">All values are measured on your phone just now. Nothing is estimated.</string>
+
+    <!-- Private DNS -->
+    <string name="pd_intro">Android 9 and newer have built-in encrypted DNS called Private DNS (DNS-over-TLS). You set it once in Android settings and it works without a VPN. Wiz DNS can\'t change this setting for you; you apply it yourself.</string>
+    <string name="pd_hostname_for">Hostname for %1$s</string>
+    <string name="pd_open_settings">Open settings</string>
+    <string name="pd_how">How to set it up</string>
+    <string name="pd_step1">Tap Copy above.</string>
+    <string name="pd_step2">Tap Open settings. Find Private DNS (often under Network &amp; internet, Connections &gt; More connection settings, or Wi-Fi &amp; network).</string>
+    <string name="pd_step3">Choose \"Private DNS provider hostname\".</string>
+    <string name="pd_step4">Long-press the field, paste, and tap Save.</string>
+    <string name="pd_one_or_other">Use one or the other</string>
+    <string name="pd_one_or_other_body">Private DNS with a hostname overrides Wiz DNS\'s VPN mode. Disconnect Wiz DNS if you switch to Private DNS.</string>
+    <string name="pd_others">Other providers</string>
+    <string name="pd_undo">To undo it, set Private DNS back to Automatic.</string>
+    <string name="pd_copied">Copied %1$s</string>
+    <string name="pd_clip_label">Private DNS hostname</string>
+
+    <!-- About -->
+    <string name="about_by">by Wiz Labs · version %1$s</string>
+    <string name="about_how_t">How it works</string>
+    <string name="about_how_b">Wiz DNS uses Android\'s VPN feature only to catch DNS lookups (the step that turns a name like example.com into an address). Each lookup is sent, encrypted with DNS-over-HTTPS, to the provider you chose. Your other traffic is not routed through Wiz DNS.</string>
+    <string name="about_not_t">What it does not do</string>
+    <string name="about_not_b">It doesn\'t hide your IP address, make you anonymous, or speed up downloads. Ad and family filtering work only for domains the provider filters.</string>
+    <string name="about_data_t">Your data</string>
+    <string name="about_data_b">No account. No DNS history. Wiz DNS never stores or sends the names you look up; only your chosen provider sees them, under its own privacy policy.</string>
+    <string name="about_provider_policies">Provider privacy policies</string>
+
+    <!-- Onboarding -->
+    <string name="onb1_title">One tap to faster, safer, cleaner DNS.</string>
+    <string name="onb1_body">Encrypted DNS from five trusted providers: Cloudflare, Google, Quad9, AdGuard and CleanBrowsing. Results depend on your network.</string>
+    <string name="onb2_title">How it works</string>
+    <string name="onb2_p1">Android will ask to allow a VPN connection. Wiz DNS uses it only for DNS lookups.</string>
+    <string name="onb2_p2">Your other traffic goes through your normal network, untouched.</string>
+    <string name="onb2_p3">Lookups are encrypted (DNS-over-HTTPS) and go only to the provider you pick.</string>
+    <string name="onb2_p4">No account and no browsing history, ever.</string>
+    <string name="onb3_title">Pick a starting profile</string>
+    <string name="onb3_sub">You can change it any time.</string>
+    <string name="next">Next</string>
+    <string name="get_started">Get started</string>
+
+    <!-- Consent dialog -->
+    <string name="consent_title">Allow the DNS connection</string>
+    <string name="consent_body">Android will ask you to allow a VPN connection. Wiz DNS uses it only to send your DNS lookups, encrypted, to %1$s. Your other traffic is not routed through it, and nothing is stored.</string>
+    <string name="consent_continue">Continue</string>
+    <string name="not_now">Not now</string>
+
+    <!-- Notification + tile -->
+    <string name="channel_name">DNS connection</string>
+    <string name="channel_desc">Shows while Wiz DNS is active</string>
+    <string name="n_title" translatable="false">Wiz DNS · %1$s</string>
+    <string name="n_connected">Encrypted DNS active · DNS-over-HTTPS</string>
+    <string name="n_connecting">Connecting…</string>
+    <string name="n_waiting">Waiting for network…</string>
+    <string name="n_reconnecting">Reconnecting…</string>
+    <string name="n_failed">DNS not responding. Tap to fix.</string>
+    <string name="n_disconnected">Disconnected</string>
+    <string name="tile_label" translatable="false">Wiz DNS</string>
+    <string name="tile_on">On</string>
+    <string name="tile_off">Off</string>
+    <string name="tile_not_responding">Not responding</string>
+    <string name="update_restart_note">Wiz DNS reconnects after the restart if it was on.</string>
+</resources>

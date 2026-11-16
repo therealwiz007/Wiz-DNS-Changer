@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 11 and lower: back up only the user's settings (provider, theme, toggles). -->
+<full-backup-content>
+    <include domain="file" path="datastore/wiz_dns_settings.preferences_pb" />
+</full-backup-content>

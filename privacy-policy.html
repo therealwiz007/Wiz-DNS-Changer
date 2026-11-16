@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wiz DNS Changer – Privacy Policy</title>
+<style>
+:root{--bg:#F4F5F7;--card:#fff;--text:#0B0D10;--muted:#5F6774;--accent:#8F6A00}
+@media (prefers-color-scheme:dark){:root{--bg:#0B0D10;--card:#14171C;--text:#F4F5F7;--muted:#8B93A1;--accent:#FFC400}}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 system-ui,-apple-system,Roboto,sans-serif}
+main{max-width:720px;margin:0 auto;padding:20px 18px 40px}h1{font-size:24px;margin:.2em 0}h2{font-size:17px;margin:1.6em 0 .4em;color:var(--accent)}
+p,li{color:var(--text)}.muted{color:var(--muted)}a{color:var(--accent)}
+</style></head><body><main>
+<h1>Privacy Policy</h1>
+<p class="muted">Wiz DNS Changer by Wiz Labs · Effective 16 November 2026</p>
+
+<h2>Summary</h2>
+<p>Wiz DNS Changer has no accounts, keeps no DNS history and never sends the names you look up to Wiz Labs. Your DNS lookups go only to the DNS provider you choose.</p>
+
+<h2>How the app works</h2>
+<p>The app uses Android's VPN feature (VpnService) to receive the phone's DNS lookups only. The VPN routes nothing but two private virtual DNS addresses, so your other internet traffic does not pass through the app. Each lookup is forwarded, encrypted with DNS-over-HTTPS, to the provider you selected (Cloudflare, Google Public DNS, Quad9, AdGuard DNS or CleanBrowsing) and the answer is returned to your phone.</p>
+
+<h2>What we collect</h2>
+<ul>
+<li><b>DNS lookups:</b> processed in memory to forward them, then discarded. Never stored, logged, analysed, or sent to Wiz Labs or anyone other than your chosen provider.</li>
+<li><b>Settings:</b> your chosen provider, profile, theme and toggles are stored on your phone only (and may be included in your own Android backup).</li>
+<li><b>Measurements:</b> speed-test and DNS Health results (response times, counts) are calculated on your phone and kept in memory only. They contain no domain names you visited.</li>
+</ul>
+
+<h2>DNS providers</h2>
+<p>The provider you select receives your DNS lookups and your IP address, like any DNS resolver, and handles them under its own privacy policy:
+<a href="https://developers.cloudflare.com/1.1.1.1/privacy/public-dns-resolver/">Cloudflare</a>,
+<a href="https://developers.google.com/speed/public-dns/privacy">Google Public DNS</a>,
+<a href="https://quad9.net/privacy/policy/">Quad9</a>,
+<a href="https://adguard-dns.io/en/privacy.html">AdGuard DNS</a>,
+<a href="https://cleanbrowsing.org/privacy">CleanBrowsing</a>.
+Filtering (security, ads and trackers, family) is performed by the provider and covers only the domains it filters.</p>
+
+<h2>Google Play components</h2>
+<p>The app uses Google Play In-App Updates and In-App Review, which communicate with Google Play under <a href="https://policies.google.com/privacy">Google's Privacy Policy</a>. This version contains no ads; an ad SDK is included but switched off and makes no requests. If ads are introduced in a later version, this policy will be updated first and you will be asked for consent where the law requires it.</p>
+
+<h2>What the app does not do</h2>
+<p>It does not hide your IP address, make you anonymous, or route or inspect your non-DNS traffic. It does not use location, contacts, storage, SMS or call logs.</p>
+
+<h2>Children</h2>
+<p>The app does not knowingly collect personal information from anyone, including children.</p>
+
+<h2>Contact</h2>
+<p>Questions: open an issue on the app's GitHub page or use the developer contact on Google Play.</p>
+</main></body></html>
