@@ -97,9 +97,12 @@ class DohClient(
                         if (it.code != 200) throw DohException(DnsError.PROVIDER_UNAVAILABLE)
                         val type = it.header("Content-Type").orEmpty()
                         if (!type.startsWith("application/dns-message")) throw DohException(DnsError.INVALID_RESPONSE)
-                        val b = it.body?.bytes() ?: throw DohException(DnsError.INVALID_RESPONSE)
-                        if (b.size > 65535) throw DohException(DnsError.INVALID_RESPONSE)
-                        b
+                        val body = it.body ?: throw DohException(DnsError.INVALID_RESPONSE)
+                        if (body.contentLength() > MAX_MESSAGE) throw DohException(DnsError.INVALID_RESPONSE)
+                        // Bounded read: a hostile (e.g. custom) server can't stream an endless body into memory.
+                        val source = body.source()
+                        if (source.request(MAX_MESSAGE + 1L)) throw DohException(DnsError.INVALID_RESPONSE)
+                        source.buffer.readByteArray()
                     }
                     if (cont.isActive) result.fold({ b -> cont.resume(b) }, { e -> cont.resumeWithException(if (e is IOException) classify(e) else DohException(DnsError.INVALID_RESPONSE, e)) })
                 }
@@ -123,6 +126,7 @@ class DohClient(
 
     companion object {
         private val DNS_MESSAGE = "application/dns-message".toMediaType()
+        private const val MAX_MESSAGE = 65535L
 
         fun classify(e: Throwable): DohException = when (e) {
             is DohException -> e

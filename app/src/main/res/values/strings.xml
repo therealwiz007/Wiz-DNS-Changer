@@ -99,7 +99,7 @@
 
     <!-- Providers -->
     <string name="providers_title">DNS Providers</string>
-    <string name="providers_sub">Five trusted providers. All use encrypted DNS-over-HTTPS.</string>
+    <string name="providers_sub">Trusted providers, or add your own. All use encrypted DNS-over-HTTPS.</string>
     <string name="profiles">Profiles</string>
     <string name="providers">Providers</string>
     <string name="connected">Connected</string>
@@ -247,4 +247,33 @@
     <string name="tile_off">Off</string>
     <string name="tile_not_responding">Not responding</string>
     <string name="update_restart_note">Wiz DNS reconnects after the restart if it was on.</string>
+
+    <!-- 1.1.0: custom DNS, pause, session stats, widget -->
+    <string name="desc_custom">Your own encrypted DNS-over-HTTPS server.</string>
+    <string name="custom_title">Custom DNS</string>
+    <string name="custom_sub">Add your own DNS-over-HTTPS address. It must start with https:// and is tested before it is saved. There is no unencrypted fallback.</string>
+    <string name="custom_testing">Testing the server…</string>
+    <string name="custom_invalid">Enter a valid https:// address.</string>
+    <string name="custom_failed">Not saved: %1$s</string>
+    <string name="custom_saved">Saved and selected.</string>
+    <string name="custom_test_save">Test and save</string>
+    <string name="custom_remove">Remove</string>
+    <string name="state_paused">Paused</string>
+    <string name="sub_paused">Back on in %1$s</string>
+    <string name="n_paused">Paused until %1$s</string>
+    <string name="tile_paused">Paused</string>
+    <string name="resume">Resume</string>
+    <string name="resume_now">Resume now</string>
+    <string name="pause_for">Pause for</string>
+    <string name="pause_min">%1$d min</string>
+    <string name="pause_hour">1 hour</string>
+    <string name="pause_15">Pause 15 min</string>
+    <string name="session_title">This session</string>
+    <string name="stat_answered">Answered</string>
+    <string name="stat_failed">Failed</string>
+    <string name="stat_success">Success</string>
+    <string name="session_spark">Response time, last lookups</string>
+    <string name="widget_desc">Turn encrypted DNS on or off from the home screen.</string>
+    <string name="widget_tap_on">Tap to protect</string>
+    <string name="widget_tap_resume">Tap to resume</string>
 </resources>

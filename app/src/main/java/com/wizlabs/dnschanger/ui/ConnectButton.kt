@@ -62,13 +62,14 @@ fun ConnectButton(phase: Phase, tunnelUp: Boolean, onClick: () -> Unit, modifier
     val target = when {
         phase == Phase.CONNECTED -> p.good
         phase == Phase.FAILED -> p.bad
+        phase == Phase.PAUSED -> p.accent
         busy -> p.accent
         else -> p.muted
     }
     val ring by animateColorAsState(target, tween(450), label = "ring")
     val glow by animateFloatAsState(if (phase == Phase.CONNECTED) 1f else if (busy) 0.5f else 0f, tween(700), label = "glow")
 
-    val cd = androidx.compose.ui.res.stringResource(if (tunnelUp || busy) com.wizlabs.dnschanger.R.string.cd_disconnect else com.wizlabs.dnschanger.R.string.cd_connect)
+    val cd = androidx.compose.ui.res.stringResource(if (phase == Phase.PAUSED) com.wizlabs.dnschanger.R.string.resume else if (tunnelUp || busy) com.wizlabs.dnschanger.R.string.cd_disconnect else com.wizlabs.dnschanger.R.string.cd_connect)
     val source = remember { MutableInteractionSource() }
     val pressed by source.collectIsPressedAsState()
     val press by animateFloatAsState(if (pressed) 0.94f else 1f, spring(dampingRatio = 0.5f, stiffness = 700f), label = "press")

@@ -31,8 +31,10 @@ data class DnsProvider(
     val dohHost: String get() = dohUrl.substringAfter("://").substringBefore('/')
 }
 
-/** The five built-in providers. The list is fixed by design: no custom or extra providers. */
+/** The five built-in providers, plus at most one user-defined provider (id [CUSTOM_ID], see [CustomDns]). */
 object Providers {
+    const val CUSTOM_ID = "custom"
+
     val CLOUDFLARE = DnsProvider(
         id = "cloudflare", name = "Cloudflare", purpose = Purpose.GENERAL,
         description = R.string.desc_cloudflare,
@@ -71,10 +73,15 @@ object Providers {
 
     val all: List<DnsProvider> = listOf(CLOUDFLARE, GOOGLE, QUAD9, ADGUARD, CLEANBROWSING)
 
-    fun byId(id: String?): DnsProvider = all.firstOrNull { it.id == id } ?: CLOUDFLARE
+    /** Built-in provider by id, or [custom] when the id is [CUSTOM_ID] and a custom provider is saved. */
+    fun byId(id: String?, custom: DnsProvider? = null): DnsProvider =
+        if (id == CUSTOM_ID && custom != null) custom else all.firstOrNull { it.id == id } ?: CLOUDFLARE
+
+    /** Built-ins followed by the custom provider, when there is one. */
+    fun withCustom(custom: DnsProvider?): List<DnsProvider> = all + listOfNotNull(custom)
 }
 
-/** Usage profiles: shortcuts that pick one of the five providers. They never add a provider. */
+/** Usage profiles: shortcuts that pick one of the five providers. They only pick a built-in provider. */
 enum class Profile(@StringRes val title: Int, @StringRes val blurb: Int, val provider: DnsProvider) {
     STANDARD(R.string.profile_standard, R.string.profile_standard_blurb, Providers.CLOUDFLARE),
     SECURITY(R.string.profile_security, R.string.profile_security_blurb, Providers.QUAD9),

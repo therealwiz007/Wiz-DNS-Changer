@@ -67,6 +67,8 @@ fun HomeScreen(
     onOpenSettings: () -> Unit,
     onOpenHealth: () -> Unit,
     onOpenPrivateDns: () -> Unit,
+    onPause: (Int) -> Unit,
+    onResume: () -> Unit,
 ) {
     val p = LocalPal.current
     val provider = status.provider?.takeIf { status.tunnelUp || status.phase != Phase.DISCONNECTED } ?: prefs.provider
@@ -103,6 +105,10 @@ fun HomeScreen(
 
         SubStatus(status, provider.name)
 
+        AnimatedVisibility(status.phase == Phase.PAUSED || (status.phase == Phase.CONNECTED && status.pauseAllowed), enter = expandVertically() + fadeIn(), exit = shrinkVertically() + fadeOut()) {
+            PauseRow(status, onResume, onPause, Modifier.padding(top = 14.dp))
+        }
+
         AnimatedVisibility(status.privateDnsOverride && status.tunnelUp, enter = expandVertically() + fadeIn(), exit = shrinkVertically() + fadeOut()) {
             Notice(
                 stringResource(R.string.private_dns_on),
@@ -122,7 +128,7 @@ fun HomeScreen(
         }
 
         Gap(16.dp)
-        WizCard(onClick = onOpenProviders) {
+        WizCard(Modifier.enterRise(1), onClick = onOpenProviders) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 ProviderBadge(provider.name, selected = true)
                 Spacer(Modifier.width(14.dp))
@@ -139,14 +145,18 @@ fun HomeScreen(
         }
 
         Gap(12.dp)
-        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+        Row(Modifier.enterRise(2), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             val ms = status.medianLatencyMs ?: status.testLatencyMs
             StatTile(
                 stringResource(R.string.stat_response), if (status.phase == Phase.CONNECTED && ms != null) stringResource(R.string.ms, ms.toInt()) else "—", Modifier.weight(1f),
-                valueColor = if (status.phase == Phase.CONNECTED && ms != null) p.good else p.text,
+                valueColor = if (status.phase == Phase.CONNECTED && ms != null) p.good else p.text, rolling = true,
             )
             StatTile(stringResource(R.string.stat_network), if (status.tunnelUp) stringResource(status.net.label) else "—", Modifier.weight(1f))
             StatTile(stringResource(R.string.stat_protocol), if (status.tunnelUp) "DoH" else "—", Modifier.weight(1f))
+        }
+
+        AnimatedVisibility(status.tunnelUp && status.answered + status.failed > 0, enter = expandVertically() + fadeIn(), exit = shrinkVertically() + fadeOut()) {
+            Column { Gap(12.dp); SessionStatsCard(status) }
         }
 
         SectionLabel(stringResource(R.string.quick_profile))
@@ -158,7 +168,7 @@ fun HomeScreen(
         }
 
         Gap(16.dp)
-        WizCard(padding = androidx.compose.foundation.layout.PaddingValues(0.dp)) {
+        WizCard(Modifier.enterRise(3), padding = androidx.compose.foundation.layout.PaddingValues(0.dp)) {
             NavRow(stringResource(R.string.dns_health), stringResource(R.string.row_health_sub), onClick = onOpenHealth)
             RowDivider()
             NavRow(stringResource(R.string.row_private), stringResource(R.string.row_private_sub), onClick = onOpenPrivateDns)
@@ -175,6 +185,7 @@ private fun headline(s: VpnStatus, p: Pal) = when (s.phase) {
     Phase.RECONNECTING -> (if (s.error == DnsError.NO_INTERNET) R.string.state_waiting else R.string.state_reconnecting) to p.accentText
     Phase.FAILED -> (if (s.tunnelUp) R.string.state_not_responding else R.string.state_failed) to p.bad
     Phase.DISCONNECTED -> R.string.state_not_protected to p.muted
+    Phase.PAUSED -> R.string.state_paused to p.accentText
 }
 
 @Composable
@@ -186,16 +197,19 @@ private fun SubStatus(s: VpnStatus, providerName: String) {
         Phase.RECONNECTING -> if (s.error == DnsError.NO_INTERNET) stringResource(R.string.sub_waiting) else stringResource(R.string.sub_reconnecting, providerName)
         Phase.FAILED -> if (s.tunnelUp) stringResource(R.string.sub_not_responding, providerName) else stringResource(R.string.sub_failed)
         Phase.DISCONNECTED -> stringResource(if (s.error == DnsError.REVOKED) errorHint(DnsError.REVOKED) else R.string.sub_off)
+        Phase.PAUSED -> null
     }
     Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
         if (text != null) {
             Text(text, style = MaterialTheme.typography.bodyMedium, color = p.muted, textAlign = TextAlign.Center)
         } else {
             var now by remember { mutableLongStateOf(SystemClock.elapsedRealtime()) }
-            LaunchedEffect(s.connectedSince) { while (true) { now = SystemClock.elapsedRealtime(); delay(1000) } }
-            val secs = ((now - s.connectedSince) / 1000).coerceAtLeast(0)
+            LaunchedEffect(s.connectedSince, s.pausedUntil, s.phase) { while (true) { now = SystemClock.elapsedRealtime(); delay(1000) } }
+            val paused = s.phase == Phase.PAUSED
+            val secs = (if (paused) (s.pausedUntil - now + 999) / 1000 else (now - s.connectedSince) / 1000).coerceAtLeast(0)
+            val clock = "%d:%02d:%02d".format(java.util.Locale.ROOT, secs / 3600, (secs / 60) % 60, secs % 60)
             Text(
-                stringResource(R.string.sub_connected, providerName, "%d:%02d:%02d".format(java.util.Locale.ROOT, secs / 3600, (secs / 60) % 60, secs % 60)),
+                if (paused) stringResource(R.string.sub_paused, clock) else stringResource(R.string.sub_connected, providerName, clock),
                 style = MaterialTheme.typography.bodyMedium.copy(fontFeatureSettings = "tnum"), color = p.muted, textAlign = TextAlign.Center,
             )
         }
@@ -205,11 +219,12 @@ private fun SubStatus(s: VpnStatus, providerName: String) {
 @Composable
 fun Chip(text: String, selected: Boolean, onClick: () -> Unit) {
     val p = LocalPal.current
+    val src = remember { androidx.compose.foundation.interaction.MutableInteractionSource() }
     Text(
         text, style = MaterialTheme.typography.labelLarge,
         color = if (selected) p.onAccent else p.text,
-        modifier = Modifier.clip(RoundedCornerShape(12.dp)).background(if (selected) p.accent else p.card)
-            .clickable(onClick = onClick).padding(horizontal = 14.dp, vertical = 10.dp),
+        modifier = Modifier.pressScale(src, 0.94f).clip(RoundedCornerShape(12.dp)).background(if (selected) p.accent else p.card)
+            .clickable(interactionSource = src, indication = null, onClick = onClick).padding(horizontal = 14.dp, vertical = 10.dp),
     )
 }
 

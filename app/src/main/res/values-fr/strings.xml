@@ -78,7 +78,7 @@
     <string name="row_private">DNS privé (sans VPN)</string>
     <string name="row_private_sub">Utiliser le DNS chiffré intégré d’Android</string>
     <string name="providers_title">Fournisseurs DNS</string>
-    <string name="providers_sub">Cinq fournisseurs de confiance. Tous utilisent le DNS chiffré via HTTPS.</string>
+    <string name="providers_sub">Fournisseurs de confiance ou le vôtre. Tous utilisent le DNS chiffré via HTTPS.</string>
     <string name="profiles">Profils</string>
     <string name="providers">Fournisseurs</string>
     <string name="connected">Connecté</string>
@@ -207,4 +207,33 @@
     <string name="tile_off">Désactivé</string>
     <string name="tile_not_responding">Pas de réponse</string>
     <string name="update_restart_note">Wiz DNS se reconnecte après le redémarrage s’il était actif.</string>
+
+    <!-- 1.1.0: custom DNS, pause, session stats, widget -->
+    <string name="desc_custom">Votre propre serveur DNS chiffré (DNS sur HTTPS).</string>
+    <string name="custom_title">DNS personnalisé</string>
+    <string name="custom_sub">Ajoutez votre propre adresse DNS sur HTTPS. Elle doit commencer par https:// et est testée avant d\'être enregistrée. Il n\'y a aucun repli non chiffré.</string>
+    <string name="custom_testing">Test du serveur…</string>
+    <string name="custom_invalid">Saisissez une adresse https:// valide.</string>
+    <string name="custom_failed">Non enregistré : %1$s</string>
+    <string name="custom_saved">Enregistré et sélectionné.</string>
+    <string name="custom_test_save">Tester et enregistrer</string>
+    <string name="custom_remove">Supprimer</string>
+    <string name="state_paused">En pause</string>
+    <string name="sub_paused">Réactivation dans %1$s</string>
+    <string name="n_paused">En pause jusqu\'à %1$s</string>
+    <string name="tile_paused">En pause</string>
+    <string name="resume">Reprendre</string>
+    <string name="resume_now">Reprendre maintenant</string>
+    <string name="pause_for">Pause pendant</string>
+    <string name="pause_min">%1$d min</string>
+    <string name="pause_hour">1 heure</string>
+    <string name="pause_15">Pause 15 min</string>
+    <string name="session_title">Cette session</string>
+    <string name="stat_answered">Réponses</string>
+    <string name="stat_failed">Échecs</string>
+    <string name="stat_success">Réussite</string>
+    <string name="session_spark">Temps de réponse, dernières requêtes</string>
+    <string name="widget_desc">Activez ou désactivez le DNS chiffré depuis l\'écran d\'accueil.</string>
+    <string name="widget_tap_on">Touchez pour protéger</string>
+    <string name="widget_tap_resume">Touchez pour reprendre</string>
 </resources>

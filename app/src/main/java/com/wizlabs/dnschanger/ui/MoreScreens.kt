@@ -191,6 +191,13 @@ fun HealthScreen(status: VpnStatus, report: HealthReport?, running: Boolean, onR
     Column(Modifier.fillMaxWidth()) {
         SubPageHeader(stringResource(R.string.dns_health), onBack)
         val provider = status.provider ?: Providers.CLOUDFLARE
+        if (report != null) {
+            val checks = listOfNotNull(if (status.tunnelUp) status.phase == Phase.CONNECTED else null, report.resolutionOk, report.resolverReachable, report.internet)
+            val passed = checks.count { it }
+            Box(Modifier.fillMaxWidth().padding(vertical = 8.dp), contentAlignment = Alignment.Center) {
+                HealthRing(passed, checks.size, if (passed == checks.size) p.good else if (passed >= 2) p.warn else p.bad)
+            }
+        }
         WizCard(Modifier.fillMaxWidth(), padding = PaddingValues(0.dp)) {
             val conn = when (status.phase) {
                 Phase.CONNECTED -> stringResource(R.string.connected) to true
@@ -198,6 +205,7 @@ fun HealthScreen(status: VpnStatus, report: HealthReport?, running: Boolean, onR
                 Phase.RECONNECTING -> stringResource(R.string.state_reconnecting) to null
                 Phase.FAILED -> stringResource(if (status.tunnelUp) R.string.tile_not_responding else R.string.h_failed) to false
                 Phase.DISCONNECTED -> stringResource(R.string.h_off) to null
+                Phase.PAUSED -> stringResource(R.string.state_paused) to null
             }
             HealthRow(stringResource(R.string.h_connection), conn.first, conn.second)
             RowDivider()
@@ -400,7 +408,7 @@ fun Onboarding(onDone: (Profile) -> Unit) {
             Column {
                 when (pg) {
                     0 -> {
-                        ShieldGlyph(p.accent, Modifier.size(72.dp))
+                        ShieldHero(p.accent)
                         Gap(24.dp)
                         Text(stringResource(R.string.onb1_title), style = MaterialTheme.typography.displaySmall, color = p.text)
                         Gap(12.dp)

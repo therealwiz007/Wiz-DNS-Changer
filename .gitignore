@@ -11,3 +11,4 @@ dist/
 *.aab
 .idea/
 ads.properties
+graphify-out/

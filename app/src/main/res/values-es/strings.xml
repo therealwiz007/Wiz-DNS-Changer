@@ -78,7 +78,7 @@
     <string name="row_private">DNS privado (sin VPN)</string>
     <string name="row_private_sub">Usa el DNS cifrado integrado de Android</string>
     <string name="providers_title">Proveedores DNS</string>
-    <string name="providers_sub">Cinco proveedores de confianza. Todos usan DNS cifrado sobre HTTPS.</string>
+    <string name="providers_sub">Proveedores de confianza o el tuyo. Todos usan DNS cifrado sobre HTTPS.</string>
     <string name="profiles">Perfiles</string>
     <string name="providers">Proveedores</string>
     <string name="connected">Conectado</string>
@@ -207,4 +207,33 @@
     <string name="tile_off">Desactivado</string>
     <string name="tile_not_responding">No responde</string>
     <string name="update_restart_note">Wiz DNS se reconecta tras el reinicio si estaba activo.</string>
+
+    <!-- 1.1.0: custom DNS, pause, session stats, widget -->
+    <string name="desc_custom">Tu propio servidor DNS cifrado (DNS sobre HTTPS).</string>
+    <string name="custom_title">DNS personalizado</string>
+    <string name="custom_sub">Añade tu propia dirección DNS sobre HTTPS. Debe empezar por https:// y se prueba antes de guardarla. No hay alternativa sin cifrar.</string>
+    <string name="custom_testing">Probando el servidor…</string>
+    <string name="custom_invalid">Introduce una dirección https:// válida.</string>
+    <string name="custom_failed">No guardado: %1$s</string>
+    <string name="custom_saved">Guardado y seleccionado.</string>
+    <string name="custom_test_save">Probar y guardar</string>
+    <string name="custom_remove">Quitar</string>
+    <string name="state_paused">En pausa</string>
+    <string name="sub_paused">Se reactiva en %1$s</string>
+    <string name="n_paused">En pausa hasta las %1$s</string>
+    <string name="tile_paused">En pausa</string>
+    <string name="resume">Reanudar</string>
+    <string name="resume_now">Reanudar ahora</string>
+    <string name="pause_for">Pausar durante</string>
+    <string name="pause_min">%1$d min</string>
+    <string name="pause_hour">1 hora</string>
+    <string name="pause_15">Pausar 15 min</string>
+    <string name="session_title">Esta sesión</string>
+    <string name="stat_answered">Respondidas</string>
+    <string name="stat_failed">Fallidas</string>
+    <string name="stat_success">Éxito</string>
+    <string name="session_spark">Tiempo de respuesta, últimas consultas</string>
+    <string name="widget_desc">Activa o desactiva el DNS cifrado desde la pantalla de inicio.</string>
+    <string name="widget_tap_on">Toca para proteger</string>
+    <string name="widget_tap_resume">Toca para reanudar</string>
 </resources>

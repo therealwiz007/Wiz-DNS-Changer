@@ -78,7 +78,7 @@
     <string name="row_private">DNS خصوصی (بدون VPN)</string>
     <string name="row_private_sub">از DNS رمزگذاری‌شده داخلی اندروید استفاده کنید</string>
     <string name="providers_title">ارائه‌دهندگان DNS</string>
-    <string name="providers_sub">پنج ارائه‌دهنده قابل اعتماد. همه از DNS رمزگذاری‌شده روی HTTPS استفاده می‌کنند.</string>
+    <string name="providers_sub">ارائه‌دهندگان قابل اعتماد یا ارائه‌دهنده دلخواه شما. همه از DNS رمزگذاری‌شده روی HTTPS استفاده می‌کنند.</string>
     <string name="profiles">نمایه‌ها</string>
     <string name="providers">ارائه‌دهندگان</string>
     <string name="connected">وصل است</string>
@@ -207,4 +207,33 @@
     <string name="tile_off">خاموش</string>
     <string name="tile_not_responding">بدون پاسخ</string>
     <string name="update_restart_note">اگر Wiz DNS روشن بود، پس از راه‌اندازی مجدد دوباره وصل می‌شود.</string>
+
+    <!-- 1.1.0: custom DNS, pause, session stats, widget -->
+    <string name="desc_custom">سرور DNS رمزگذاری‌شده مخصوص خودتان (DNS روی HTTPS).</string>
+    <string name="custom_title">DNS سفارشی</string>
+    <string name="custom_sub">آدرس DNS روی HTTPS خودتان را اضافه کنید. باید با https:// شروع شود و پیش از ذخیره آزمایش می‌شود. هیچ جایگزین رمزگذاری‌نشده‌ای وجود ندارد.</string>
+    <string name="custom_testing">در حال آزمایش سرور…</string>
+    <string name="custom_invalid">یک آدرس معتبر https:// وارد کنید.</string>
+    <string name="custom_failed">ذخیره نشد: %1$s</string>
+    <string name="custom_saved">ذخیره و انتخاب شد.</string>
+    <string name="custom_test_save">آزمایش و ذخیره</string>
+    <string name="custom_remove">حذف</string>
+    <string name="state_paused">متوقف شد</string>
+    <string name="sub_paused">تا %1$s دیگر دوباره روشن می‌شود</string>
+    <string name="n_paused">متوقف تا %1$s</string>
+    <string name="tile_paused">متوقف شد</string>
+    <string name="resume">ادامه</string>
+    <string name="resume_now">همین حالا ادامه بده</string>
+    <string name="pause_for">توقف برای</string>
+    <string name="pause_min">%1$d دقیقه</string>
+    <string name="pause_hour">۱ ساعت</string>
+    <string name="pause_15">توقف ۱۵ دقیقه‌ای</string>
+    <string name="session_title">این نشست</string>
+    <string name="stat_answered">پاسخ داده‌شده</string>
+    <string name="stat_failed">ناموفق</string>
+    <string name="stat_success">موفقیت</string>
+    <string name="session_spark">زمان پاسخ، آخرین جستجوها</string>
+    <string name="widget_desc">DNS رمزگذاری‌شده را از صفحه اصلی روشن یا خاموش کنید.</string>
+    <string name="widget_tap_on">برای محافظت لمس کنید</string>
+    <string name="widget_tap_resume">برای ادامه لمس کنید</string>
 </resources>

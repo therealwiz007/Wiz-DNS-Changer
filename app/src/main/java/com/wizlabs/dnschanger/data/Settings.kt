@@ -6,6 +6,7 @@ import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
+import com.wizlabs.dnschanger.dns.CustomDns
 import com.wizlabs.dnschanger.dns.DnsProvider
 import com.wizlabs.dnschanger.dns.Profile
 import com.wizlabs.dnschanger.dns.Providers
@@ -18,6 +19,8 @@ enum class ThemeMode { SYSTEM, LIGHT, DARK }
 /** User settings. Never holds DNS queries, domains or history. */
 data class AppSettings(
     val provider: DnsProvider = Providers.CLOUDFLARE,
+    /** The saved custom DoH provider (id "custom"), or null. */
+    val custom: DnsProvider? = null,
     val profile: Profile? = Profile.STANDARD,
     val theme: ThemeMode = ThemeMode.SYSTEM,
     val autoConnect: Boolean = false,
@@ -40,6 +43,7 @@ class Settings(context: Context) {
         val rememberProfile = booleanPreferencesKey("remember_profile")
         val onboarded = booleanPreferencesKey("onboarded")
         val wantConnected = booleanPreferencesKey("want_connected")
+        val customUrl = stringPreferencesKey("custom_url")
     }
 
     val flow: Flow<AppSettings> = ds.data.map(::read)
@@ -48,9 +52,11 @@ class Settings(context: Context) {
 
     private fun read(p: Preferences): AppSettings {
         val remember = p[K.rememberProfile] ?: true
-        val provider = Providers.byId(p[K.provider])
+        val custom = p[K.customUrl]?.let(CustomDns::normalize)?.let(CustomDns::provider)
+        val provider = Providers.byId(p[K.provider], custom)
         return AppSettings(
             provider = provider,
+            custom = custom,
             profile = if (remember) Profile.byName(p[K.profile]) ?: Profile.forProvider(provider).takeIf { p[K.profile] == null } else null,
             theme = runCatching { ThemeMode.valueOf(p[K.theme] ?: "") }.getOrDefault(ThemeMode.SYSTEM),
             autoConnect = p[K.autoConnect] ?: false,
@@ -70,6 +76,19 @@ class Settings(context: Context) {
     suspend fun selectProfile(profile: Profile) = ds.edit {
         it[K.provider] = profile.provider.id
         it[K.profile] = profile.name
+    }
+
+    /** Saves the (already tested) custom provider URL and selects it. */
+    suspend fun saveCustom(url: String) = ds.edit {
+        it[K.customUrl] = url
+        it[K.provider] = Providers.CUSTOM_ID
+        it[K.profile] = ""
+    }
+
+    /** Removes the custom provider; if it was selected, falls back to Cloudflare. */
+    suspend fun clearCustom() = ds.edit {
+        it.remove(K.customUrl)
+        if (it[K.provider] == Providers.CUSTOM_ID) { it[K.provider] = Providers.CLOUDFLARE.id; it[K.profile] = Profile.STANDARD.name }
     }
 
     suspend fun setTheme(t: ThemeMode) = ds.edit { it[K.theme] = t.name }

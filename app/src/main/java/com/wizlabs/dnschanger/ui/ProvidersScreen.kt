@@ -13,7 +13,17 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -35,7 +45,11 @@ import androidx.compose.ui.res.stringResource
 import com.wizlabs.dnschanger.R
 
 @Composable
-fun ProvidersScreen(status: VpnStatus, prefs: AppSettings, onSelect: (DnsProvider) -> Unit, onProfile: (Profile) -> Unit) {
+fun ProvidersScreen(
+    status: VpnStatus, prefs: AppSettings, customState: CustomState,
+    onSelect: (DnsProvider) -> Unit, onProfile: (Profile) -> Unit,
+    onSaveCustom: (String) -> Unit, onRemoveCustom: () -> Unit, onResetCustom: () -> Unit,
+) {
     val p = LocalPal.current
     Column(Modifier.fillMaxWidth()) {
         PageTitle(stringResource(R.string.providers_title), stringResource(R.string.providers_sub))
@@ -55,13 +69,15 @@ fun ProvidersScreen(status: VpnStatus, prefs: AppSettings, onSelect: (DnsProvide
         }
         SectionLabel(stringResource(R.string.providers))
         Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            Providers.all.forEach { pr ->
+            Providers.withCustom(prefs.custom).forEach { pr ->
                 val selected = prefs.provider.id == pr.id
                 val switching = selected && status.tunnelUp && status.provider?.id == pr.id && status.phase == Phase.RECONNECTING
                 val live = selected && status.tunnelUp && status.provider?.id == pr.id && status.phase == Phase.CONNECTED
                 ProviderCard(pr, selected, switching, live) { onSelect(pr) }
             }
         }
+        SectionLabel(stringResource(R.string.custom_title))
+        CustomDnsEditor(prefs.custom, customState, onSaveCustom, onRemoveCustom, onResetCustom)
         Gap(12.dp)
         Text(
             stringResource(R.string.providers_privacy),
@@ -95,6 +111,44 @@ private fun ProviderCard(pr: DnsProvider, selected: Boolean, switching: Boolean,
     }
 }
 
+@Composable
+private fun CustomDnsEditor(
+    saved: DnsProvider?, state: CustomState, onSave: (String) -> Unit, onRemove: () -> Unit, onReset: () -> Unit,
+) {
+    val p = LocalPal.current
+    var text by rememberSaveable { mutableStateOf(saved?.dohUrl.orEmpty()) }
+    LaunchedEffect(saved?.dohUrl) { if (saved != null) text = saved.dohUrl }
+    WizCard(Modifier.fillMaxWidth()) {
+        Text(stringResource(R.string.custom_sub), style = MaterialTheme.typography.bodySmall, color = p.muted)
+        Gap(10.dp)
+        OutlinedTextField(
+            value = text, onValueChange = { text = it; if (state.invalid || state.error != null || state.saved) onReset() },
+            modifier = Modifier.fillMaxWidth(), singleLine = true, enabled = !state.testing,
+            placeholder = { Text("https://dns.example.com/dns-query", color = p.muted) },
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri, imeAction = ImeAction.Done),
+            keyboardActions = KeyboardActions(onDone = { onSave(text) }),
+            isError = state.invalid || state.error != null,
+            colors = OutlinedTextFieldDefaults.colors(
+                focusedTextColor = p.text, unfocusedTextColor = p.text, cursorColor = p.accent,
+                focusedBorderColor = p.accent, unfocusedBorderColor = p.line, errorBorderColor = p.bad,
+            ),
+        )
+        val msg = when {
+            state.testing -> stringResource(R.string.custom_testing) to p.accentText
+            state.invalid -> stringResource(R.string.custom_invalid) to p.bad
+            state.error != null -> stringResource(R.string.custom_failed, stringResource(errorTitle(state.error))) to p.bad
+            state.saved -> stringResource(R.string.custom_saved) to p.good
+            else -> null
+        }
+        if (msg != null) Text(msg.first, style = MaterialTheme.typography.bodySmall, color = msg.second, modifier = Modifier.padding(top = 6.dp))
+        Gap(12.dp)
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+            PrimaryButton(stringResource(R.string.custom_test_save), Modifier.weight(1f), enabled = !state.testing && text.isNotBlank()) { onSave(text) }
+            if (saved != null) GhostButton(stringResource(R.string.custom_remove), color = p.bad) { text = ""; onRemove() }
+        }
+    }
+}
+
 /** Radio mark with a check that draws in on select (single short tween, then still). */
 @Composable
 private fun SelectMark(selected: Boolean) {
@@ -119,7 +173,7 @@ private fun SelectMark(selected: Boolean) {
 }
 
 @Composable
-fun SpeedScreen(state: SpeedState, status: VpnStatus, selectedId: String, onRun: () -> Unit, onUse: (DnsProvider) -> Unit) {
+fun SpeedScreen(state: SpeedState, status: VpnStatus, custom: DnsProvider?, selectedId: String, onRun: () -> Unit, onUse: (DnsProvider) -> Unit) {
     val p = LocalPal.current
     Column(Modifier.fillMaxWidth()) {
         PageTitle(stringResource(R.string.speed_title), stringResource(R.string.speed_sub))
@@ -142,7 +196,7 @@ fun SpeedScreen(state: SpeedState, status: VpnStatus, selectedId: String, onRun:
 
         state.fastest?.takeIf { state.finished }?.let { best ->
             Gap(12.dp)
-            WizCard(Modifier.fillMaxWidth(), border = p.good.copy(alpha = 0.6f)) {
+            WizCard(Modifier.fillMaxWidth().popIn(best.provider.id), border = p.good.copy(alpha = 0.6f)) {
                 Text(stringResource(R.string.speed_fastest).uppercase(), style = MaterialTheme.typography.labelSmall, color = p.good)
                 Gap(4.dp)
                 Row(verticalAlignment = Alignment.CenterVertically) {
@@ -159,12 +213,12 @@ fun SpeedScreen(state: SpeedState, status: VpnStatus, selectedId: String, onRun:
         }
 
         SectionLabel(stringResource(if (state.finished) R.string.speed_ranked else R.string.providers))
-        val list = if (state.finished) state.ranked.map { it.provider } else Providers.all
+        val list = if (state.finished) state.ranked.map { it.provider } else Providers.withCustom(custom)
         val maxMs = state.results.values.mapNotNull { it.medianMs }.maxOrNull()?.coerceAtLeast(1) ?: 1
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             list.forEachIndexed { i, pr ->
                 val r = state.results[pr.id]
-                WizCard(Modifier.fillMaxWidth(), padding = androidx.compose.foundation.layout.PaddingValues(horizontal = 16.dp, vertical = 12.dp)) {
+                WizCard(Modifier.fillMaxWidth().shimmer(state.testing == pr.id), padding = androidx.compose.foundation.layout.PaddingValues(horizontal = 16.dp, vertical = 12.dp)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Text(if (state.finished) "${i + 1}" else "", style = NumberStyle, color = p.muted, modifier = Modifier.width(26.dp))
                         Column(Modifier.weight(1f)) {

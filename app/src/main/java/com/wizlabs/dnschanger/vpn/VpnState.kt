@@ -7,7 +7,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 
-enum class Phase { DISCONNECTED, CONNECTING, CONNECTED, RECONNECTING, FAILED }
+enum class Phase { DISCONNECTED, CONNECTING, CONNECTED, RECONNECTING, FAILED, PAUSED }
 
 enum class NetType(@androidx.annotation.StringRes val label: Int) {
     WIFI(com.wizlabs.dnschanger.R.string.net_wifi), MOBILE(com.wizlabs.dnschanger.R.string.net_mobile),
@@ -38,6 +38,12 @@ data class VpnStatus(
     val failed: Long = 0,
     /** True while Android Private DNS with a hostname is on: it bypasses any VPN's DNS. */
     val privateDnsOverride: Boolean = false,
+    /** Latency (ms) of the most recent answered queries, oldest first. Numbers only: never a domain. */
+    val recentMs: List<Int> = emptyList(),
+    /** SystemClock.elapsedRealtime() when a pause ends. Only meaningful in [Phase.PAUSED]. */
+    val pausedUntil: Long = 0,
+    /** False under Always-on VPN with "Block connections without VPN": pausing would cut the phone off. */
+    val pauseAllowed: Boolean = false,
 )
 
 object VpnState {
@@ -61,6 +67,12 @@ internal class LatencyWindow(private val size: Int = 31) {
         if (count == 0) return null
         val copy = ring.copyOf(count).also { it.sort() }
         return copy[count / 2]
+    }
+
+    /** Newest [n] values, oldest first. */
+    @Synchronized fun recent(n: Int): List<Int> {
+        val take = minOf(n, count)
+        return List(take) { i -> ring[((next - take + i) % size + size) % size].toInt() }
     }
 
     @Synchronized fun clear() { count = 0; next = 0 }

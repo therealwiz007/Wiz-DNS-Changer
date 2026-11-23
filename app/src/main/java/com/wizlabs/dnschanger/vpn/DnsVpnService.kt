@@ -1,5 +1,6 @@
 package com.wizlabs.dnschanger.vpn
 
+import android.app.AlarmManager
 import android.app.Notification
 import android.app.NotificationChannel
 import android.app.NotificationManager
@@ -69,7 +70,11 @@ class DnsVpnService : VpnService() {
         private const val TAG = "WizDns"
         const val ACTION_CONNECT = "com.wizlabs.dnschanger.CONNECT"
         const val ACTION_STOP = "com.wizlabs.dnschanger.STOP"
+        const val ACTION_PAUSE = "com.wizlabs.dnschanger.PAUSE"
+        const val ACTION_RESUME = "com.wizlabs.dnschanger.RESUME"
         const val EXTRA_PROVIDER = "provider"
+        const val EXTRA_MINUTES = "minutes"
+        val PAUSE_MINUTES = intArrayOf(5, 15, 60)
 
         private const val V4_ADDR = "10.111.222.1"
         private const val V4_DNS = "10.111.222.2"
@@ -78,6 +83,7 @@ class DnsVpnService : VpnService() {
         private const val MTU = 1500
         private const val MAX_IN_FLIGHT = 256
         private const val FAILS_BEFORE_WARNING = 4
+        private const val SPARK_POINTS = 24
         private const val NOTIFICATION_ID = 7
         private const val CHANNEL = "connection"
 
@@ -87,6 +93,18 @@ class DnsVpnService : VpnService() {
         fun connect(context: Context, provider: DnsProvider) {
             val i = Intent(context, DnsVpnService::class.java).setAction(ACTION_CONNECT).putExtra(EXTRA_PROVIDER, provider.id)
             ContextCompat.startForegroundService(context, i)
+        }
+
+        /** Turns protection off for [minutes], then back on by itself. Ignored when not connected or under lockdown. */
+        fun pause(context: Context, minutes: Int) {
+            val s = VpnState.status.value
+            if (!s.tunnelUp || !s.pauseAllowed) return
+            ContextCompat.startForegroundService(context, Intent(context, DnsVpnService::class.java).setAction(ACTION_PAUSE).putExtra(EXTRA_MINUTES, minutes))
+        }
+
+        /** Ends a pause now (also what the pause alarm sends). */
+        fun resume(context: Context) {
+            ContextCompat.startForegroundService(context, Intent(context, DnsVpnService::class.java).setAction(ACTION_RESUME))
         }
 
         fun disconnect(context: Context) {
@@ -132,7 +150,7 @@ class DnsVpnService : VpnService() {
         createChannel()
         serviceScope.launch {
             VpnState.status.map { Triple(it.phase, it.provider?.id, it.tunnelUp) }.distinctUntilChanged().collect {
-                if (it.third || it.first == Phase.CONNECTING) notifyStatus()
+                if (it.third || it.first == Phase.CONNECTING || it.first == Phase.PAUSED) notifyStatus()
                 requestTileUpdate()
             }
         }
@@ -145,6 +163,10 @@ class DnsVpnService : VpnService() {
         }
         // Started with startForegroundService(): go foreground right away, before any slow work.
         if (!goForeground()) return START_NOT_STICKY
+        when (intent?.action) {
+            ACTION_PAUSE -> { pause(intent.getIntExtra(EXTRA_MINUTES, 15)); return START_STICKY }
+            ACTION_RESUME -> { serviceScope.launch { resume() }; return START_STICKY }
+        }
         val requested = intent?.getStringExtra(EXTRA_PROVIDER)
         serviceScope.launch {
             val settings = Settings.get(this@DnsVpnService)
@@ -157,7 +179,8 @@ class DnsVpnService : VpnService() {
                 connectOrSwitch(s.provider)
             } else {
                 settings.setWantConnected(true)
-                connectOrSwitch(Providers.byId(requested))
+                val cur = settings.current()
+                connectOrSwitch(if (requested == null) cur.provider else Providers.byId(requested, cur.custom))
             }
         }
         return START_STICKY
@@ -186,10 +209,42 @@ class DnsVpnService : VpnService() {
 
     /** Ends the session, publishes DISCONNECTED (with [error] if any) and stops the service. */
     private fun shutdown(error: DnsError?) {
+        cancelResumeAlarm()
         teardown()
         VpnState.set { VpnStatus(phase = if (error != null && error != DnsError.REVOKED) Phase.FAILED else Phase.DISCONNECTED, provider = it.provider, error = error, net = it.net) }
         stopForeground(STOP_FOREGROUND_REMOVE)
         stopSelf()
+    }
+
+    /** Pause = tunnel down, service stays in the foreground, an inexact alarm brings protection back. */
+    private fun pause(minutes: Int) {
+        val s = VpnState.status.value
+        if (s.phase == Phase.PAUSED) return
+        if (tun == null || !s.pauseAllowed) { if (tun == null) shutdown(null); return }
+        val ms = minutes.coerceIn(1, 60) * 60_000L
+        val until = SystemClock.elapsedRealtime() + ms
+        val provider = s.provider
+        teardown()
+        VpnState.set { VpnStatus(phase = Phase.PAUSED, provider = provider, net = it.net, pausedUntil = until, pauseAllowed = true) }
+        val am = getSystemService(AlarmManager::class.java)
+        runCatching { am.setAndAllowWhileIdle(AlarmManager.ELAPSED_REALTIME_WAKEUP, until, resumeIntent()) }
+    }
+
+    private suspend fun resume() {
+        cancelResumeAlarm()
+        val s = VpnState.status.value
+        if (tun != null && s.phase != Phase.PAUSED) return
+        val settings = Settings.get(this).current()
+        if (s.phase != Phase.PAUSED && !settings.wantConnected) { shutdown(null); return }
+        connect(settings.provider)
+    }
+
+    private fun resumeIntent(): PendingIntent = PendingIntent.getForegroundService(
+        this, 3, Intent(this, DnsVpnService::class.java).setAction(ACTION_RESUME), PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
+    )
+
+    private fun cancelResumeAlarm() {
+        runCatching { getSystemService(AlarmManager::class.java).cancel(resumeIntent()) }
     }
 
     private fun connectOrSwitch(provider: DnsProvider) {
@@ -225,7 +280,8 @@ class DnsVpnService : VpnService() {
         client = newClient(provider)
         latency.clear(); answered.set(0); failed.set(0); consecutiveFailures.set(0)
         startReader(pfd, scope)
-        VpnState.set { it.copy(tunnelUp = true) }
+        val lockdown = Build.VERSION.SDK_INT >= 29 && isLockdownEnabled
+        VpnState.set { it.copy(tunnelUp = true, pauseAllowed = !lockdown) }
         verify(initial = true)
     }
 
@@ -403,7 +459,7 @@ class DnsVpnService : VpnService() {
         val now = SystemClock.elapsedRealtime()
         val last = lastPublish.get()
         if (now - last < 1000 || !lastPublish.compareAndSet(last, now)) return
-        VpnState.set { it.copy(medianLatencyMs = latency.median(), answered = answered.get(), failed = failed.get()) }
+        VpnState.set { it.copy(medianLatencyMs = latency.median(), answered = answered.get(), failed = failed.get(), recentMs = latency.recent(SPARK_POINTS)) }
     }
 
     private fun newClient(provider: DnsProvider) = DohClient(
@@ -510,11 +566,15 @@ class DnsVpnService : VpnService() {
             Phase.RECONNECTING -> getString(if (s.error == DnsError.NO_INTERNET) R.string.n_waiting else R.string.n_reconnecting)
             Phase.FAILED -> getString(R.string.n_failed)
             Phase.DISCONNECTED -> getString(R.string.n_disconnected)
+            Phase.PAUSED -> {
+                val back = System.currentTimeMillis() + (s.pausedUntil - SystemClock.elapsedRealtime()).coerceAtLeast(0)
+                getString(R.string.n_paused, java.text.DateFormat.getTimeInstance(java.text.DateFormat.SHORT).format(java.util.Date(back)))
+            }
         }
         val stop = PendingIntent.getService(
             this, 1, Intent(this, DnsVpnService::class.java).setAction(ACTION_STOP), PendingIntent.FLAG_IMMUTABLE,
         )
-        return Notification.Builder(this, CHANNEL)
+        val b = Notification.Builder(this, CHANNEL)
             .setSmallIcon(R.drawable.ic_stat_dns)
             .setContentTitle(getString(R.string.n_title, name))
             .setContentText(text)
@@ -522,8 +582,15 @@ class DnsVpnService : VpnService() {
             .setOngoing(true)
             .setShowWhen(false)
             .setCategory(Notification.CATEGORY_SERVICE)
-            .addAction(Notification.Action.Builder(null, getString(R.string.disconnect), stop).build())
-            .build()
+        if (s.phase == Phase.PAUSED) {
+            b.addAction(Notification.Action.Builder(null, getString(R.string.resume), resumeIntent()).build())
+        } else if (s.phase == Phase.CONNECTED && s.pauseAllowed) {
+            val pause = PendingIntent.getService(
+                this, 4, Intent(this, DnsVpnService::class.java).setAction(ACTION_PAUSE).putExtra(EXTRA_MINUTES, 15), PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
+            )
+            b.addAction(Notification.Action.Builder(null, getString(R.string.pause_15), pause).build())
+        }
+        return b.addAction(Notification.Action.Builder(null, getString(R.string.disconnect), stop).build()).build()
     }
 
     /** True when the service is in the foreground. VPN apps qualify for the systemExempted type. */
@@ -539,12 +606,13 @@ class DnsVpnService : VpnService() {
     }
 
     private fun notifyStatus() {
-        if (tun == null && VpnState.status.value.phase != Phase.CONNECTING) return
+        if (tun == null && VpnState.status.value.phase.let { it != Phase.CONNECTING && it != Phase.PAUSED }) return
         runCatching { getSystemService(NotificationManager::class.java).notify(NOTIFICATION_ID, buildNotification()) }
     }
 
     private fun requestTileUpdate() {
         runCatching { TileService.requestListeningState(this, ComponentName(this, DnsTileService::class.java)) }
+        DnsWidget.refresh(this)
     }
 }
 

@@ -78,7 +78,7 @@
     <string name="row_private">Частный DNS (без VPN)</string>
     <string name="row_private_sub">Используйте встроенный зашифрованный DNS Android</string>
     <string name="providers_title">DNS-провайдеры</string>
-    <string name="providers_sub">Пять надёжных провайдеров. Все используют зашифрованный DNS-over-HTTPS.</string>
+    <string name="providers_sub">Надёжные провайдеры или ваш собственный. Все используют зашифрованный DNS-over-HTTPS.</string>
     <string name="profiles">Профили</string>
     <string name="providers">Провайдеры</string>
     <string name="connected">Подключено</string>
@@ -207,4 +207,33 @@
     <string name="tile_off">Выкл.</string>
     <string name="tile_not_responding">Нет ответа</string>
     <string name="update_restart_note">Wiz DNS переподключится после перезапуска, если был включён.</string>
+
+    <!-- 1.1.0: custom DNS, pause, session stats, widget -->
+    <string name="desc_custom">Ваш собственный зашифрованный DNS-сервер (DNS-over-HTTPS).</string>
+    <string name="custom_title">Свой DNS</string>
+    <string name="custom_sub">Добавьте свой адрес DNS-over-HTTPS. Он должен начинаться с https:// и проверяется перед сохранением. Незашифрованного запасного варианта нет.</string>
+    <string name="custom_testing">Проверка сервера…</string>
+    <string name="custom_invalid">Введите корректный адрес https://.</string>
+    <string name="custom_failed">Не сохранено: %1$s</string>
+    <string name="custom_saved">Сохранено и выбрано.</string>
+    <string name="custom_test_save">Проверить и сохранить</string>
+    <string name="custom_remove">Удалить</string>
+    <string name="state_paused">Пауза</string>
+    <string name="sub_paused">Снова включится через %1$s</string>
+    <string name="n_paused">Пауза до %1$s</string>
+    <string name="tile_paused">Пауза</string>
+    <string name="resume">Возобновить</string>
+    <string name="resume_now">Возобновить сейчас</string>
+    <string name="pause_for">Пауза на</string>
+    <string name="pause_min">%1$d мин</string>
+    <string name="pause_hour">1 час</string>
+    <string name="pause_15">Пауза 15 мин</string>
+    <string name="session_title">Этот сеанс</string>
+    <string name="stat_answered">Получено ответов</string>
+    <string name="stat_failed">Ошибок</string>
+    <string name="stat_success">Успех</string>
+    <string name="session_spark">Время ответа, последние запросы</string>
+    <string name="widget_desc">Включайте и выключайте зашифрованный DNS с главного экрана.</string>
+    <string name="widget_tap_on">Нажмите для защиты</string>
+    <string name="widget_tap_resume">Нажмите, чтобы возобновить</string>
 </resources>

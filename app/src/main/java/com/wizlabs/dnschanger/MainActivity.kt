@@ -8,7 +8,6 @@ import android.net.VpnService
 import android.os.Build
 import android.os.Bundle
 import androidx.activity.ComponentActivity
-import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -18,6 +17,7 @@ import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleOut
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
@@ -29,6 +29,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -55,7 +56,11 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import com.wizlabs.dnschanger.ui.pressScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
@@ -68,7 +73,13 @@ import com.wizlabs.dnschanger.ui.AppViewModel
 import com.wizlabs.dnschanger.ui.GaugeGlyph
 import com.wizlabs.dnschanger.ui.HealthScreen
 import com.wizlabs.dnschanger.ui.HomeScreen
+import com.wizlabs.dnschanger.ui.Haptics
 import com.wizlabs.dnschanger.ui.LocalPal
+import com.wizlabs.dnschanger.ui.MotionIdle
+import com.wizlabs.dnschanger.ui.ProvideWizMotion
+import com.wizlabs.dnschanger.ui.WizBackHandler
+import com.wizlabs.dnschanger.ui.WizMotion
+import com.wizlabs.dnschanger.ui.backPeek
 import com.wizlabs.dnschanger.ui.Onboarding
 import com.wizlabs.dnschanger.ui.PrivacyScreen
 import com.wizlabs.dnschanger.ui.PrivateDnsScreen
@@ -78,6 +89,7 @@ import com.wizlabs.dnschanger.ui.SpeedScreen
 import com.wizlabs.dnschanger.ui.WizTheme
 import com.wizlabs.dnschanger.ui.errorHint
 import com.wizlabs.dnschanger.dns.DnsError
+import com.wizlabs.dnschanger.vpn.DnsVpnService
 import com.wizlabs.dnschanger.vpn.Phase
 import com.wizlabs.update.WizUpdate
 import androidx.compose.ui.res.stringResource
@@ -98,13 +110,18 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         installAds(this)
         if (intent?.getBooleanExtra(EXTRA_CONNECT, false) == true && savedInstanceState == null) connectRequest.value++
-        setContent { App(vm, connectRequest.value, autoConnectAllowed = !autoConnectTried.also { autoConnectTried = true }) }
+        setContent { ProvideWizMotion { App(vm, connectRequest.value, autoConnectAllowed = !autoConnectTried.also { autoConnectTried = true }) } }
         update = createWizUpdate(this)
     }
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         if (intent.getBooleanExtra(EXTRA_CONNECT, false)) connectRequest.value++
+    }
+
+    override fun dispatchTouchEvent(ev: android.view.MotionEvent): Boolean {
+        if (ev.actionMasked == android.view.MotionEvent.ACTION_DOWN) MotionIdle.onTouch()
+        return super.dispatchTouchEvent(ev)
     }
 
     override fun onStart() { super.onStart(); WizAds.onActivityStart(this) }
@@ -148,6 +165,7 @@ private fun MainUi(vm: AppViewModel, prefs: AppSettings, connectRequest: Int, au
     val ctx = LocalContext.current
     val status by vm.status.collectAsState()
     val speed by vm.speed.collectAsState()
+    val customState by vm.customState.collectAsState()
     val health by vm.health.collectAsState()
     val healthRunning by vm.healthRunning.collectAsState()
     val privacyRequired by WizAds.privacyOptionsRequired.collectAsState()
@@ -173,13 +191,23 @@ private fun MainUi(vm: AppViewModel, prefs: AppSettings, connectRequest: Int, au
         if (VpnService.prepare(ctx) != null) explain = true else { denied = false; vm.connect() }
     }
 
-    fun toggle() = if (vm.isActive) vm.disconnect() else startConnect()
+    fun toggle() = when {
+        status.phase == Phase.PAUSED -> DnsVpnService.resume(ctx)
+        vm.isActive -> vm.disconnect()
+        else -> startConnect()
+    }
 
     LaunchedEffect(connectRequest) { if (connectRequest > 0 && !vm.isActive) startConnect() }
     LaunchedEffect(Unit) {
         if (autoConnectAllowed && prefs.autoConnect && !vm.isActive && VpnService.prepare(ctx) == null) vm.connect()
     }
+    var prevPhase by remember { mutableStateOf(status.phase) }
     LaunchedEffect(status.phase) {
+        val was = prevPhase
+        prevPhase = status.phase
+        val fromBusy = was == Phase.CONNECTING || was == Phase.RECONNECTING
+        if (status.phase == Phase.CONNECTED && fromBusy) Haptics.confirm(ctx)
+        if (status.phase == Phase.FAILED && !status.tunnelUp && fromBusy) Haptics.reject(ctx)
         if (status.phase == Phase.CONNECTED) {
             reviewEvent(ctx, "connect:" + (System.currentTimeMillis() / 86_400_000L))
             (ctx as? Activity)?.let(::askForReview)
@@ -189,7 +217,7 @@ private fun MainUi(vm: AppViewModel, prefs: AppSettings, connectRequest: Int, au
     LaunchedEffect(screen) { WizAds.onScreen(screen) }
     DnsUi.busy = explain || (tab == Tab.SPEED && speed.running)
 
-    BackHandler(enabled = sub != null || tab != Tab.HOME) { if (sub != null) sub = null else tab = Tab.HOME }
+    WizBackHandler(route = sub ?: tab.name, enabled = sub != null || tab != Tab.HOME) { if (sub != null) sub = null else tab = Tab.HOME }
 
     if (explain) {
         AlertDialog(
@@ -209,19 +237,22 @@ private fun MainUi(vm: AppViewModel, prefs: AppSettings, connectRequest: Int, au
         )
     }
 
-    Column(Modifier.fillMaxSize()) {
+    Column(Modifier.fillMaxSize().imePadding()) {
         Box(Modifier.weight(1f).fillMaxWidth()) {
             val key = sub ?: tab.name
             AnimatedContent(
                 key, label = "page",
-                transitionSpec = { (fadeIn(tween(220)) + slideInHorizontally(tween(260)) { it / 12 }) togetherWith fadeOut(tween(150)) },
+                transitionSpec = {
+                    (fadeIn(tween(320, easing = WizMotion.Emphasized)) + slideInHorizontally(tween(320, easing = WizMotion.Emphasized)) { it / 8 }) togetherWith
+                        (fadeOut(tween(200)) + scaleOut(tween(200), targetScale = 0.97f))
+                },
             ) { k ->
                 if (k == "privacy") {
-                    Box(Modifier.statusBarsPadding().padding(horizontal = 12.dp)) { PrivacyScreen { sub = null } }
+                    Box(Modifier.backPeek(k).statusBarsPadding().padding(horizontal = 12.dp)) { PrivacyScreen { sub = null } }
                     return@AnimatedContent
                 }
                 Column(
-                    Modifier.fillMaxSize().verticalScroll(rememberScrollState()).statusBarsPadding().padding(horizontal = 20.dp),
+                    Modifier.fillMaxSize().backPeek(k).verticalScroll(rememberScrollState()).statusBarsPadding().padding(horizontal = 20.dp),
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
                     Column(Modifier.widthIn(max = 560.dp).fillMaxWidth()) {
@@ -232,8 +263,11 @@ private fun MainUi(vm: AppViewModel, prefs: AppSettings, connectRequest: Int, au
                             "health" -> HealthScreen(status, health, healthRunning, vm::runHealth, { sub = null }, { sub = null; tab = Tab.PROVIDERS }, ::toggle)
                             "privatedns" -> PrivateDnsScreen(prefs.provider, status) { sub = null }
                             "about" -> AboutScreen { sub = null }
-                            Tab.PROVIDERS.name -> ProvidersScreen(status, prefs, { vm.selectProvider(it) }, { vm.selectProfile(it) })
-                            Tab.SPEED.name -> SpeedScreen(speed, status, prefs.provider.id, vm::runSpeedTest) { vm.selectProvider(it) }
+                            Tab.PROVIDERS.name -> ProvidersScreen(
+                                status, prefs, customState, { vm.selectProvider(it) }, { vm.selectProfile(it) },
+                                vm::saveCustom, { vm.removeCustom() }, vm::clearCustomState,
+                            )
+                            Tab.SPEED.name -> SpeedScreen(speed, status, prefs.custom, prefs.provider.id, vm::runSpeedTest) { vm.selectProvider(it) }
                             Tab.SETTINGS.name -> SettingsScreen(
                                 prefs, privacyRequired, vm::setTheme, vm::setAutoConnect, vm::setRememberProfile,
                                 onOpen = { sub = it },
@@ -243,6 +277,7 @@ private fun MainUi(vm: AppViewModel, prefs: AppSettings, connectRequest: Int, au
                                 status, prefs, ::toggle, { vm.selectProfile(it) },
                                 onOpenProviders = { tab = Tab.PROVIDERS }, onOpenSettings = { tab = Tab.SETTINGS },
                                 onOpenHealth = { sub = "health" }, onOpenPrivateDns = { sub = "privatedns" },
+                                onPause = { DnsVpnService.pause(ctx, it) }, onResume = { DnsVpnService.resume(ctx) },
                             )
                         }
                     }
@@ -259,17 +294,27 @@ private fun BottomBar(current: Tab, onSelect: (Tab) -> Unit) {
     val p = LocalPal.current
     Column(Modifier.fillMaxWidth().background(p.card)) {
         Box(Modifier.fillMaxWidth().height(1.dp).background(p.line))
-        Row(Modifier.fillMaxWidth().navigationBarsPadding().padding(vertical = 6.dp)) {
+        val pos by androidx.compose.animation.core.animateFloatAsState(current.ordinal.toFloat(), androidx.compose.animation.core.spring(0.8f, 380f), label = "tabPos")
+        val accent = p.accent
+        Row(
+            Modifier.fillMaxWidth().navigationBarsPadding().padding(vertical = 6.dp).drawBehind {
+                val slot = size.width / Tab.entries.size
+                val w = 56.dp.toPx(); val h = 30.dp.toPx()
+                drawRoundRect(
+                    accent.copy(alpha = 0.16f), Offset((if (layoutDirection == androidx.compose.ui.unit.LayoutDirection.Rtl) size.width - slot * (pos + 0.5f) else slot * (pos + 0.5f)) - w / 2, 6.dp.toPx()), Size(w, h),
+                    androidx.compose.ui.geometry.CornerRadius(h / 2),
+                )
+            },
+        ) {
             Tab.entries.forEach { t ->
                 val sel = t == current
                 val c = if (sel) p.accentText else p.muted
                 Column(
-                    Modifier.weight(1f).clickable(remember { MutableInteractionSource() }, null) { onSelect(t) }.padding(vertical = 6.dp),
+                    Modifier.weight(1f).let { m -> val src = remember { MutableInteractionSource() }; m.pressScale(src, 0.92f).clickable(src, null) { onSelect(t) } }.padding(vertical = 6.dp),
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
                     Box(
-                        Modifier.height(30.dp).widthIn(min = 56.dp)
-                            .background(if (sel) p.accent.copy(alpha = 0.16f) else Color.Transparent, androidx.compose.foundation.shape.CircleShape),
+                        Modifier.height(30.dp).widthIn(min = 56.dp),
                         contentAlignment = Alignment.Center,
                     ) {
                         when (t) {

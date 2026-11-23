@@ -21,8 +21,8 @@ android {
         applicationId = "com.wizlabs.dnschanger"
         minSdk = 26
         targetSdk = 36
-        versionCode = 1
-        versionName = "1.0.0"
+        versionCode = 2
+        versionName = "1.1.0"
         resourceConfigurations += listOf("en", "es", "pt-rBR", "in", "hi", "ar", "ru", "tr", "vi", "fr", "de", "fa")
         buildConfigField("boolean", "WIZ_ADS_ENABLED", "$wizAdsEnabled")
     }

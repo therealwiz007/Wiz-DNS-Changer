@@ -78,7 +78,7 @@
     <string name="row_private">DNS Pribadi (tanpa VPN)</string>
     <string name="row_private_sub">Gunakan DNS terenkripsi bawaan Android</string>
     <string name="providers_title">Penyedia DNS</string>
-    <string name="providers_sub">Lima penyedia tepercaya. Semua memakai DNS terenkripsi lewat HTTPS.</string>
+    <string name="providers_sub">Penyedia tepercaya atau milik Anda sendiri. Semua memakai DNS terenkripsi lewat HTTPS.</string>
     <string name="profiles">Profil</string>
     <string name="providers">Penyedia</string>
     <string name="connected">Terhubung</string>
@@ -207,4 +207,33 @@
     <string name="tile_off">Nonaktif</string>
     <string name="tile_not_responding">Tidak merespons</string>
     <string name="update_restart_note">Wiz DNS tersambung lagi setelah mulai ulang jika tadinya aktif.</string>
+
+    <!-- 1.1.0: custom DNS, pause, session stats, widget -->
+    <string name="desc_custom">Server DNS terenkripsi milik Anda sendiri (DNS-over-HTTPS).</string>
+    <string name="custom_title">DNS kustom</string>
+    <string name="custom_sub">Tambahkan alamat DNS-over-HTTPS Anda sendiri. Harus diawali https:// dan diuji sebelum disimpan. Tidak ada cadangan tanpa enkripsi.</string>
+    <string name="custom_testing">Menguji server…</string>
+    <string name="custom_invalid">Masukkan alamat https:// yang valid.</string>
+    <string name="custom_failed">Tidak disimpan: %1$s</string>
+    <string name="custom_saved">Disimpan dan dipilih.</string>
+    <string name="custom_test_save">Uji dan simpan</string>
+    <string name="custom_remove">Hapus</string>
+    <string name="state_paused">Dijeda</string>
+    <string name="sub_paused">Aktif lagi dalam %1$s</string>
+    <string name="n_paused">Dijeda hingga %1$s</string>
+    <string name="tile_paused">Dijeda</string>
+    <string name="resume">Lanjutkan</string>
+    <string name="resume_now">Lanjutkan sekarang</string>
+    <string name="pause_for">Jeda selama</string>
+    <string name="pause_min">%1$d mnt</string>
+    <string name="pause_hour">1 jam</string>
+    <string name="pause_15">Jeda 15 mnt</string>
+    <string name="session_title">Sesi ini</string>
+    <string name="stat_answered">Terjawab</string>
+    <string name="stat_failed">Gagal</string>
+    <string name="stat_success">Berhasil</string>
+    <string name="session_spark">Waktu respons, pencarian terakhir</string>
+    <string name="widget_desc">Aktifkan atau matikan DNS terenkripsi dari layar utama.</string>
+    <string name="widget_tap_on">Ketuk untuk melindungi</string>
+    <string name="widget_tap_resume">Ketuk untuk melanjutkan</string>
 </resources>

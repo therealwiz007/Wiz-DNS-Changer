@@ -1,0 +1,11 @@
+build/
+.gradle/
+app/release/
+*.apk
+*.aab
+*.png
+*.jpg
+*.webp
+play-uploads*/
+store-assets/
+dist/

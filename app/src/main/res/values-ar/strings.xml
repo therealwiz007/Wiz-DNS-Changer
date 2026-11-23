@@ -78,7 +78,7 @@
     <string name="row_private">DNS الخاص (بدون VPN)</string>
     <string name="row_private_sub">استخدم DNS المشفّر المدمج في Android</string>
     <string name="providers_title">مزوّدو DNS</string>
-    <string name="providers_sub">خمسة مزوّدين موثوقين. جميعهم يستخدمون DNS مشفّرًا عبر HTTPS.</string>
+    <string name="providers_sub">مزوّدون موثوقون أو مزوّدك الخاص. جميعهم يستخدمون DNS مشفّرًا عبر HTTPS.</string>
     <string name="profiles">الملفات</string>
     <string name="providers">المزوّدون</string>
     <string name="connected">متصل</string>
@@ -207,4 +207,33 @@
     <string name="tile_off">متوقف</string>
     <string name="tile_not_responding">لا يستجيب</string>
     <string name="update_restart_note">يعيد Wiz DNS الاتصال بعد إعادة التشغيل إذا كان مفعّلًا.</string>
+
+    <!-- 1.1.0: custom DNS, pause, session stats, widget -->
+    <string name="desc_custom">خادم DNS مشفّر خاص بك (DNS عبر HTTPS).</string>
+    <string name="custom_title">DNS مخصص</string>
+    <string name="custom_sub">أضف عنوان DNS عبر HTTPS الخاص بك. يجب أن يبدأ بـ https:// ويُختبر قبل الحفظ. لا يوجد بديل غير مشفّر.</string>
+    <string name="custom_testing">جارٍ اختبار الخادم…</string>
+    <string name="custom_invalid">أدخل عنوان https:// صالحًا.</string>
+    <string name="custom_failed">لم يتم الحفظ: %1$s</string>
+    <string name="custom_saved">تم الحفظ والاختيار.</string>
+    <string name="custom_test_save">اختبار وحفظ</string>
+    <string name="custom_remove">إزالة</string>
+    <string name="state_paused">متوقف مؤقتًا</string>
+    <string name="sub_paused">يعود التشغيل بعد %1$s</string>
+    <string name="n_paused">متوقف مؤقتًا حتى %1$s</string>
+    <string name="tile_paused">متوقف مؤقتًا</string>
+    <string name="resume">استئناف</string>
+    <string name="resume_now">استئناف الآن</string>
+    <string name="pause_for">إيقاف مؤقت لمدة</string>
+    <string name="pause_min">%1$d د</string>
+    <string name="pause_hour">ساعة واحدة</string>
+    <string name="pause_15">إيقاف مؤقت 15 د</string>
+    <string name="session_title">هذه الجلسة</string>
+    <string name="stat_answered">تمت الإجابة</string>
+    <string name="stat_failed">فشلت</string>
+    <string name="stat_success">النجاح</string>
+    <string name="session_spark">زمن الاستجابة لآخر الاستعلامات</string>
+    <string name="widget_desc">شغّل DNS المشفّر أو أوقفه من الشاشة الرئيسية.</string>
+    <string name="widget_tap_on">المس للحماية</string>
+    <string name="widget_tap_resume">المس للاستئناف</string>
 </resources>

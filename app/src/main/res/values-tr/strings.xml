@@ -78,7 +78,7 @@
     <string name="row_private">Özel DNS (VPN’siz)</string>
     <string name="row_private_sub">Android’in yerleşik şifreli DNS’ini kullanın</string>
     <string name="providers_title">DNS Sağlayıcıları</string>
-    <string name="providers_sub">Beş güvenilir sağlayıcı. Hepsi şifreli DNS-over-HTTPS kullanır.</string>
+    <string name="providers_sub">Güvenilir sağlayıcılar veya kendiniz eklediğiniz. Hepsi şifreli DNS-over-HTTPS kullanır.</string>
     <string name="profiles">Profiller</string>
     <string name="providers">Sağlayıcılar</string>
     <string name="connected">Bağlı</string>
@@ -207,4 +207,33 @@
     <string name="tile_off">Kapalı</string>
     <string name="tile_not_responding">Yanıt yok</string>
     <string name="update_restart_note">Wiz DNS açıksa yeniden başlatmadan sonra tekrar bağlanır.</string>
+
+    <!-- 1.1.0: custom DNS, pause, session stats, widget -->
+    <string name="desc_custom">Kendi şifreli DNS sunucunuz (DNS-over-HTTPS).</string>
+    <string name="custom_title">Özel DNS</string>
+    <string name="custom_sub">Kendi DNS-over-HTTPS adresinizi ekleyin. https:// ile başlamalı ve kaydedilmeden önce test edilir. Şifresiz yedek yoktur.</string>
+    <string name="custom_testing">Sunucu test ediliyor…</string>
+    <string name="custom_invalid">Geçerli bir https:// adresi girin.</string>
+    <string name="custom_failed">Kaydedilmedi: %1$s</string>
+    <string name="custom_saved">Kaydedildi ve seçildi.</string>
+    <string name="custom_test_save">Test et ve kaydet</string>
+    <string name="custom_remove">Kaldır</string>
+    <string name="state_paused">Duraklatıldı</string>
+    <string name="sub_paused">%1$s sonra tekrar açılır</string>
+    <string name="n_paused">%1$s saatine kadar duraklatıldı</string>
+    <string name="tile_paused">Duraklatıldı</string>
+    <string name="resume">Devam et</string>
+    <string name="resume_now">Şimdi devam et</string>
+    <string name="pause_for">Duraklatma süresi</string>
+    <string name="pause_min">%1$d dk</string>
+    <string name="pause_hour">1 saat</string>
+    <string name="pause_15">15 dk duraklat</string>
+    <string name="session_title">Bu oturum</string>
+    <string name="stat_answered">Yanıtlanan</string>
+    <string name="stat_failed">Başarısız</string>
+    <string name="stat_success">Başarı</string>
+    <string name="session_spark">Yanıt süresi, son sorgular</string>
+    <string name="widget_desc">Şifreli DNS\'i ana ekrandan açın veya kapatın.</string>
+    <string name="widget_tap_on">Korumak için dokunun</string>
+    <string name="widget_tap_resume">Devam etmek için dokunun</string>
 </resources>

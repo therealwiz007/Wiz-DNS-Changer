@@ -78,7 +78,7 @@
     <string name="row_private">प्राइवेट DNS (बिना VPN)</string>
     <string name="row_private_sub">Android का बिल्ट-इन एन्क्रिप्टेड DNS इस्तेमाल करें</string>
     <string name="providers_title">DNS प्रोवाइडर</string>
-    <string name="providers_sub">पाँच भरोसेमंद प्रोवाइडर। सभी एन्क्रिप्टेड DNS-over-HTTPS इस्तेमाल करते हैं।</string>
+    <string name="providers_sub">भरोसेमंद प्रोवाइडर या आपका अपना। सभी एन्क्रिप्टेड DNS-over-HTTPS इस्तेमाल करते हैं।</string>
     <string name="profiles">प्रोफ़ाइल</string>
     <string name="providers">प्रोवाइडर</string>
     <string name="connected">कनेक्टेड</string>
@@ -207,4 +207,33 @@
     <string name="tile_off">बंद</string>
     <string name="tile_not_responding">जवाब नहीं</string>
     <string name="update_restart_note">अगर Wiz DNS चालू था तो रीस्टार्ट के बाद फिर जुड़ जाएगा।</string>
+
+    <!-- 1.1.0: custom DNS, pause, session stats, widget -->
+    <string name="desc_custom">आपका अपना एन्क्रिप्टेड DNS सर्वर (DNS-over-HTTPS)।</string>
+    <string name="custom_title">कस्टम DNS</string>
+    <string name="custom_sub">अपना DNS-over-HTTPS पता जोड़ें। यह https:// से शुरू होना चाहिए और सहेजने से पहले जाँचा जाता है। बिना एन्क्रिप्शन का कोई विकल्प नहीं है।</string>
+    <string name="custom_testing">सर्वर की जाँच हो रही है…</string>
+    <string name="custom_invalid">मान्य https:// पता दर्ज करें।</string>
+    <string name="custom_failed">सहेजा नहीं गया: %1$s</string>
+    <string name="custom_saved">सहेजा और चुना गया।</string>
+    <string name="custom_test_save">जाँचें और सहेजें</string>
+    <string name="custom_remove">हटाएँ</string>
+    <string name="state_paused">रुका हुआ</string>
+    <string name="sub_paused">%1$s में फिर चालू होगा</string>
+    <string name="n_paused">%1$s तक रुका हुआ</string>
+    <string name="tile_paused">रुका हुआ</string>
+    <string name="resume">फिर शुरू करें</string>
+    <string name="resume_now">अभी फिर शुरू करें</string>
+    <string name="pause_for">इतनी देर रोकें</string>
+    <string name="pause_min">%1$d मिनट</string>
+    <string name="pause_hour">1 घंटा</string>
+    <string name="pause_15">15 मिनट रोकें</string>
+    <string name="session_title">यह सत्र</string>
+    <string name="stat_answered">जवाब मिले</string>
+    <string name="stat_failed">विफल</string>
+    <string name="stat_success">सफलता</string>
+    <string name="session_spark">प्रतिक्रिया समय, हाल की क्वेरी</string>
+    <string name="widget_desc">होम स्क्रीन से एन्क्रिप्टेड DNS चालू या बंद करें।</string>
+    <string name="widget_tap_on">सुरक्षित करने के लिए टैप करें</string>
+    <string name="widget_tap_resume">फिर शुरू करने के लिए टैप करें</string>
 </resources>

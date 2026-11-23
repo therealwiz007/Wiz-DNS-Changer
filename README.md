@@ -2,15 +2,21 @@
 
 **Play title:** Wiz DNS Changer: Fast & Safe (28/30 chars) · **Launcher:** Wiz DNS · **Package:** `com.wizlabs.dnschanger` · Wiz Labs
 
-Encrypted DNS in one tap with five trusted providers. Kotlin + Jetpack Compose, minSdk 26, targetSdk 36.
+Encrypted DNS in one tap with five trusted providers, or your own DoH server. Kotlin + Jetpack Compose, minSdk 26, targetSdk 36.
 Release APK is about 1.6 MB.
 
-## Features (v1.0.0)
+## Features (v1.1.0)
 - One-tap connect/disconnect. States: Disconnected, Connecting, Connected, Reconnecting, Connection failed.
 - Five built-in providers, all over DNS-over-HTTPS (RFC 8484): Cloudflare, Google DNS, Quad9, AdGuard DNS,
   CleanBrowsing Family. Defined once in `dns/Providers.kt`. Endpoints were checked live on 2026-11-16.
 - Four profiles (Standard, Security, Ad & Tracker Filtering, Family Protection). Each profile only selects one
   of the five providers.
+- **1.1.0:** Custom DNS (one `custom` slot, `https://` only, live DoH test query before saving, no plaintext
+  fallback; `dns/CustomDns.kt`). Pause for 5/15/60 min (`Phase.PAUSED`: tunnel down, service stays foreground,
+  inexact alarm resumes; off under Always-on lockdown). Session stats card (answered, failed, success %,
+  latency sparkline; counts and timings only). Home-screen 2x1 widget (`vpn/DnsWidget.kt`, RemoteViews).
+  WizMotion UI overhaul (`ui/Motion.kt`, `Back.kt`, `Haptics.kt`, `Effects.kt`): page transitions, predictive
+  back, sliding tab indicator, press scale, rolling numbers, Health ring, Speed shimmer, onboarding hero.
 - Provider switching while connected reuses the tunnel and swaps the upstream client. Only one session runs.
 - Real connection test after connect: warm-up query, then a timed query. Live median latency of real queries.
 - Find Fastest DNS: 1 warm-up query plus 3 rounds × (5 popular domains + 1 random uncached name) per provider.
@@ -94,15 +100,21 @@ then run `gradle :app:bundleRelease`.
 **Full:**
 Wiz DNS Changer switches your phone to encrypted DNS in one tap.
 
-- 5 trusted providers: Cloudflare (1.1.1.1), Google Public DNS (8.8.8.8), Quad9 (9.9.9.9),
+- 5 trusted providers (or add your own DNS-over-HTTPS address): Cloudflare (1.1.1.1), Google Public DNS (8.8.8.8), Quad9 (9.9.9.9),
   AdGuard DNS and CleanBrowsing Family.
 - DNS-over-HTTPS encryption, so lookups aren't sent in plain text on your network.
 - Profiles: Standard, Security (blocks known malicious domains), Ad & Tracker Filtering, Family Protection.
 - Find Fastest DNS: real measured response times from your network, ranked by median.
 - DNS Health: check resolution, response time and connectivity.
-- Quick Settings tile, Always-on support, light and dark themes.
+- Pause protection for 5, 15 or 60 minutes. Home-screen widget and Quick Settings tile.
+- Session stats: answered, failed, success rate and a response-time graph.
+- Always-on support, light and dark themes.
 - Private DNS helper: set Android's built-in Private DNS without a VPN.
 - No account. No DNS history. Only DNS lookups use the local VPN; your other traffic is untouched.
 
 DNS response time measures domain lookup speed. It doesn't change overall internet speed or guarantee lower
 ping. Filtering covers only the domains each provider filters.
+
+## Changelog
+- **1.1.0 (2)** Custom DNS provider, pause timer, session stats, home-screen widget, motion/UI overhaul.
+- **1.0.0 (1)** First release: five DoH providers, profiles, Speed, Health, Private DNS helper, tile.

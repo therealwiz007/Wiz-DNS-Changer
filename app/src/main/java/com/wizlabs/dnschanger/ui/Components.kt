@@ -175,13 +175,13 @@ fun RowDivider() {
 }
 
 @Composable
-fun StatTile(label: String, value: String, modifier: Modifier = Modifier, valueColor: Color = LocalPal.current.text) {
+fun StatTile(label: String, value: String, modifier: Modifier = Modifier, valueColor: Color = LocalPal.current.text, rolling: Boolean = false) {
     val p = LocalPal.current
     val c by animateColorAsState(valueColor, tween(300), label = "stat")
     Column(modifier.clip(RoundedCornerShape(16.dp)).background(p.card).border(1.dp, p.line, RoundedCornerShape(16.dp)).padding(horizontal = 12.dp, vertical = 12.dp)) {
         Text(label.uppercase(), style = MaterialTheme.typography.labelSmall, color = p.muted, maxLines = 1)
         Spacer(Modifier.height(6.dp))
-        Text(value, style = NumberStyle, color = c, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        if (rolling) RollingNumber(value, c) else Text(value, style = NumberStyle, color = c, maxLines = 1, overflow = TextOverflow.Ellipsis)
     }
 }
 

@@ -6,6 +6,8 @@ import androidx.lifecycle.viewModelScope
 import com.wizlabs.dnschanger.data.AppSettings
 import com.wizlabs.dnschanger.data.Settings
 import com.wizlabs.dnschanger.data.ThemeMode
+import com.wizlabs.dnschanger.dns.CustomDns
+import com.wizlabs.dnschanger.dns.DnsError
 import com.wizlabs.dnschanger.dns.DnsProvider
 import com.wizlabs.dnschanger.dns.Health
 import com.wizlabs.dnschanger.dns.HealthReport
@@ -36,6 +38,9 @@ data class SpeedState(
     val fastest get() = ranked.firstOrNull { it.available }
 }
 
+/** State of the "Custom DNS" editor: a live test runs before anything is saved. */
+data class CustomState(val testing: Boolean = false, val invalid: Boolean = false, val error: DnsError? = null, val saved: Boolean = false)
+
 class AppViewModel(app: Application) : AndroidViewModel(app) {
     private val settings = Settings.get(app)
 
@@ -50,6 +55,33 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     val health = _health.asStateFlow()
     private val _healthRunning = MutableStateFlow(false)
     val healthRunning = _healthRunning.asStateFlow()
+
+    private val _custom = MutableStateFlow(CustomState())
+    val customState = _custom.asStateFlow()
+
+    /** Validates, live-tests, then saves and selects the custom provider. Nothing is saved on failure. */
+    fun saveCustom(input: String) {
+        if (_custom.value.testing) return
+        val url = CustomDns.normalize(input)
+        if (url == null) { _custom.value = CustomState(invalid = true); return }
+        viewModelScope.launch {
+            _custom.value = CustomState(testing = true)
+            val err = CustomDns.test(url)
+            if (err != null) { _custom.value = CustomState(error = err); return@launch }
+            settings.saveCustom(url)
+            _custom.value = CustomState(saved = true)
+            if (status.value.tunnelUp) DnsVpnService.connect(getApplication(), CustomDns.provider(url))
+        }
+    }
+
+    fun clearCustomState() { _custom.value = CustomState() }
+
+    fun removeCustom() = viewModelScope.launch {
+        val wasSelected = prefs.value?.provider?.id == Providers.CUSTOM_ID
+        settings.clearCustom()
+        _custom.value = CustomState()
+        if (wasSelected && status.value.tunnelUp) DnsVpnService.connect(getApplication(), Providers.CLOUDFLARE)
+    }
 
     fun provider(): DnsProvider = prefs.value?.provider ?: Providers.CLOUDFLARE
 
@@ -83,7 +115,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         if (_speed.value.running) return
         speedJob = viewModelScope.launch {
             _speed.value = SpeedState(running = true)
-            for (p in Providers.all) {
+            for (p in Providers.withCustom(prefs.value?.custom)) {
                 _speed.value = _speed.value.copy(testing = p.id)
                 val r = SpeedTest.test(p)
                 _speed.value = _speed.value.copy(results = _speed.value.results + (p.id to r))

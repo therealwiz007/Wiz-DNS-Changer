@@ -37,6 +37,10 @@ class DnsTileService : TileService() {
 
     override fun onClick() {
         val s = VpnState.status.value
+        if (s.phase == Phase.PAUSED) {
+            DnsVpnService.resume(this)
+            return
+        }
         if (s.tunnelUp || s.phase == Phase.CONNECTING) {
             DnsVpnService.disconnect(this)
             return
@@ -67,6 +71,7 @@ class DnsTileService : TileService() {
                 Phase.RECONNECTING -> getString(R.string.n_reconnecting)
                 Phase.FAILED -> getString(if (s.tunnelUp) R.string.tile_not_responding else R.string.tile_off)
                 Phase.DISCONNECTED -> getString(R.string.tile_off)
+                Phase.PAUSED -> getString(R.string.tile_paused)
             }
         }
         tile.updateTile()

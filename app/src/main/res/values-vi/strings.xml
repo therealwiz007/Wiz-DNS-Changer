@@ -78,7 +78,7 @@
     <string name="row_private">DNS riêng tư (không VPN)</string>
     <string name="row_private_sub">Dùng DNS mã hóa có sẵn của Android</string>
     <string name="providers_title">Nhà cung cấp DNS</string>
-    <string name="providers_sub">Năm nhà cung cấp đáng tin cậy. Tất cả dùng DNS mã hóa qua HTTPS.</string>
+    <string name="providers_sub">Nhà cung cấp đáng tin cậy hoặc của riêng bạn. Tất cả dùng DNS mã hóa qua HTTPS.</string>
     <string name="profiles">Hồ sơ</string>
     <string name="providers">Nhà cung cấp</string>
     <string name="connected">Đã kết nối</string>
@@ -207,4 +207,33 @@
     <string name="tile_off">Tắt</string>
     <string name="tile_not_responding">Không phản hồi</string>
     <string name="update_restart_note">Wiz DNS sẽ kết nối lại sau khi khởi động lại nếu đang bật.</string>
+
+    <!-- 1.1.0: custom DNS, pause, session stats, widget -->
+    <string name="desc_custom">Máy chủ DNS mã hóa của riêng bạn (DNS-over-HTTPS).</string>
+    <string name="custom_title">DNS tùy chỉnh</string>
+    <string name="custom_sub">Thêm địa chỉ DNS-over-HTTPS của riêng bạn. Địa chỉ phải bắt đầu bằng https:// và được kiểm tra trước khi lưu. Không có phương án dự phòng không mã hóa.</string>
+    <string name="custom_testing">Đang kiểm tra máy chủ…</string>
+    <string name="custom_invalid">Nhập địa chỉ https:// hợp lệ.</string>
+    <string name="custom_failed">Chưa lưu: %1$s</string>
+    <string name="custom_saved">Đã lưu và chọn.</string>
+    <string name="custom_test_save">Kiểm tra và lưu</string>
+    <string name="custom_remove">Xóa</string>
+    <string name="state_paused">Đã tạm dừng</string>
+    <string name="sub_paused">Bật lại sau %1$s</string>
+    <string name="n_paused">Tạm dừng đến %1$s</string>
+    <string name="tile_paused">Đã tạm dừng</string>
+    <string name="resume">Tiếp tục</string>
+    <string name="resume_now">Tiếp tục ngay</string>
+    <string name="pause_for">Tạm dừng trong</string>
+    <string name="pause_min">%1$d phút</string>
+    <string name="pause_hour">1 giờ</string>
+    <string name="pause_15">Tạm dừng 15 phút</string>
+    <string name="session_title">Phiên này</string>
+    <string name="stat_answered">Đã trả lời</string>
+    <string name="stat_failed">Thất bại</string>
+    <string name="stat_success">Thành công</string>
+    <string name="session_spark">Thời gian phản hồi, các truy vấn gần nhất</string>
+    <string name="widget_desc">Bật hoặc tắt DNS mã hóa từ màn hình chính.</string>
+    <string name="widget_tap_on">Chạm để bảo vệ</string>
+    <string name="widget_tap_resume">Chạm để tiếp tục</string>
 </resources>
