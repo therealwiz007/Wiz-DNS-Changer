@@ -115,6 +115,14 @@ Wiz DNS Changer switches your phone to encrypted DNS in one tap.
 DNS response time measures domain lookup speed. It doesn't change overall internet speed or guarantee lower
 ping. Filtering covers only the domains each provider filters.
 
+## Release notes 1.1.0 (Play "What's new", under 500 chars)
+- Add your own DNS-over-HTTPS server
+- Pause protection for 5, 15 or 60 minutes
+- Session stats: answered, failed, success rate, response graph
+- New home-screen widget
+- Smoother animations and predictive back
+- Fixes for right-to-left languages
+
 ## Changelog
 - **1.1.0 (2)** Custom DNS provider, pause timer, session stats, home-screen widget, motion/UI overhaul.
 - **1.0.0 (1)** First release: five DoH providers, profiles, Speed, Health, Private DNS helper, tile.

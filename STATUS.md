@@ -1,6 +1,6 @@
 # Wiz DNS Changer — STATUS
 
-**Current stage:** 4 done. Next: stage 5 — release build 1.1.0. **Model: Sonnet.**
+**Current stage:** 6 done. Next: stage 7 — Play Console (upload AAB, release notes, new screenshots). **Model: Sonnet, Chrome.**
 **Shipped:** 1.0.0 (versionCode 1). Verified on wiz35 emulator 2026-11-16 (see README).
 **Full plan:** `/Users/aashish/.claude/plans/hashed-popping-phoenix-of-9ae0134e-9449-437d-9749-035a8b2b2dcc.md`
 
@@ -52,7 +52,23 @@ Fixed:
 1. `DohClient` read the whole response body before the 64 KB check, so a hostile custom server could exhaust memory. Now it rejects by `Content-Length` and reads at most 65,535 bytes (`dns/DohClient.kt`).
 Not tested: no unit test for the oversized body (MockWebServer not in offline cache).
 
+## Stage 5 result (2026-11-23, Sonnet): release build
+- Fixed `providers_sub` in all 12 locales (no more "Five"). Version 1.1.0 / versionCode 2 already set; README changelog present.
+- Local: `~/.local/opt/gradle-8.11.1/bin/gradle --offline :app:testDebugUnitTest :app:assembleRelease` passes.
+- Committed `e952950`, pushed to main. CI run 45178582000 passed, built signed APK + AAB.
+- AAB downloaded to `dist/ci/` (gitignored). Checked: signed by CN=Wiz Labs, contains 1.1.0 manifest, 181 entries, 35.7 MB uncompressed. Not checked: versionCode inside the binary manifest (no bundletool offline).
+- onb1_body still says "five trusted providers" (true list; custom is extra). Left as is.
+
+## Stage 6 result (2026-11-23, Sonnet): listing refresh
+- Rebuilt debug APK (old install had stale "Five" subtitle), ran on wiz35, captured fresh 1080x2400 raws: home (connected, stats card, pause chips), paused, speed (ranked), providers (custom DNS editor). Health, Private DNS, Arabic raws reused from 1.0.0 (UI unchanged there).
+- Framed 7 screenshots 1080x1920 via `store-assets/shot-frame.html` -> `store-assets/screenshots/1..7.png`. Captions in `store-assets/CAPTIONS.md`. Feature graphic and 512 icon unchanged.
+- Short/full description already current in README (mentions custom DNS, pause, stats, widget). Added 1.1.0 release notes (README, under 500 chars).
+- Privacy policy already covers custom DNS (stage 4).
+- Not done: Arabic/Health shots not recaptured; emulator killed. Providers shot has status bar over a card (cosmetic).
+- Remaining: stage 7 only.
+
 ## Decisions taken
+- Stage 6: 7 screenshots (Play allows 2-8); captions short, no CTA/ranking words.
 - Version 1.1.0 / versionCode 2.
 - Pause options are 5/15/60 min. Pause is disabled when always-on lockdown is on.
 - Widget uses RemoteViews, with no Glance dependency.
@@ -63,8 +79,7 @@ Not tested: no unit test for the oversized body (MockWebServer not in offline ca
 - Custom provider is named by its hostname. Pause resume uses AlarmManager `setAndAllowWhileIdle` (inexact, no permission). Widget has no config screen.
 
 ## Pending / blocked
-- **Pending: stage 5 release (Sonnet).** Next action: open a new session, pick Sonnet, type `Follow TokenSavinPlan.md. Continue Wiz DNS Changer.` Fix the "Five trusted providers" subtitle, commit, push, let CI build the signed AAB, validate it.
+- **Pending: stage 7 Play Console (Sonnet, Chrome).** Next action: new session, pick Sonnet, type `Follow TokenSavinPlan.md. Continue Wiz DNS Changer.` Upload `dist/ci` AAB, paste release notes, upload `store-assets/screenshots/1-7.png`. Stop for approval before Data safety and before submit.
 - Pending (user): test the widget and Doze auto-resume on the phone (see Not verified).
-- Then stage 6 listing (screenshots may need a 1.1.0 refresh), stage 7 Play Console.
-- Untracked/uncommitted: all stage 2 and 3 work. Nothing committed or pushed.
+- Stage 6 files uncommitted (README, STATUS, store-assets).
 - Blocked: none.
