@@ -1,0 +1,22 @@
+Wiz DNS Changer mengalihkan ponsel Anda ke DNS pribadi terenkripsi dengan satu ketukan. Pilih penyedia tepercaya atau tambahkan alamat DNS-over-HTTPS sendiri, dengan status dalam bahasa sederhana.
+
+FITUR
+• DNS terenkripsi (DNS over HTTPS) satu ketukan untuk semua aplikasi
+• Penyedia: Cloudflare, Google DNS, Quad9, AdGuard DNS, CleanBrowsing
+• Profil: Standar, Keamanan, Filter (iklan dan pelacak), Keluarga
+• DNS kustom: diuji sebelum disimpan
+• Tes kecepatan dengan «Pakai yang tercepat»
+• Pemeriksaan kesehatan: memastikan DNS memakai penyedia pilihan Anda
+• Kartu jaringan: jenis koneksi, IPv6, dan DNS pribadi Android
+• Jeda 5, 15, atau 60 menit, aktif kembali otomatis
+• Mode DNS pribadi Android tanpa VPN
+• Ubin Pengaturan Cepat dan widget
+• 12 bahasa, termasuk Arab dan Persia
+
+KENAPA ADA IKON KUNCI?
+Aplikasi memakai fitur VPN Android hanya untuk membawa pencarian DNS. Lalu lintas lain tidak melewati aplikasi. Ping, pemandu jaringan kami, menjelaskan setiap status.
+
+PRIVASI
+Tanpa akun. Aplikasi tidak menyimpan atau mencatat situs yang Anda cari. Kueri DNS dikirim ke penyedia pilihan Anda, bukan ke Wiz Labs.
+
+Wiz DNS Changer dibuat oleh Wiz Labs.

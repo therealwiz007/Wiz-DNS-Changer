@@ -21,8 +21,8 @@ object DnsColors {
     val goodD = Color(0xFF34D399); val warnD = Color(0xFFFBBF24); val badD = Color(0xFFF87171)
     // light
     val bgL = Color(0xFFF5F7FC); val surfaceL = Color(0xFFFFFFFF); val surfaceHiL = Color(0xFFEBEFF8); val lineL = Color(0xFFDCE2EF)
-    val primaryL = Color(0xFF2457E6); val signalL = Color(0xFF0891B2); val textL = Color(0xFF0B1220); val mutedL = Color(0xFF5B6785)
-    val goodL = Color(0xFF0E9F6E); val warnL = Color(0xFFB7791F); val badL = Color(0xFFD93636)
+    val primaryL = Color(0xFF2457E6); val signalL = Color(0xFF0E7490); val textL = Color(0xFF0B1220); val mutedL = Color(0xFF5B6785)
+    val goodL = Color(0xFF0B7F58); val warnL = Color(0xFF8F5D12); val badL = Color(0xFFC42B2B)
 }
 
 object DnsShapes {

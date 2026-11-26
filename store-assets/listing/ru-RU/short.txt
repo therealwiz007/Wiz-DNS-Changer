@@ -1,0 +1,1 @@
+Шифрованный DNS в одно касание. Cloudflare, Google, Quad9, AdGuard, семья.

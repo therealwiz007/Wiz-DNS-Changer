@@ -1,0 +1,22 @@
+Wiz DNS Changer telefonunuzu tek dokunuşla özel ve şifreli DNS'e geçirir. Güvenilir bir sağlayıcı seçin ya da kendi DNS-over-HTTPS adresinizi ekleyin; durumu sade dille görün.
+
+NE YAPAR
+• Tüm uygulamalar için tek dokunuşla şifreli DNS (DNS over HTTPS)
+• Sağlayıcılar: Cloudflare, Google DNS, Quad9, AdGuard DNS, CleanBrowsing
+• Profiller: Standart, Güvenlik, Filtreleme (reklam ve izleyiciler), Aile
+• Özel DNS: kaydedilmeden önce test edilir
+• Hız testi ve «En hızlıyı kullan»
+• Sağlık denetimi: DNS'in seçtiğiniz sağlayıcıdan gittiğini doğrular
+• Ağ kartı: bağlantı türü, IPv6 ve Android Özel DNS durumu
+• 5, 15 veya 60 dakika duraklatma, kendiliğinden geri açılır
+• VPN olmadan Android Özel DNS modu
+• Hızlı Ayarlar karosu ve ana ekran widget'ı
+• Arapça ve Farsça dahil 12 dil
+
+NEDEN ANAHTAR SİMGESİ GÖRÜNÜR?
+Uygulama Android'in VPN özelliğini yalnızca DNS sorgularını taşımak için kullanır. Diğer trafiğiniz uygulamadan geçmez. Ağ rehberimiz Ping her durumu açıklar.
+
+GİZLİLİK
+Hesap yok. Uygulama baktığınız siteleri saklamaz veya kaydetmez. DNS sorguları Wiz Labs'a değil, seçtiğiniz sağlayıcıya gider.
+
+Wiz DNS Changer, Wiz Labs tarafından yapılmıştır.

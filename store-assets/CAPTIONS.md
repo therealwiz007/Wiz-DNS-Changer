@@ -1,8 +1,16 @@
-# Screenshot captions (1.1.0). Frame: shot-frame.html. No ranking, price or call-to-action words.
-1. 1-home.png — Encrypted DNS in one tap
-2. 2b-paused.png — Pause for 5, 15 or 60 minutes
-3. 2-speed.png — Measure real DNS response times
-4. 3-providers.png — Add your own DNS address
-5. 4-health.png — Check your DNS health
-6. 5-privatedns.png — Android Private DNS, no VPN
-7. 6-arabic.png — 12 languages, right-to-left included
+# Screenshot captions (1080x1920 framed, real emulator captures)
+
+Order and headlines (max 32 characters) as planned in the handoff, section 22. Raw captures are in `raw/`, the frame is `shot-frame.html` (`?n=1..8`).
+
+| # | Headline | Chars | Screen (real capture) |
+|---|---|---|---|
+| 1 | Private DNS in one tap | 22 | Home, connected, session stats |
+| 2 | Pick a trusted provider | 23 | Providers list |
+| 3 | Profiles for every need | 23 | Profile cards |
+| 4 | Find the fastest DNS | 20 | Speed results + Use fastest |
+| 5 | Check your DNS health | 21 | Health, all checks passed |
+| 6 | Add your own DNS | 16 | Custom DNS saved (Ping, 32 dp) |
+| 7 | Pause when you need to | 22 | Home paused, countdown |
+| 8 | 12 languages, dark & light | 26 | Arabic, light theme, Home (RTL) |
+
+Translated captions: not produced. Other locales use these same images (Play falls back to the default graphics).

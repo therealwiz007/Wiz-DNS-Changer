@@ -1,0 +1,1 @@
+DNS mã hóa chỉ một chạm. Cloudflare, Google, Quad9, AdGuard và bộ lọc gia đình.

@@ -1,0 +1,1 @@
+Tek dokunuşla şifreli DNS. Cloudflare, Google, Quad9, AdGuard ve aile filtresi.

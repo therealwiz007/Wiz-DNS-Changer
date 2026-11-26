@@ -46,7 +46,7 @@ val DarkPal = Pal(
     dark = true,
     bg = DnsColors.bgD, card = DnsColors.surfaceD, cardHi = DnsColors.surfaceHiD, line = DnsColors.lineD,
     text = DnsColors.textD, muted = DnsColors.mutedD,
-    accent = DnsColors.primaryD, accentText = DnsColors.primaryD, onAccent = Color.White,
+    accent = DnsColors.primaryD, accentText = DnsColors.primaryD, onAccent = DnsColors.bgD,
     good = DnsColors.goodD, warn = DnsColors.warnD, bad = DnsColors.badD, signal = DnsColors.signalD, scrim = Color(0xCC070B14),
 )
 

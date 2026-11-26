@@ -1,0 +1,1 @@
+DNS criptografado em um toque. Cloudflare, Google, Quad9, AdGuard, família.

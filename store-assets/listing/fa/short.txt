@@ -1,0 +1,1 @@
+DNS رمزگذاری‌شده با یک لمس. Cloudflare، Google، Quad9، AdGuard و فیلتر خانواده.

@@ -1,0 +1,22 @@
+Wiz DNS Changer chuyển điện thoại của bạn sang DNS riêng tư, được mã hóa chỉ với một chạm. Chọn nhà cung cấp đáng tin cậy hoặc thêm địa chỉ DNS-over-HTTPS của riêng bạn, kèm trạng thái dễ hiểu.
+
+TÍNH NĂNG
+• DNS mã hóa (DNS over HTTPS) một chạm cho mọi ứng dụng
+• Nhà cung cấp: Cloudflare, Google DNS, Quad9, AdGuard DNS, CleanBrowsing
+• Hồ sơ: Tiêu chuẩn, Bảo mật, Lọc (quảng cáo và trình theo dõi), Gia đình
+• DNS tùy chỉnh: được kiểm tra trước khi lưu
+• Kiểm tra tốc độ và «Dùng nhanh nhất»
+• Kiểm tra sức khỏe: xác nhận DNS đi qua nhà cung cấp bạn chọn
+• Thẻ mạng: loại kết nối, IPv6 và DNS riêng tư của Android
+• Tạm dừng 5, 15 hoặc 60 phút, tự bật lại
+• Chế độ DNS riêng tư của Android, không cần VPN
+• Ô Cài đặt nhanh và tiện ích màn hình chính
+• 12 ngôn ngữ, gồm tiếng Ả Rập và Ba Tư
+
+VÌ SAO HIỆN BIỂU TƯỢNG CHÌA KHÓA?
+Ứng dụng chỉ dùng tính năng VPN của Android để chuyển các truy vấn DNS. Lưu lượng khác không đi qua ứng dụng. Ping, người dẫn đường mạng của chúng tôi, giải thích từng trạng thái.
+
+QUYỀN RIÊNG TƯ
+Không cần tài khoản. Ứng dụng không lưu hay ghi lại các trang bạn truy cập. Truy vấn DNS gửi tới nhà cung cấp bạn chọn, không gửi tới Wiz Labs.
+
+Wiz DNS Changer do Wiz Labs tạo ra.

@@ -1,0 +1,22 @@
+Wiz DNS Changer bascule votre téléphone sur un DNS privé et chiffré en un geste. Choisissez un fournisseur de confiance ou ajoutez votre propre adresse DNS over HTTPS, avec un état en langage clair.
+
+FONCTIONS
+• DNS chiffré (DNS over HTTPS) en un geste pour toutes les applis
+• Fournisseurs : Cloudflare, Google DNS, Quad9, AdGuard DNS, CleanBrowsing
+• Profils : Standard, Sécurité, Filtrage (publicités et traqueurs), Famille
+• DNS personnalisé : testé avant d'être enregistré
+• Test de vitesse puis « Utiliser le plus rapide »
+• Bilan de santé : confirme que votre DNS passe par le fournisseur choisi
+• Carte réseau : type de connexion, IPv6 et DNS privé d'Android
+• Pause de 5, 15 ou 60 minutes, réactivation automatique
+• Mode DNS privé d'Android, sans VPN
+• Tuile Réglages rapides et widget
+• 12 langues, dont l'arabe et le persan
+
+POURQUOI UNE ICÔNE DE CLÉ ?
+L'appli utilise la fonction VPN d'Android uniquement pour acheminer les requêtes DNS. Le reste de votre trafic ne passe pas par l'appli. Ping, notre guide réseau, explique chaque état.
+
+CONFIDENTIALITÉ
+Sans compte. L'appli ne stocke ni n'enregistre les sites consultés. Les requêtes DNS vont au fournisseur choisi, pas à Wiz Labs.
+
+Wiz DNS Changer est conçu par Wiz Labs.

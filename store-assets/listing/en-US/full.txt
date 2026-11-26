@@ -1,0 +1,32 @@
+Wiz DNS Changer switches your phone to private, encrypted DNS in one tap.
+Pick a trusted DNS provider, or add your own DNS-over-HTTPS address, and see
+plain-language status for everything the app changes.
+
+WHAT IT DOES
+• One-tap encrypted DNS (DNS over HTTPS) for every app on your phone
+• Providers: Cloudflare, Google DNS, Quad9, AdGuard DNS, CleanBrowsing
+• Profiles: Standard, Security (malware blocking), Filtering (ads and trackers), Family
+• Custom DNS: add any DNS-over-HTTPS address; it is tested before it is saved
+• Speed test: measures real response times on your network, then "Use fastest"
+• Health check: confirms your DNS really goes through the provider you chose
+• Network card: connection type, IPv6 and Android Private DNS status
+• Pause for 5, 15 or 60 minutes; it turns back on by itself
+• Private DNS mode: use Android's built-in Private DNS with no VPN at all
+• Quick Settings tile and home-screen widget
+• 12 languages, including Arabic and Persian
+
+WHY ANDROID SHOWS A KEY ICON
+The app uses Android's VPN feature only to carry DNS lookups. Your other
+traffic is not routed through the app. Ping, our little network guide,
+explains each state as you go.
+
+PRIVACY
+No account. The app does not store or log the websites you look up.
+DNS queries go to the provider you choose, not to Wiz Labs.
+
+QUESTIONS
+Does it change my IP address? No. It changes only which DNS provider answers your lookups.
+Will it make downloads faster? Not necessarily. The speed test measures DNS response time, not internet speed.
+What does filtering block? Only domains the chosen provider filters.
+
+Wiz DNS Changer is made by Wiz Labs.

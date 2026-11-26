@@ -8,6 +8,7 @@ import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -105,7 +106,7 @@ fun PauseRow(s: VpnStatus, onResume: () -> Unit, onPause: (Int) -> Unit, modifie
         PrimaryButton(stringResource(R.string.resume_now), modifier.fillMaxWidth(), onClick = onResume)
         return
     }
-    Row(modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
+    Row(modifier.fillMaxWidth().horizontalScroll(androidx.compose.foundation.rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
         Text(stringResource(R.string.pause_for), style = MaterialTheme.typography.labelLarge, color = p.muted, modifier = Modifier.padding(end = 4.dp))
         DnsVpnService.PAUSE_MINUTES.forEach { m ->
             Chip(if (m >= 60) stringResource(R.string.pause_hour) else stringResource(R.string.pause_min, m), selected = false) { onPause(m) }

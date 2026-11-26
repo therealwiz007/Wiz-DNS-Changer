@@ -1,0 +1,1 @@
+Encrypted DNS in one tap. Cloudflare, Google, Quad9, AdGuard & family filter.

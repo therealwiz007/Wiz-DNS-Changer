@@ -30,6 +30,9 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.statusBars
+import androidx.compose.foundation.layout.windowInsetsTopHeight
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -283,6 +286,8 @@ private fun MainUi(vm: AppViewModel, prefs: AppSettings, connectRequest: Int, au
                     }
                 }
             }
+            // Scrim so scrolled content never runs under the clock and status icons.
+            Box(Modifier.align(Alignment.TopStart).fillMaxWidth().windowInsetsTopHeight(WindowInsets.statusBars).background(p.bg))
         }
         BottomBar(tab) { sub = null; tab = it }
     }
@@ -291,6 +296,13 @@ private fun MainUi(vm: AppViewModel, prefs: AppSettings, connectRequest: Int, au
 @Composable
 private fun BottomBar(current: Tab, onSelect: (Tab) -> Unit) {
     val p = LocalPal.current
+    // Bar labels stop growing at 130% so four tabs always fit (the rest of the app scales fully).
+    val d = androidx.compose.ui.platform.LocalDensity.current
+    androidx.compose.runtime.CompositionLocalProvider(androidx.compose.ui.platform.LocalDensity provides androidx.compose.ui.unit.Density(d.density, minOf(d.fontScale, 1.3f))) { BottomBarContent(current, onSelect, p) }
+}
+
+@Composable
+private fun BottomBarContent(current: Tab, onSelect: (Tab) -> Unit, p: com.wizlabs.dnschanger.ui.Pal) {
     Column(Modifier.fillMaxWidth().background(p.card)) {
         Box(Modifier.fillMaxWidth().height(1.dp).background(p.line))
         val pos by androidx.compose.animation.core.animateFloatAsState(current.ordinal.toFloat(), androidx.compose.animation.core.spring(0.8f, 380f), label = "tabPos")
@@ -323,7 +335,7 @@ private fun BottomBar(current: Tab, onSelect: (Tab) -> Unit) {
                             Tab.SETTINGS -> Icon(Icons.Filled.Settings, null, tint = c)
                         }
                     }
-                    Text(stringResource(t.label), style = MaterialTheme.typography.labelMedium, color = c, modifier = Modifier.padding(top = 2.dp))
+                    Text(stringResource(t.label), style = MaterialTheme.typography.labelMedium, color = c, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis, modifier = Modifier.padding(top = 2.dp, start = 2.dp, end = 2.dp))
                 }
             }
         }

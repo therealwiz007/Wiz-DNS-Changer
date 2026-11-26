@@ -1,11 +1,14 @@
 # Wiz DNS Changer
 
-**Play title:** Wiz DNS Changer: Fast & Safe (28/30 chars) · **Launcher:** Wiz DNS · **Package:** `com.wizlabs.dnschanger` · Wiz Labs
+**Play title:** Wiz DNS Changer: Private DNS (28/30 chars) · **Launcher label:** DNS Changer · **Package:** `com.wizlabs.dnschanger` · Wiz Labs
 
 Encrypted DNS in one tap with five trusted providers, or your own DoH server. Kotlin + Jetpack Compose, minSdk 26, targetSdk 36.
-Release APK is about 1.6 MB.
+Release APK is about 1.7 MB (2.0.0). Ads-ready, no ad SDK: nothing ad-related loads (`AdsSetup.ENABLED = false`).
 
-## Features (v1.1.0)
+**2.0.0 look:** "Cobalt Shield" identity (ink navy, cobalt, cyan signal), Space Grotesk + JetBrains Mono, mascot **Ping** (code-drawn, `ui/mascot/`, brain in `engine/PingBrain.kt`).
+
+## Features (v2.0.0)
+- New in 2.0.0: Cobalt Shield redesign of every screen, Ping mascot, Network card (connection type, IPv6, Private DNS, VPN, resolver; no SSID), explained profile cards with a Recommended badge, "Use fastest" on the speed test, Health "Apps use this provider" check (confirmed only when the lookup went through the tunnel), text-free icon.
 - One-tap connect/disconnect. States: Disconnected, Connecting, Connected, Reconnecting, Connection failed.
 - Five built-in providers, all over DNS-over-HTTPS (RFC 8484): Cloudflare, Google DNS, Quad9, AdGuard DNS,
   CleanBrowsing Family. Defined once in `dns/Providers.kt`. Endpoints were checked live on 2026-11-16.
@@ -94,26 +97,17 @@ then run `gradle :app:bundleRelease`.
 - Data safety: no data collected or shared by the app. If Play services diagnostics apply, follow the
   PDF Master pattern. Privacy policy: `privacy-policy.html` (also bundled in assets).
 
-## Store listing draft
-**Short (80):** Encrypted DNS in one tap: Cloudflare, Google, Quad9, AdGuard & family filter.
+## Store listing
+See `store-assets/listing/<locale>/{title,short,full}.txt` and `store-assets/listing/COUNTS.md` (title 28/30, short 77/80, full 1635/4000 for en-US). Other locales are machine-written and need native review.
 
-**Full:**
-Wiz DNS Changer switches your phone to encrypted DNS in one tap.
-
-- 5 trusted providers (or add your own DNS-over-HTTPS address): Cloudflare (1.1.1.1), Google Public DNS (8.8.8.8), Quad9 (9.9.9.9),
-  AdGuard DNS and CleanBrowsing Family.
-- DNS-over-HTTPS encryption, so lookups aren't sent in plain text on your network.
-- Profiles: Standard, Security (blocks known malicious domains), Ad & Tracker Filtering, Family Protection.
-- Find Fastest DNS: real measured response times from your network, ranked by median.
-- DNS Health: check resolution, response time and connectivity.
-- Pause protection for 5, 15 or 60 minutes. Home-screen widget and Quick Settings tile.
-- Session stats: answered, failed, success rate and a response-time graph.
-- Always-on support, light and dark themes.
-- Private DNS helper: set Android's built-in Private DNS without a VPN.
-- No account. No DNS history. Only DNS lookups use the local VPN; your other traffic is untouched.
-
-DNS response time measures domain lookup speed. It doesn't change overall internet speed or guarantee lower
-ping. Filtering covers only the domains each provider filters.
+## Release notes 2.0.0 (Play "What's new", under 500 chars)
+- A fresh look: new design, dark and light themes
+- Meet Ping, a little guide who explains each state
+- Network card: connection type, IPv6 and Private DNS at a glance
+- Profile cards that say what each one blocks
+- One-tap "Use fastest" after a speed test
+- Health check now confirms your apps use your provider
+- New app icon
 
 ## Release notes 1.1.0 (Play "What's new", under 500 chars)
 - Add your own DNS-over-HTTPS server
@@ -124,5 +118,6 @@ ping. Filtering covers only the domains each provider filters.
 - Fixes for right-to-left languages
 
 ## Changelog
+- **2.0.0 (3)** Cobalt Shield redesign, Ping mascot, Network card, profile cards, Use fastest, Health provider check, new icon and widget style, ad SDK removed (ads-ready only), launcher label "DNS Changer".
 - **1.1.0 (2)** Custom DNS provider, pause timer, session stats, home-screen widget, motion/UI overhaul.
 - **1.0.0 (1)** First release: five DoH providers, profiles, Speed, Health, Private DNS helper, tile.
