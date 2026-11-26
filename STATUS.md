@@ -1,6 +1,41 @@
 # Wiz DNS Changer — STATUS
 
-**Current stage:** 6 done. Next: stage 7 — Play Console (upload AAB, release notes, new screenshots). **Model: Sonnet, Chrome.**
+## 2.0.0 redesign (Sonnet, 2026-11-26) — branch `redesign/wiz-dns-v2.0.0`
+
+**Drift from the handoff (checked against the repo):**
+- `STATUS.md` was modified and uncommitted at start (kept; now committed with the 2.0.0 notes).
+- `wiz-ads/sync.sh --no-sdk` already existed (version 0.3). No tool work needed.
+- The old store folder had 7 screenshots plus `raw/` captures (handoff said 7): all deleted and replaced by 8.
+- The Speed screen already had a "Use fastest" style button (selects the winner, switches live when connected); it was restyled and re-labelled for N3.
+- `ShieldHero` already existed (rings); redrawn as the hex shield with signal arcs.
+
+**Results (verified):**
+- Unit tests: 75 pass, 0 fail (54 old + 13 PingBrain + 3 NetworkInfo + 4 AdsSetup + AdGate).
+- Release R8 APK (unsigned): 1,743,432 bytes = 1.66 MB (limit 2.8 MB, 1.1.0 was 2.03 MB).
+- Release APK (debug-signed copy) on `wiz35` API 35: cold start 488 / 228 / 279 ms (median 279 ms, limit 1200); PSS 27.5 MB (limit 130); idle CPU 0.0% 10 s after last touch.
+- Emulator (real release build): onboarding, Home off/connected/paused, connect, provider switch while connected (Cloudflare to Quad9, status kept "Protected"), disconnect, Providers (profiles and providers), custom DNS saved (dns.google, Ping success row) and an invalid concatenated URL (error shown, nothing saved), Speed test + "Use fastest" (switched provider, Health then showed "Confirmed: Cloudflare"), Health connected 4/4 and off 3/3 ("Could not confirm"), Arabic RTL light, 200% font scale (usable, scrolls), animator scale 0 (no crash, CPU 0).
+- Dependencies: `releaseRuntimeClasspath` has no ads-mobile-sdk or user-messaging-platform; `grep` of `com.google.android.(libraries.ads|ump)` in `app/src` = 0; `FFC400` in `app/src` = 0.
+- Contrast (computed): dark text/bg 17.3, muted/bg 6.7, primary/bg 5.1, primary/surface 4.8, dark onPrimary (#070B14)/primary 5.1; light text/bg 17.5, muted/bg 5.3, primary/surface 5.9, white/primary 5.9, good 5.0, warn 5.6, bad 5.3, signal 5.4 (see deviations).
+
+**NOT TESTED / NOT DONE:** see `SONNET_TO_HAIKU.md` (widget on a launcher, tile toggle, Doze resume, Always-on lockdown notice, TalkBack, jank numbers, tablet/small phone/landscape/API 26-29, Persian and other locales visually, splash animation, baseline profile update).
+
+**Decisions taken (no questions asked):**
+- Kept the `Pal` adapter name over the new `DnsColors` tokens (screens read one palette) instead of deleting it: less churn, same tokens. Tokens live in `ui/theme/DnsTokens.kt`.
+- Dark `onPrimary` is `#070B14`, not white (white on `#3D7BFF` is only 3.8:1). Light-theme good/warn/bad/signal were darkened (`#0B7F58`, `#8F5D12`, `#C42B2B`, `#0E7490`) to reach 4.5:1 for small text. Spec dark tokens and primaries are unchanged.
+- Fonts: both variable fonts subset to Latin with fonttools, 100 KB total (`res/font/`); body text stays system sans.
+- Icon concept A (shield + signal arcs + antenna dot) chosen from `store-assets/icon-concepts/` (A shield, B bot visor, C orb). Reason: it is the handoff §15 brief, reads at 48 px as one bold silhouette, and differs from rival generic glyphs. B (the bot face) was the most distinctive but too similar to generic assistant icons at 48 px.
+- Splash: theme attributes only (API 31 `windowSplashScreen*`, icon = shield, branding image = "Wiz DNS" wordmark converted to a vector path from Space Grotesk). No splash animation (AVD) built.
+- "Use fastest" button sits in the winner card above the ranked list (the card already existed there), not under the list.
+- Ads: added `AdsSetup.kt` (slots home/speed native, settings banner, adfree rewarded row; all render nothing), debug guard, `AdsSetupTest`. Providers is treated as a no-ad screen entirely. The global bottom banner was removed. The rewarded "adfree" row is not drawn in Settings because there is no rewarded ad in this build.
+- Widget restyled via colours and background only (keeps the existing layout, state-tinted shield icon); `previewLayout` added.
+- Launcher label is `app_label` = "DNS Changer" (app, widget). In-app wordmark and strings still say "Wiz DNS".
+- Status bar scrim added in `MainActivity` so scrolled content never runs under the clock.
+- Bottom bar labels stop scaling at 130% and the pause row scrolls horizontally, so 200% font scale works.
+- Translations of 55 new strings in 11 locales and the store listings are machine-written, not native-reviewed.
+- Privacy policy (both copies) updated: Network card, no ad SDK, "ads by Google AdMob may come later", new colours, date 26 Nov 2026.
+- Listing keeps title "Wiz DNS Changer: Private DNS" (28/30).
+
+**Current stage:** 7 submitted 2026-11-23, in Google review. Remaining: confirm publication.
 **Shipped:** 1.0.0 (versionCode 1). Verified on wiz35 emulator 2026-11-16 (see README).
 **Full plan:** `/Users/aashish/.claude/plans/hashed-popping-phoenix-of-9ae0134e-9449-437d-9749-035a8b2b2dcc.md`
 
@@ -67,7 +102,16 @@ Not tested: no unit test for the oversized body (MockWebServer not in offline ca
 - Not done: Arabic/Health shots not recaptured; emulator killed. Providers shot has status bar over a card (cosmetic).
 - Remaining: stage 7 only.
 
+## Stage 7 result (2026-11-23, Sonnet, Chrome): Play Console, NOT yet sent for review
+- Closed testing - Alpha (same track as 1.0.0): created release `1.1.0 (2)`, uploaded `Wiz DNS Changer (1.1.0).aab` (versionCode 2 confirmed by Play), release notes pasted (en-US, 6 bullets). Only warning: no native debug symbols (same as 1.0.0, ignored). Saved to Publishing overview. Not submitted.
+- Main store listing (en-US): deleted 6 old 1.0.0 screenshots, uploaded the 7 new ones (7/8), Home first. Saved as draft. Icon and feature graphic unchanged.
+- 2026-11-23: user approved. Submitted 1 change ("1.1.0 (2) Start full rollout", Closed testing - Alpha) from Publishing overview. Status "Changes in review"; Play was still running its quick pre-checks (up to ~14 min), then review (typically up to 7 days).
+- Remaining: check Publishing overview / Submission activity later to confirm review passed and 1.1.0 is live to testers. Check the screenshot order on the live listing.
+- Data safety: unchanged from 1.0.0, no edits made.
+- Note: 1.0.0 is on Closed testing only (no production release yet). The new release replaces it on that track.
+
 ## Decisions taken
+- Stage 7: release goes to the same closed-testing track as 1.0.0; release name `1.1.0 (2)`.
 - Stage 6: 7 screenshots (Play allows 2-8); captions short, no CTA/ranking words.
 - Version 1.1.0 / versionCode 2.
 - Pause options are 5/15/60 min. Pause is disabled when always-on lockdown is on.
@@ -81,5 +125,5 @@ Not tested: no unit test for the oversized body (MockWebServer not in offline ca
 ## Pending / blocked
 - **Pending: stage 7 Play Console (Sonnet, Chrome).** Next action: new session, pick Sonnet, type `Follow TokenSavinPlan.md. Continue Wiz DNS Changer.` Upload `dist/ci` AAB, paste release notes, upload `store-assets/screenshots/1-7.png`. Stop for approval before Data safety and before submit.
 - Pending (user): test the widget and Doze auto-resume on the phone (see Not verified).
-- Stage 6 files uncommitted (README, STATUS, store-assets).
+- All work committed and pushed.
 - Blocked: none.
