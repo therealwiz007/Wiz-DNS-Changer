@@ -71,18 +71,31 @@ fun HealthRing(passed: Int, total: Int, color: Color, modifier: Modifier = Modif
     }
 }
 
-/** Onboarding hero: the shield with a few rings that radiate out, then settle to a still frame. */
+/** Hero shield: hex-rounded shield with a cobalt-to-cyan rim and one travelling signal dot (24 fps, still when idle). */
 @Composable
 fun ShieldHero(color: Color, modifier: Modifier = Modifier.size(132.dp)) {
-    val clock = rememberThrottledClock(rememberMotionAllowed(), 30)
-    Box(modifier, contentAlignment = Alignment.Center) {
-        Canvas(Modifier.matchParentSize()) {
-            for (i in 0 until 3) {
-                val t = ((clock.value / 2.4f) + i / 3f) % 1f
-                drawCircle(color.copy(alpha = (1f - t) * 0.35f), radius = size.minDimension / 2 * (0.5f + 0.5f * t), style = Stroke(2.dp.toPx()))
-            }
+    val p = LocalPal.current
+    val clock = rememberThrottledClock(rememberMotionAllowed(), 24)
+    Canvas(modifier) {
+        val w = size.width; val h = size.height
+        val path = androidx.compose.ui.graphics.Path().apply {
+            moveTo(w * 0.5f, h * 0.06f); lineTo(w * 0.86f, h * 0.2f); lineTo(w * 0.86f, h * 0.48f)
+            cubicTo(w * 0.86f, h * 0.72f, w * 0.7f, h * 0.88f, w * 0.5f, h * 0.96f)
+            cubicTo(w * 0.3f, h * 0.88f, w * 0.14f, h * 0.72f, w * 0.14f, h * 0.48f)
+            lineTo(w * 0.14f, h * 0.2f); close()
         }
-        ShieldGlyph(color, Modifier.size(72.dp))
+        val rim = Brush.linearGradient(listOf(p.accent, p.signal), Offset(0f, 0f), Offset(w, h))
+        drawPath(path, p.card)
+        drawPath(path, rim, style = Stroke(w * 0.05f, join = androidx.compose.ui.graphics.StrokeJoin.Round))
+        // three signal arcs inside
+        for (i in 1..3) {
+            val r = w * 0.09f * i
+            drawArc(p.signal.copy(alpha = 1f - i * 0.2f), -135f, 90f, false, Offset(w * 0.5f - r, h * 0.62f - r), androidx.compose.ui.geometry.Size(2 * r, 2 * r), style = Stroke(w * 0.035f, cap = StrokeCap.Round))
+        }
+        drawCircle(p.signal, w * 0.045f, Offset(w * 0.5f, h * 0.62f))
+        // one dot travelling along the rim
+        val t = (clock.value / 3.2f) % 1f
+        val a = t * 2f * Math.PI.toFloat()
+        drawCircle(Color.White, w * 0.03f, Offset(w * 0.5f + (w * 0.36f) * kotlin.math.sin(a), h * 0.5f - (h * 0.44f) * kotlin.math.cos(a)))
     }
 }
-

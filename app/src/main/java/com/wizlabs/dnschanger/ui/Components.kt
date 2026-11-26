@@ -45,11 +45,14 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.compose.foundation.layout.heightIn
 import com.wizlabs.dnschanger.dns.DnsError
 import com.wizlabs.dnschanger.R
 import androidx.annotation.StringRes
@@ -72,6 +75,7 @@ fun WizCard(
     Column(
         modifier
             .graphicsLayer { scaleX = scale; scaleY = scale }
+            .then(if (!p.dark) Modifier.shadow(2.dp, CardShape, ambientColor = Color(0x0F0B1220), spotColor = Color(0x0F0B1220)) else Modifier)
             .clip(CardShape)
             .background(p.card)
             .then(if (border != null) Modifier.border(BorderStroke(1.dp, border), CardShape) else Modifier.border(BorderStroke(1.dp, p.line), CardShape))
@@ -108,7 +112,8 @@ fun PrimaryButton(text: String, modifier: Modifier = Modifier, enabled: Boolean 
             .graphicsLayer { scaleX = scale; scaleY = scale; alpha = if (enabled) 1f else 0.45f }
             .clip(RoundedCornerShape(14.dp))
             .background(p.accent)
-            .clickable(enabled = enabled, interactionSource = source, indication = null, onClick = onClick)
+            .clickable(enabled = enabled, interactionSource = source, indication = null, role = androidx.compose.ui.semantics.Role.Button, onClick = onClick)
+            .heightIn(min = 52.dp)
             .padding(horizontal = 20.dp, vertical = 14.dp),
         contentAlignment = Alignment.Center,
     ) { Text(text, style = MaterialTheme.typography.labelLarge, color = p.onAccent) }
@@ -122,6 +127,7 @@ fun GhostButton(text: String, modifier: Modifier = Modifier, color: Color = Loca
             .clip(RoundedCornerShape(14.dp))
             .background(p.cardHi)
             .clickable(onClick = onClick)
+            .heightIn(min = 48.dp)
             .padding(horizontal = 18.dp, vertical = 12.dp),
         contentAlignment = Alignment.Center,
     ) { Text(text, style = MaterialTheme.typography.labelLarge, color = color, maxLines = 1) }
@@ -206,14 +212,15 @@ fun PageTitle(title: String, subtitle: String? = null) {
     }
 }
 
-/** Small neutral provider badge: initials in a rounded square. No third-party logos are used. */
+/** Logo-free monogram tile: the first letter in mono on a 14% tint. No third-party logos are used. */
 @Composable
-fun ProviderBadge(name: String, selected: Boolean, size: Dp = 44.dp) {
+fun ProviderBadge(name: String, selected: Boolean, size: Dp = 36.dp) {
     val p = LocalPal.current
-    val bg by animateColorAsState(if (selected) p.accent else p.cardHi, tween(250), label = "badge")
-    val fg by animateColorAsState(if (selected) p.onAccent else p.text, tween(250), label = "badgefg")
-    Box(Modifier.size(size).clip(RoundedCornerShape(12.dp)).background(bg), contentAlignment = Alignment.Center) {
-        Text(name.split(' ').map { it.first() }.take(2).joinToString(""), color = fg, fontWeight = FontWeight.Black, style = MaterialTheme.typography.titleMedium)
+    val tint = if (selected) p.accent else p.muted
+    val bg by animateColorAsState(tint.copy(alpha = 0.14f), tween(250), label = "badge")
+    val fg by animateColorAsState(if (selected) p.accentText else p.text, tween(250), label = "badgefg")
+    Box(Modifier.size(size).clip(RoundedCornerShape(10.dp)).background(bg), contentAlignment = Alignment.Center) {
+        Text(name.first().uppercase(), color = fg, style = com.wizlabs.dnschanger.ui.theme.DnsMono.stat.copy(fontSize = 17.sp))
     }
 }
 

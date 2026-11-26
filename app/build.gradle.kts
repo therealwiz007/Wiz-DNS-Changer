@@ -1,16 +1,7 @@
-import java.util.Properties
-
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
     id("org.jetbrains.kotlin.plugin.compose")
-}
-
-// Ads switch (WIZ_ADS_PLAN.md). Off by default: the SDK is linked but never touched.
-// Debug test ads only with -PwizAdsEnabled=true. A release with ads on needs ads.properties.
-val wizAdsEnabled = (project.findProperty("wizAdsEnabled") as String?) == "true"
-val adsProps = Properties().apply {
-    rootProject.file("ads.properties").takeIf { it.exists() }?.inputStream()?.use { load(it) }
 }
 
 android {
@@ -21,10 +12,9 @@ android {
         applicationId = "com.wizlabs.dnschanger"
         minSdk = 26
         targetSdk = 36
-        versionCode = 2
-        versionName = "1.1.0"
+        versionCode = 3
+        versionName = "2.0.0"
         resourceConfigurations += listOf("en", "es", "pt-rBR", "in", "hi", "ar", "ru", "tr", "vi", "fr", "de", "fa")
-        buildConfigField("boolean", "WIZ_ADS_ENABLED", "$wizAdsEnabled")
     }
 
     signingConfigs {
@@ -40,18 +30,7 @@ android {
     }
 
     buildTypes {
-        debug {
-            // Google's public test IDs. Only reachable with -PwizAdsEnabled=true.
-            buildConfigField("String", "ADMOB_APP_ID", "\"ca-app-pub-3940256099942544~3347511713\"")
-            buildConfigField("String", "AD_BANNER", "\"ca-app-pub-3940256099942544/9214589741\"")
-            buildConfigField("String", "AD_NATIVE", "\"ca-app-pub-3940256099942544/2247696110\"")
-        }
         release {
-            fun id(k: String) = if (!wizAdsEnabled) "" else
-                adsProps.getProperty(k) ?: error("wizAdsEnabled=true but ads.properties has no '$k'")
-            buildConfigField("String", "ADMOB_APP_ID", "\"${id("appId")}\"")
-            buildConfigField("String", "AD_BANNER", "\"${id("banner")}\"")
-            buildConfigField("String", "AD_NATIVE", "\"${id("native")}\"")
             if (!System.getenv("KEYSTORE_FILE").isNullOrBlank()) signingConfig = signingConfigs.getByName("release")
             isMinifyEnabled = true
             isShrinkResources = true
@@ -86,9 +65,6 @@ dependencies {
     // Play In-App Updates and In-App Review (Java artifacts, used by com.wizlabs.update).
     implementation("com.google.android.play:app-update:2.1.0")
     implementation("com.google.android.play:review:2.0.2")
-    // GMA Next-Gen SDK and UMP, linked but switched off (wizAdsEnabled=false): no init, no requests.
-    implementation("com.google.android.libraries.ads.mobile.sdk:ads-mobile-sdk:1.6.0")
-    implementation("com.google.android.ump:user-messaging-platform:4.0.0")
     debugImplementation("androidx.compose.ui:ui-tooling")
     testImplementation("junit:junit:4.13.2")
 }

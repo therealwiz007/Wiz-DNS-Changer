@@ -65,7 +65,7 @@ fun SessionStatsCard(s: VpnStatus, modifier: Modifier = Modifier) {
             StatCell(stringResource(R.string.stat_success), if (pct == null) "—" else "$pct%", if (pct != null && pct >= 95) p.good else p.text, Modifier.weight(1f))
         }
         if (s.recentMs.size >= 2) {
-            Sparkline(s.recentMs, p.accent, Modifier.fillMaxWidth().padding(top = 14.dp).height(44.dp))
+            Sparkline(s.recentMs, p.signal, Modifier.fillMaxWidth().padding(top = 14.dp).height(44.dp))
             Text(stringResource(R.string.session_spark), style = MaterialTheme.typography.labelSmall, color = p.muted, modifier = Modifier.padding(top = 4.dp))
         }
     }

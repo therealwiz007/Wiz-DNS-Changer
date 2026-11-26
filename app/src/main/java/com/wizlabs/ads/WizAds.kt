@@ -13,8 +13,12 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 
-/** Version of the shared package; stamped by `wiz-ads/sync.sh`. Never edit the copy inside an app. */
-const val WIZ_ADS_VERSION = "0.2"
+/**
+ * Version of the shared package; stamped by `wiz-ads/sync.sh`. Never edit the copy inside an app.
+ * 0.3 adds `sync.sh --no-sdk`: the six SDK-touching files are replaced by no-op stubs (stub/) and
+ * [WIZ_ADS_SDK_LINKED] becomes false in the copy. The 0.2 SDK files themselves are unchanged.
+ */
+const val WIZ_ADS_VERSION = "0.3"
 
 /**
  * True in builds that link the ad SDK (Next-Gen GMA + UMP). From 0.2 every app that syncs this
@@ -22,7 +26,7 @@ const val WIZ_ADS_VERSION = "0.2"
  * [AdsConfig.enabled] (BuildConfig.WIZ_ADS_ENABLED): while that is false the SDK and UMP are
  * never touched. Billing, rewarded, Premium and the notice sheet are not in 0.2 (plan 4.2).
  */
-const val WIZ_ADS_SDK_LINKED = true
+const val WIZ_ADS_SDK_LINKED = false
 
 /**
  * One entry point per app (plan 2.3). `install` is cheap and does no SDK work; it may run in

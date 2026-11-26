@@ -65,7 +65,6 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import com.wizlabs.ads.WizAds
-import com.wizlabs.ads.compose.WizBannerAd
 import com.wizlabs.dnschanger.data.AppSettings
 import com.wizlabs.dnschanger.data.ThemeMode
 import com.wizlabs.dnschanger.ui.AboutScreen
@@ -148,7 +147,7 @@ private fun App(vm: AppViewModel, connectRequest: Int, autoConnectAllowed: Boole
         val p = LocalPal.current
         Box(Modifier.fillMaxSize().background(p.bg)) {
             when {
-                prefs == null -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { com.wizlabs.dnschanger.ui.ShieldGlyph(p.accent, Modifier.size(72.dp)) }
+                prefs == null -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { com.wizlabs.dnschanger.ui.ShieldHero(p.accent, Modifier.size(96.dp)) }
                 !prefs.onboarded -> {
                     DnsUi.busy = true
                     Box(Modifier.statusBarsPadding().navigationBarsPadding()) { Onboarding { vm.finishOnboarding(it); DnsUi.busy = false } }
@@ -266,8 +265,9 @@ private fun MainUi(vm: AppViewModel, prefs: AppSettings, connectRequest: Int, au
                             Tab.PROVIDERS.name -> ProvidersScreen(
                                 status, prefs, customState, { vm.selectProvider(it) }, { vm.selectProfile(it) },
                                 vm::saveCustom, { vm.removeCustom() }, vm::clearCustomState,
+                                speed.results.mapNotNull { (k, v) -> v.medianMs?.let { k to it } }.toMap(),
                             )
-                            Tab.SPEED.name -> SpeedScreen(speed, status, prefs.custom, prefs.provider.id, vm::runSpeedTest) { vm.selectProvider(it) }
+                            Tab.SPEED.name -> SpeedScreen(speed, status, prefs.custom, prefs.provider.id, vm::runSpeedTest, vm::useFastest) { vm.selectProvider(it) }
                             Tab.SETTINGS.name -> SettingsScreen(
                                 prefs, privacyRequired, vm::setTheme, vm::setAutoConnect, vm::setRememberProfile,
                                 onOpen = { sub = it },
@@ -284,7 +284,6 @@ private fun MainUi(vm: AppViewModel, prefs: AppSettings, connectRequest: Int, au
                 }
             }
         }
-        if (sub == null) WizBannerAd(tab.ad)
         BottomBar(tab) { sub = null; tab = it }
     }
 }

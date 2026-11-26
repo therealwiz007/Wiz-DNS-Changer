@@ -39,7 +39,7 @@ data class SpeedState(
 }
 
 /** State of the "Custom DNS" editor: a live test runs before anything is saved. */
-data class CustomState(val testing: Boolean = false, val invalid: Boolean = false, val error: DnsError? = null, val saved: Boolean = false)
+data class CustomState(val testing: Boolean = false, val invalid: Boolean = false, val error: DnsError? = null, val saved: Boolean = false, val ms: Long = 0)
 
 class AppViewModel(app: Application) : AndroidViewModel(app) {
     private val settings = Settings.get(app)
@@ -66,10 +66,12 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         if (url == null) { _custom.value = CustomState(invalid = true); return }
         viewModelScope.launch {
             _custom.value = CustomState(testing = true)
+            val t0 = android.os.SystemClock.elapsedRealtime()
             val err = CustomDns.test(url)
+            val ms = android.os.SystemClock.elapsedRealtime() - t0
             if (err != null) { _custom.value = CustomState(error = err); return@launch }
             settings.saveCustom(url)
-            _custom.value = CustomState(saved = true)
+            _custom.value = CustomState(saved = true, ms = ms)
             if (status.value.tunnelUp) DnsVpnService.connect(getApplication(), CustomDns.provider(url))
         }
     }
@@ -109,6 +111,12 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     fun finishOnboarding(profile: Profile) = viewModelScope.launch {
         settings.selectProfile(profile)
         settings.setOnboarded()
+    }
+
+    /** N3: selects the fastest provider of the finished test; switches the live session when connected. */
+    fun useFastest() {
+        val best = _speed.value.fastest?.provider ?: return
+        selectProvider(best)
     }
 
     fun runSpeedTest() {

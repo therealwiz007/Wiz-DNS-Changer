@@ -43,41 +43,47 @@ import com.wizlabs.dnschanger.vpn.Phase
 import com.wizlabs.dnschanger.vpn.VpnStatus
 import androidx.compose.ui.res.stringResource
 import com.wizlabs.dnschanger.R
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.background
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.ui.draw.clip
+import com.wizlabs.dnschanger.SpeedAdSlot
+import com.wizlabs.dnschanger.engine.PingBrain
+import com.wizlabs.dnschanger.engine.PingInput
+import com.wizlabs.dnschanger.engine.PingScreen
+import com.wizlabs.dnschanger.ui.mascot.Ping
 
 @Composable
 fun ProvidersScreen(
     status: VpnStatus, prefs: AppSettings, customState: CustomState,
     onSelect: (DnsProvider) -> Unit, onProfile: (Profile) -> Unit,
     onSaveCustom: (String) -> Unit, onRemoveCustom: () -> Unit, onResetCustom: () -> Unit,
+    latencies: Map<String, Long> = emptyMap(),
 ) {
     val p = LocalPal.current
+    var seg by rememberSaveable { mutableIntStateOf(0) }
     Column(Modifier.fillMaxWidth()) {
         PageTitle(stringResource(R.string.providers_title), stringResource(R.string.providers_sub))
-        SectionLabel(stringResource(R.string.profiles))
-        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Profile.entries.chunked(2).forEach { row ->
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    row.forEach { pr ->
-                        val selected = prefs.profile == pr
-                        WizCard(Modifier.weight(1f), onClick = { onProfile(pr) }, border = if (selected) p.accent else null) {
-                            Text(stringResource(pr.title), style = MaterialTheme.typography.titleMedium, color = if (selected) p.accentText else p.text, maxLines = 1)
-                            Text(pr.provider.name, style = MaterialTheme.typography.bodySmall, color = p.muted)
-                        }
-                    }
+        Gap(12.dp)
+        Segmented(listOf(stringResource(R.string.profiles), stringResource(R.string.providers)), seg, { seg = it })
+        Gap(16.dp)
+        if (seg == 0) {
+            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Profile.entries.forEachIndexed { i, pr -> ProfileCard(pr, prefs.profile == pr, { onProfile(pr) }, Modifier.enterRise(i)) }
+            }
+        } else {
+            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Providers.withCustom(prefs.custom).forEachIndexed { i, pr ->
+                    val selected = prefs.provider.id == pr.id
+                    val switching = selected && status.tunnelUp && status.provider?.id == pr.id && status.phase == Phase.RECONNECTING
+                    val live = selected && status.tunnelUp && status.provider?.id == pr.id && status.phase == Phase.CONNECTED
+                    ProviderCard(pr, selected, switching, live, latencies[pr.id], Modifier.enterRise(i)) { onSelect(pr) }
                 }
             }
+            SectionLabel(stringResource(R.string.custom_title))
+            CustomDnsEditor(prefs.custom, customState, onSaveCustom, onRemoveCustom, onResetCustom)
         }
-        SectionLabel(stringResource(R.string.providers))
-        Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            Providers.withCustom(prefs.custom).forEach { pr ->
-                val selected = prefs.provider.id == pr.id
-                val switching = selected && status.tunnelUp && status.provider?.id == pr.id && status.phase == Phase.RECONNECTING
-                val live = selected && status.tunnelUp && status.provider?.id == pr.id && status.phase == Phase.CONNECTED
-                ProviderCard(pr, selected, switching, live) { onSelect(pr) }
-            }
-        }
-        SectionLabel(stringResource(R.string.custom_title))
-        CustomDnsEditor(prefs.custom, customState, onSaveCustom, onRemoveCustom, onResetCustom)
         Gap(12.dp)
         Text(
             stringResource(R.string.providers_privacy),
@@ -88,13 +94,13 @@ fun ProvidersScreen(
 }
 
 @Composable
-private fun ProviderCard(pr: DnsProvider, selected: Boolean, switching: Boolean, live: Boolean, onClick: () -> Unit) {
+private fun ProviderCard(pr: DnsProvider, selected: Boolean, switching: Boolean, live: Boolean, ms: Long?, modifier: Modifier = Modifier, onClick: () -> Unit) {
     val p = LocalPal.current
     val border by animateColorAsState(if (selected) p.accent else p.line, tween(250), label = "b")
-    WizCard(Modifier.fillMaxWidth(), onClick = onClick, border = border) {
+    WizCard(modifier.fillMaxWidth().heightIn(min = 64.dp), onClick = onClick, border = border, padding = androidx.compose.foundation.layout.PaddingValues(14.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             ProviderBadge(pr.name, selected)
-            Spacer(Modifier.width(14.dp))
+            Spacer(Modifier.width(12.dp))
             Column(Modifier.weight(1f)) {
                 Text(pr.name, style = MaterialTheme.typography.titleMedium, color = p.text)
                 Gap(2.dp)
@@ -102,10 +108,13 @@ private fun ProviderCard(pr: DnsProvider, selected: Boolean, switching: Boolean,
                 Gap(6.dp)
                 Text(stringResource(pr.description), style = MaterialTheme.typography.bodySmall, color = p.muted)
                 if (live) Text(stringResource(R.string.connected), style = MaterialTheme.typography.labelMedium, color = p.good, modifier = Modifier.padding(top = 4.dp))
-                if (switching) Text(stringResource(R.string.switching), style = MaterialTheme.typography.labelMedium, color = p.accentText, modifier = Modifier.padding(top = 4.dp))
             }
             Spacer(Modifier.width(8.dp))
-            if (switching) CircularProgressIndicator(Modifier.size(22.dp), color = p.accent, strokeWidth = 2.dp)
+            if (ms != null) {
+                Text(stringResource(R.string.ms, ms.toInt()), style = com.wizlabs.dnschanger.ui.theme.DnsMono.row, color = p.signal, modifier = Modifier.clip(CircleShape).background(p.signal.copy(alpha = 0.12f)).padding(horizontal = 8.dp, vertical = 3.dp))
+                Spacer(Modifier.width(8.dp))
+            }
+            if (switching) Text(stringResource(R.string.switching), style = MaterialTheme.typography.labelMedium, color = p.accentText, modifier = Modifier.clip(CircleShape).background(p.accent.copy(alpha = 0.14f)).padding(horizontal = 8.dp, vertical = 3.dp))
             else SelectMark(selected)
         }
     }
@@ -140,7 +149,14 @@ private fun CustomDnsEditor(
             state.saved -> stringResource(R.string.custom_saved) to p.good
             else -> null
         }
-        if (msg != null) Text(msg.first, style = MaterialTheme.typography.bodySmall, color = msg.second, modifier = Modifier.padding(top = 6.dp))
+        if (state.saved) {
+            Row(Modifier.padding(top = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+                Ping(PingBrain.decide(PingInput(screen = PingScreen.CUSTOM_SAVED, customMs = state.ms)), 32.dp)
+                Spacer(Modifier.width(8.dp))
+                Text(stringResource(R.string.custom_saved), style = MaterialTheme.typography.bodySmall, color = p.good)
+                if (state.ms > 0) Text(" · " + stringResource(R.string.ping_works_ms, state.ms.toInt()), style = MaterialTheme.typography.bodySmall, color = p.muted)
+            }
+        } else if (msg != null) Text(msg.first, style = MaterialTheme.typography.bodySmall, color = msg.second, modifier = Modifier.padding(top = 6.dp))
         Gap(12.dp)
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
             PrimaryButton(stringResource(R.string.custom_test_save), Modifier.weight(1f), enabled = !state.testing && text.isNotBlank()) { onSave(text) }
@@ -173,10 +189,15 @@ private fun SelectMark(selected: Boolean) {
 }
 
 @Composable
-fun SpeedScreen(state: SpeedState, status: VpnStatus, custom: DnsProvider?, selectedId: String, onRun: () -> Unit, onUse: (DnsProvider) -> Unit) {
+fun SpeedScreen(state: SpeedState, status: VpnStatus, custom: DnsProvider?, selectedId: String, onRun: () -> Unit, onUseFastest: () -> Unit, onUse: (DnsProvider) -> Unit) {
     val p = LocalPal.current
     Column(Modifier.fillMaxWidth()) {
-        PageTitle(stringResource(R.string.speed_title), stringResource(R.string.speed_sub))
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Box(Modifier.weight(1f)) { PageTitle(stringResource(R.string.speed_title), stringResource(R.string.speed_sub)) }
+            Ping(PingBrain.decide(PingInput(screen = PingScreen.SPEED, speedRunning = state.running, speedWinner = state.fastest?.provider?.name?.takeIf { state.finished })), 48.dp)
+        }
+        val pingLine = PingBrain.decide(PingInput(screen = PingScreen.SPEED, speedRunning = state.running, speedWinner = state.fastest?.provider?.name?.takeIf { state.finished })).line
+        if (!state.running) PingBubbleText(pingLine, Modifier.padding(top = 4.dp))
         Gap(12.dp)
         WizCard(Modifier.fillMaxWidth()) {
             Text(
@@ -205,7 +226,7 @@ fun SpeedScreen(state: SpeedState, status: VpnStatus, custom: DnsProvider?, sele
                 }
                 if (best.provider.id != selectedId) {
                     Gap(10.dp)
-                    PrimaryButton(stringResource(R.string.speed_use, best.provider.name), Modifier.fillMaxWidth()) { onUse(best.provider) }
+                    PrimaryButton(stringResource(R.string.speed_use_fastest), Modifier.fillMaxWidth(), onClick = onUseFastest)
                 } else {
                     Text(stringResource(R.string.speed_already), style = MaterialTheme.typography.bodySmall, color = p.muted)
                 }
@@ -220,7 +241,7 @@ fun SpeedScreen(state: SpeedState, status: VpnStatus, custom: DnsProvider?, sele
                 val r = state.results[pr.id]
                 WizCard(Modifier.fillMaxWidth().shimmer(state.testing == pr.id), padding = androidx.compose.foundation.layout.PaddingValues(horizontal = 16.dp, vertical = 12.dp)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text(if (state.finished) "${i + 1}" else "", style = NumberStyle, color = p.muted, modifier = Modifier.width(26.dp))
+                        if (state.finished) Text("${i + 1}", style = NumberStyle, color = p.muted, modifier = Modifier.width(26.dp))
                         Column(Modifier.weight(1f)) {
                             Text(pr.name, style = MaterialTheme.typography.titleMedium, color = p.text)
                             val sub = when {
@@ -245,10 +266,10 @@ fun SpeedScreen(state: SpeedState, status: VpnStatus, custom: DnsProvider?, sele
                     r?.medianMs?.let { ms ->
                         val frac by animateFloatAsState((ms.toFloat() / maxMs).coerceIn(0.04f, 1f), tween(500), label = "bar")
                         Gap(8.dp)
-                        Box(Modifier.fillMaxWidth().padding(start = 26.dp)) {
+                        Box(Modifier.fillMaxWidth().padding(start = if (state.finished) 26.dp else 0.dp)) {
                             Canvas(Modifier.fillMaxWidth().size(height = 4.dp, width = 0.dp).graphicsLayer { }) {
                                 drawLine(p.cardHi, Offset(0f, size.height / 2), Offset(size.width, size.height / 2), size.height, StrokeCap.Round)
-                                drawLine(if (r == state.fastest) p.good else p.accent, Offset(0f, size.height / 2), Offset(size.width * frac, size.height / 2), size.height, StrokeCap.Round)
+                                drawLine(if (r == state.fastest) p.good else p.signal, Offset(0f, size.height / 2), Offset(size.width * frac, size.height / 2), size.height, StrokeCap.Round)
                             }
                         }
                     }
@@ -256,5 +277,6 @@ fun SpeedScreen(state: SpeedState, status: VpnStatus, custom: DnsProvider?, sele
             }
         }
         Gap(24.dp)
+        if (state.finished && !state.running) SpeedAdSlot()
     }
 }

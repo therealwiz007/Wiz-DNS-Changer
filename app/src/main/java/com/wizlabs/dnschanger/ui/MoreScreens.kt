@@ -1,6 +1,22 @@
 package com.wizlabs.dnschanger.ui
 
 import android.annotation.SuppressLint
+import androidx.compose.ui.text.withStyle
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.wrapContentHeight
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.background
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.ui.unit.sp
+import com.wizlabs.dnschanger.SettingsAdSlot
+import com.wizlabs.dnschanger.dns.NetworkInfo
+import com.wizlabs.dnschanger.engine.PingBrain
+import com.wizlabs.dnschanger.engine.PingInput
+import com.wizlabs.dnschanger.engine.PingScreen
+import com.wizlabs.dnschanger.ui.mascot.Ping
 import android.app.StatusBarManager
 import android.content.ClipData
 import android.content.ClipboardManager
@@ -109,6 +125,14 @@ fun SettingsScreen(
             }
         }
 
+        if (Build.VERSION.SDK_INT >= 33) {
+            Gap(10.dp)
+            WizCard(Modifier.fillMaxWidth(), padding = PaddingValues(0.dp)) {
+                NavRow(stringResource(R.string.language), stringResource(R.string.language_sub)) {
+                    ctx.safeStart(Intent(SystemSettings.ACTION_APP_LOCALE_SETTINGS, Uri.parse("package:" + ctx.packageName)))
+                }
+            }
+        }
         SectionLabel(stringResource(R.string.connection))
         WizCard(Modifier.fillMaxWidth(), padding = PaddingValues(0.dp)) {
             ToggleRow(stringResource(R.string.auto_connect), stringResource(R.string.auto_connect_sub), prefs.autoConnect, onAutoConnect)
@@ -125,6 +149,11 @@ fun SettingsScreen(
             RowDivider()
             NavRow(stringResource(R.string.qs_tile), stringResource(if (Build.VERSION.SDK_INT >= 33) R.string.qs_tile_sub_add else R.string.qs_tile_sub_manual)) {
                 requestTile(ctx)
+            }
+            RowDivider()
+            Column(Modifier.padding(horizontal = 16.dp, vertical = 12.dp)) {
+                Text(stringResource(R.string.widget_hint_title), style = MaterialTheme.typography.bodyLarge, color = p.text)
+                Text(stringResource(R.string.widget_hint_sub), style = MaterialTheme.typography.bodySmall, color = p.muted)
             }
         }
 
@@ -151,8 +180,9 @@ fun SettingsScreen(
             NavRow(stringResource(R.string.about_wiz), icon = Icons.Filled.Info) { onOpen("about") }
         }
         Gap(12.dp)
-        Text(stringResource(R.string.version, BuildConfig.VERSION_NAME, BuildConfig.VERSION_CODE), style = MaterialTheme.typography.bodySmall, color = p.muted, modifier = Modifier.fillMaxWidth(), textAlign = TextAlign.Center)
+        Text(stringResource(R.string.version, BuildConfig.VERSION_NAME, BuildConfig.VERSION_CODE), style = com.wizlabs.dnschanger.ui.theme.DnsMono.row.copy(fontSize = 12.sp), color = p.muted, modifier = Modifier.fillMaxWidth(), textAlign = TextAlign.Center)
         Gap(24.dp)
+        SettingsAdSlot()
     }
 }
 
@@ -187,15 +217,26 @@ fun Context.safeStart(i: Intent) {
 @Composable
 fun HealthScreen(status: VpnStatus, report: HealthReport?, running: Boolean, onRun: () -> Unit, onBack: () -> Unit, onProviders: () -> Unit, onToggle: () -> Unit) {
     val p = LocalPal.current
+    val ctx = LocalContext.current
+    val snap = remember(report) { NetworkInfo.read(ctx) }
     LaunchedEffect(Unit) { onRun() }
     Column(Modifier.fillMaxWidth()) {
         SubPageHeader(stringResource(R.string.dns_health), onBack)
         val provider = status.provider ?: Providers.CLOUDFLARE
-        if (report != null) {
-            val checks = listOfNotNull(if (status.tunnelUp) status.phase == Phase.CONNECTED else null, report.resolutionOk, report.resolverReachable, report.internet)
-            val passed = checks.count { it }
-            Box(Modifier.fillMaxWidth().padding(vertical = 8.dp), contentAlignment = Alignment.Center) {
+        val connOk = if (status.tunnelUp) status.phase == Phase.CONNECTED else null
+        val checks = report?.let { listOfNotNull(connOk, it.resolutionOk, it.resolverReachable, it.internet) }.orEmpty()
+        val problems = checks.count { !it }
+        val ping = PingBrain.decide(PingInput(screen = PingScreen.HEALTH, healthRunning = running, healthProblems = if (report == null) null else problems))
+        // Hero: score ring with Ping beside it.
+        Row(Modifier.fillMaxWidth().padding(vertical = 8.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.Center) {
+            if (report != null) {
+                val passed = checks.size - problems
                 HealthRing(passed, checks.size, if (passed == checks.size) p.good else if (passed >= 2) p.warn else p.bad)
+            }
+            Spacer(Modifier.width(16.dp))
+            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                Ping(ping, 72.dp)
+                PingBubbleText(ping.line, Modifier.widthIn(max = 160.dp).padding(top = 4.dp))
             }
         }
         WizCard(Modifier.fillMaxWidth(), padding = PaddingValues(0.dp)) {
@@ -207,21 +248,33 @@ fun HealthScreen(status: VpnStatus, report: HealthReport?, running: Boolean, onR
                 Phase.DISCONNECTED -> stringResource(R.string.h_off) to null
                 Phase.PAUSED -> stringResource(R.string.state_paused) to null
             }
-            HealthRow(stringResource(R.string.h_connection), conn.first, conn.second)
+            HealthRow(stringResource(R.string.h_connection), conn.first, conn.second, if (conn.second == false) stringResource(R.string.fix_conn) else null)
             RowDivider()
             HealthRow(stringResource(R.string.h_resolver), if (status.tunnelUp) provider.name else stringResource(R.string.h_resolver_off), null)
             RowDivider()
-            HealthRow(stringResource(R.string.h_resolution), report?.let { stringResource(if (it.resolutionOk) R.string.h_working else R.string.h_not_working) } ?: "…", report?.resolutionOk)
+            HealthRow(stringResource(R.string.h_resolution), report?.let { stringResource(if (it.resolutionOk) R.string.h_working else R.string.h_not_working) } ?: "…", report?.resolutionOk, if (report?.resolutionOk == false) stringResource(R.string.fix_resolution) else null)
             RowDivider()
             HealthRow(stringResource(R.string.h_response), report?.resolutionMs?.let { stringResource(R.string.ms, it.toInt()) } ?: if (report != null) "—" else "…", null)
             RowDivider()
             HealthRow(
                 stringResource(R.string.h_reach),
                 report?.let { if (it.resolverReachable) stringResource(R.string.h_reachable, provider.name, (it.resolverMs ?: 0L).toInt()) else stringResource(R.string.h_unreachable, provider.name, stringResource(errorTitle(it.resolverError))) } ?: "…",
-                report?.resolverReachable,
+                report?.resolverReachable, if (report?.resolverReachable == false) stringResource(R.string.fix_reach) else null,
             )
             RowDivider()
-            HealthRow(stringResource(R.string.h_internet), report?.let { stringResource(if (it.internet) R.string.h_available else R.string.h_not_available) } ?: "…", report?.internet)
+            // N6: "confirmed" only when the system lookup provably went through the tunnel.
+            val confirmed = report != null && status.tunnelUp && status.phase == Phase.CONNECTED && report.resolutionOk && report.privateDnsHost == null
+            HealthRow(
+                stringResource(R.string.h_leak),
+                if (report == null) "…" else if (confirmed) stringResource(R.string.h_leak_ok, provider.name) else stringResource(R.string.h_leak_unknown),
+                if (report == null) null else if (confirmed) true else null,
+            )
+            RowDivider()
+            HealthRow(stringResource(R.string.h_internet), report?.let { stringResource(if (it.internet) R.string.h_available else R.string.h_not_available) } ?: "…", report?.internet, if (report?.internet == false) stringResource(R.string.fix_internet) else null)
+            RowDivider()
+            HealthRow(stringResource(R.string.h_private_row), report?.let { it.privateDnsHost ?: stringResource(R.string.nc_off) } ?: "…", null)
+            RowDivider()
+            HealthRow(stringResource(R.string.h_ipv6), if (report == null) "…" else stringResource(if (snap.ipv6) R.string.nc_yes else R.string.nc_no), null)
             RowDivider()
             HealthRow(stringResource(R.string.h_network), report?.net?.let { stringResource(it.label) } ?: "…", null)
         }
@@ -251,17 +304,19 @@ fun HealthScreen(status: VpnStatus, report: HealthReport?, running: Boolean, onR
 }
 
 @Composable
-private fun HealthRow(label: String, value: String, ok: Boolean?) {
+private fun HealthRow(label: String, value: String, ok: Boolean?, fix: String? = null) {
     val p = LocalPal.current
-    Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 13.dp), verticalAlignment = Alignment.CenterVertically) {
-        Text(label, style = MaterialTheme.typography.bodyMedium, color = p.muted, modifier = Modifier.weight(0.45f))
-        Text(value, style = MaterialTheme.typography.bodyMedium, color = p.text, textAlign = TextAlign.End, modifier = Modifier.weight(0.55f))
-        Spacer(Modifier.width(8.dp))
-        when (ok) {
-            true -> Icon(Icons.Filled.CheckCircle, null, tint = p.good, modifier = Modifier.size(18.dp))
-            false -> Icon(Icons.Filled.Warning, null, tint = p.bad, modifier = Modifier.size(18.dp))
-            null -> if (value == "…") CircularProgressIndicator(Modifier.size(16.dp), color = p.accent, strokeWidth = 2.dp) else Spacer(Modifier.size(18.dp))
+    Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(label, style = MaterialTheme.typography.bodyMedium, color = p.muted, modifier = Modifier.weight(0.45f))
+            Text(value, style = if (value.length <= 14) com.wizlabs.dnschanger.ui.theme.DnsMono.row.copy(fontSize = 13.sp) else MaterialTheme.typography.bodyMedium, color = p.text, textAlign = TextAlign.End, modifier = Modifier.weight(0.55f))
+            Spacer(Modifier.width(10.dp))
+            when {
+                value == "…" -> CircularProgressIndicator(Modifier.size(14.dp), color = p.accent, strokeWidth = 2.dp)
+                else -> StateDot(when (ok) { true -> p.good; false -> p.bad; null -> p.line })
+            }
         }
+        if (fix != null) Text(fix, style = MaterialTheme.typography.bodySmall, color = p.bad, modifier = Modifier.padding(top = 4.dp))
     }
 }
 
@@ -273,10 +328,14 @@ fun PrivateDnsScreen(selected: DnsProvider, status: VpnStatus, onBack: () -> Uni
     val ctx = LocalContext.current
     Column(Modifier.fillMaxWidth()) {
         SubPageHeader(stringResource(R.string.private_assistant), onBack)
-        Text(
-            stringResource(R.string.pd_intro),
-            style = MaterialTheme.typography.bodyMedium, color = p.muted,
-        )
+        Row(verticalAlignment = Alignment.Top) {
+            Ping(PingBrain.decide(PingInput(screen = PingScreen.PRIVATE_DNS)), 72.dp)
+            Spacer(Modifier.width(12.dp))
+            Text(
+                stringResource(R.string.pd_intro),
+                style = MaterialTheme.typography.bodyMedium, color = p.muted, modifier = Modifier.weight(1f),
+            )
+        }
         Gap(14.dp)
         WizCard(Modifier.fillMaxWidth(), border = p.accent.copy(alpha = 0.6f)) {
             Text(stringResource(R.string.pd_hostname_for, selected.name).uppercase(), style = MaterialTheme.typography.labelSmall, color = p.accentText)
@@ -361,9 +420,15 @@ fun AboutScreen(onBack: () -> Unit) {
         SubPageHeader(stringResource(R.string.about_wiz), onBack)
         Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
             Gap(12.dp)
-            ShieldGlyph(p.accent, Modifier.size(64.dp))
+            ShieldHero(p.accent, Modifier.size(96.dp))
             Gap(12.dp)
-            Text("Wiz DNS Changer", style = MaterialTheme.typography.headlineSmall, color = p.text)
+            Text(
+                androidx.compose.ui.text.buildAnnotatedString {
+                    withStyle(androidx.compose.ui.text.SpanStyle(fontWeight = androidx.compose.ui.text.font.FontWeight.Bold)) { append(stringResource(R.string.brand_wiz)) }
+                    withStyle(androidx.compose.ui.text.SpanStyle(fontWeight = androidx.compose.ui.text.font.FontWeight.Medium, color = p.accentText)) { append(stringResource(R.string.brand_rest)) }
+                },
+                style = MaterialTheme.typography.headlineSmall, color = p.text,
+            )
             Text(stringResource(R.string.about_by, BuildConfig.VERSION_NAME), style = MaterialTheme.typography.bodySmall, color = p.muted)
         }
         Gap(20.dp)
@@ -379,6 +444,8 @@ fun AboutScreen(onBack: () -> Unit) {
                 Gap(14.dp)
             }
         }
+        SectionLabel(stringResource(R.string.licences))
+        WizCard(Modifier.fillMaxWidth()) { Text(stringResource(R.string.licences_body), style = MaterialTheme.typography.bodySmall, color = p.muted) }
         SectionLabel(stringResource(R.string.about_provider_policies))
         val ctx = LocalContext.current
         WizCard(Modifier.fillMaxWidth(), padding = PaddingValues(0.dp)) {
@@ -398,29 +465,32 @@ fun Onboarding(onDone: (Profile) -> Unit) {
     val p = LocalPal.current
     var page by remember { mutableIntStateOf(0) }
     var profile by remember { mutableStateOf(Profile.STANDARD) }
-    Column(Modifier.fillMaxSize().padding(horizontal = 24.dp, vertical = 24.dp)) {
-        Spacer(Modifier.weight(0.4f))
+    WizBackHandler(route = "onboarding$page", enabled = page > 0) { page-- }
+    val ping = PingBrain.decide(PingInput(screen = PingScreen.ONBOARDING, onboardingPage = page))
+    Column(Modifier.fillMaxSize().widthIn(max = 560.dp).padding(horizontal = 24.dp, vertical = 16.dp)) {
         AnimatedContent(
             page, label = "onb",
-            transitionSpec = { (slideInHorizontally { it / 3 } + fadeIn()) togetherWith (slideOutHorizontally { -it / 3 } + fadeOut()) },
-            modifier = Modifier.weight(3f),
+            transitionSpec = { (slideInHorizontally(tween(320, easing = WizMotion.Emphasized)) { it / 8 } + fadeIn(tween(320))) togetherWith (slideOutHorizontally(tween(200)) { -it / 8 } + fadeOut(tween(200))) },
+            modifier = Modifier.weight(1f),
         ) { pg ->
-            Column {
+            Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()), horizontalAlignment = Alignment.Start) {
+                Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+                    Ping(PingBrain.decide(PingInput(screen = PingScreen.ONBOARDING, onboardingPage = pg)), if (pg == 2) 96.dp else 140.dp)
+                }
+                Gap(16.dp)
                 when (pg) {
                     0 -> {
-                        ShieldHero(p.accent)
-                        Gap(24.dp)
                         Text(stringResource(R.string.onb1_title), style = MaterialTheme.typography.displaySmall, color = p.text)
                         Gap(12.dp)
                         Text(stringResource(R.string.onb1_body), style = MaterialTheme.typography.bodyLarge, color = p.muted)
                     }
                     1 -> {
                         Text(stringResource(R.string.onb2_title), style = MaterialTheme.typography.headlineSmall, color = p.text)
-                        Gap(16.dp)
+                        Gap(12.dp)
                         listOf(R.string.onb2_p1, R.string.onb2_p2, R.string.onb2_p3, R.string.onb2_p4).map { stringResource(it) }.forEach { t ->
                             Row(Modifier.padding(vertical = 6.dp)) {
-                                Icon(Icons.Filled.CheckCircle, null, tint = p.good, modifier = Modifier.size(20.dp))
-                                Spacer(Modifier.width(10.dp))
+                                StateDot(p.good, Modifier.padding(top = 7.dp))
+                                Spacer(Modifier.width(12.dp))
                                 Text(t, style = MaterialTheme.typography.bodyLarge, color = p.text)
                             }
                         }
@@ -428,25 +498,29 @@ fun Onboarding(onDone: (Profile) -> Unit) {
                     else -> {
                         Text(stringResource(R.string.onb3_title), style = MaterialTheme.typography.headlineSmall, color = p.text)
                         Text(stringResource(R.string.onb3_sub), style = MaterialTheme.typography.bodyMedium, color = p.muted)
-                        Gap(16.dp)
+                        Gap(12.dp)
                         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                            Profile.entries.forEach { pr ->
-                                WizCard(Modifier.fillMaxWidth(), onClick = { profile = pr }, border = if (profile == pr) p.accent else null) {
-                                    Text(stringResource(pr.title), style = MaterialTheme.typography.titleMedium, color = if (profile == pr) p.accentText else p.text)
-                                    Text("${pr.provider.name} · ${stringResource(pr.blurb)}", style = MaterialTheme.typography.bodySmall, color = p.muted)
-                                }
-                            }
+                            Profile.entries.forEach { pr -> ProfileCard(pr, profile == pr, { profile = pr }) }
                         }
                     }
                 }
+                if (pg < 2) { Gap(12.dp); PingBubbleText(PingBrain.decide(PingInput(screen = PingScreen.ONBOARDING, onboardingPage = pg)).line) }
             }
         }
+        Gap(8.dp)
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             repeat(3) { i ->
                 Box(Modifier.padding(end = 6.dp).height(6.dp).width(if (i == page) 22.dp else 6.dp).clip(CircleShape).background(if (i == page) p.accent else p.line))
             }
             Spacer(Modifier.weight(1f))
-            PrimaryButton(stringResource(if (page < 2) R.string.next else R.string.get_started)) { if (page < 2) page++ else onDone(profile) }
+            if (page < 2) {
+                Text(
+                    stringResource(R.string.skip), style = MaterialTheme.typography.labelLarge, color = p.muted,
+                    modifier = Modifier.clip(RoundedCornerShape(12.dp)).clickable { page = 2 }.heightIn(min = 48.dp).wrapContentHeight(Alignment.CenterVertically).padding(horizontal = 16.dp),
+                )
+            }
         }
+        Gap(8.dp)
+        PrimaryButton(stringResource(if (page < 2) R.string.next else R.string.start), Modifier.fillMaxWidth()) { if (page < 2) page++ else onDone(profile) }
     }
 }

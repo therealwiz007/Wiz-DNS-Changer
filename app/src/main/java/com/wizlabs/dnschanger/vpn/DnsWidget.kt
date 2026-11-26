@@ -32,10 +32,10 @@ class DnsWidget : AppWidgetProvider() {
             }
         }
 
-        private const val ACCENT = 0xFFFFC400.toInt()
-        private const val GOOD = 0xFF2BD97C.toInt()
-        private const val BAD = 0xFFFF5A4E.toInt()
-        private const val MUTED = 0xFF8B93A1.toInt()
+        private const val ACCENT = 0xFFFBBF24.toInt()
+        private const val GOOD = 0xFF34D399.toInt()
+        private const val BAD = 0xFFF87171.toInt()
+        private const val MUTED = 0xFF8A97B8.toInt()
 
         private fun build(context: Context, s: VpnStatus): RemoteViews {
             val v = RemoteViews(context.packageName, R.layout.widget_dns)

@@ -27,7 +27,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:maxLines="1"
-            android:textColor="#F4F5F7"
+            android:textColor="#EAF0FF"
             android:textSize="15sp"
             android:textStyle="bold" />
 
@@ -36,7 +36,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:maxLines="1"
-            android:textColor="#8B93A1"
+            android:textColor="#8A97B8"
             android:textSize="12sp" />
     </LinearLayout>
 </LinearLayout>

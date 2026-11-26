@@ -4,8 +4,6 @@ import android.app.Activity
 import android.content.Context
 import android.content.res.Configuration
 import androidx.compose.ui.graphics.toArgb
-import com.wizlabs.ads.AdUnits
-import com.wizlabs.ads.AdsConfig
 import com.wizlabs.ads.WizAds
 import com.wizlabs.dnschanger.ui.DarkPal
 import com.wizlabs.dnschanger.ui.LightPal
@@ -36,19 +34,5 @@ internal fun askForReview(activity: Activity) = WizReview.maybeAsk(activity, 5, 
 
 internal fun reviewEvent(context: Context, key: String) = WizReview.event(context, key)
 
-/**
- * Ads (WIZ_ADS_PLAN.md): one bottom banner on Home and Providers only; none on the speed test,
- * health, settings or while connecting. Switched off in this release (BuildConfig.WIZ_ADS_ENABLED
- * = false), so no consent form, no SDK init and no ad request ever happen.
- */
-internal fun installAds(context: Context) = WizAds.install(
-    context,
-    AdsConfig(
-        enabled = BuildConfig.WIZ_ADS_ENABLED,
-        units = AdUnits(banner = BuildConfig.AD_BANNER.ifEmpty { null }),
-        adScreens = setOf("home", "providers"),
-        noAdScreens = setOf("speed", "settings", "health", "privatedns", "privacy", "about", "onboarding"),
-        admobAppId = BuildConfig.ADMOB_APP_ID,
-        debug = BuildConfig.DEBUG,
-    ),
-)
+/** Ads-ready, SDK-free: [AdsSetup.ENABLED] is false, so nothing ad-related ever loads. */
+internal fun installAds(context: Context) = WizAds.install(context, AdsSetup.config())
