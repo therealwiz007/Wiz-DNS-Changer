@@ -3,5 +3,5 @@
 - Network card: connection type, IPv6 and Private DNS at a glance
 - Profile cards that say what each one blocks
 - One-tap "Use fastest" after a speed test
-- Health check now confirms your apps use your provider
+- Health check now confirms your connected provider answers lookups
 - New app icon

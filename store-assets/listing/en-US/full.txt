@@ -8,7 +8,7 @@ WHAT IT DOES
 • Profiles: Standard, Security (malware blocking), Filtering (ads and trackers), Family
 • Custom DNS: add any DNS-over-HTTPS address; it is tested before it is saved
 • Speed test: measures real response times on your network, then "Use fastest"
-• Health check: confirms your DNS really goes through the provider you chose
+• Health check: confirms the provider you chose answers your DNS lookups
 • Network card: connection type, IPv6 and Android Private DNS status
 • Pause for 5, 15 or 60 minutes; it turns back on by itself
 • Private DNS mode: use Android's built-in Private DNS with no VPN at all

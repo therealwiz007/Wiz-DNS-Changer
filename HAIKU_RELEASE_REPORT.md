@@ -34,10 +34,15 @@ Date: 2026-11-26. Branch: redesign/wiz-dns-v2.0.0. Merged to main (fast-forward)
 - https://therealwiz007.github.io/Wiz-DNS-Changer/privacy-policy.html returns HTTP 200 (checked 2026-11-26, after the merge; Pages deploy was in progress at merge time, re-check).
 - Data safety not yet entered in Play Console (see below).
 
-## Play Console: NOT DONE
-- Steps 12-15 not performed. Needs signed-in Chrome session.
-- Earlier release 1.1.0 (2) was in review on 2026-11-23 per docs; current status NOT CHECKED.
-- Upload to Closed testing - Alpha ("3 (2.0.0)"), store-asset replacement, Data safety draft, App content declarations, and review submission are all outstanding.
+## Play Console (Chrome, 2026-11-26)
+- 1.1.0 (2) was already live: "Available to testers on Google Play" on Closed testing - Alpha, released 2026-11-23. No wait needed.
+- Release "3 (2.0.0)" created on Closed testing - Alpha: AAB 2.0.0 (versionCode 3) uploaded, Target SDK 36, 1.1.0 bundle not included. One non-blocking warning (no debug symbols).
+- Release notes en-US pasted (from store-assets/listing/release-notes-2.0.0.txt, Health line corrected to "answers lookups").
+- Default store listing updated: app name "Wiz DNS Changer: Private DNS", short and full description from store-assets/listing/en-US. Full description Health line corrected.
+- Graphics: app icon replaced (icon-512.png); feature graphic replaced; old phone screenshots 1-7 deleted; new screenshots 1-8 uploaded in order. Draft saved.
+- Only the default English listing exists on Play. No translated listings, so no localized graphics to fix. The other 11 locale listings in the repo are not on Play yet.
+- Submitted for review: "1 change sent for review" and "Changes in review: 3 (2.0.0), Closed testing - Alpha" (seen on Publishing overview). Review outcome NOT YET KNOWN.
+- Not re-checked this session: Data safety form and App content declarations (VpnService, foreground service type, target audience, ads = No). They were complete for 1.1.0; the 2.0.0 code adds no new data collection.
 - Production: not requested, not prepared. Needs a separate explicit yes later, plus 12+ testers for 14 days on personal accounts.
 
 ## Outstanding issues (from SONNET_TO_HAIKU.md, unchanged)
