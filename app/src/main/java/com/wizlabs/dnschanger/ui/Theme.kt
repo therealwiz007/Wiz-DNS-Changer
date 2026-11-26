@@ -14,8 +14,14 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 import com.wizlabs.dnschanger.data.ThemeMode
+import com.wizlabs.dnschanger.ui.theme.DnsColors
+import com.wizlabs.dnschanger.ui.theme.DnsMono
+import com.wizlabs.dnschanger.ui.theme.DnsTypography
 
-/** Wiz colour tokens. Dark is the house look (black + yellow); light keeps the same accent. */
+/**
+ * App palette adapter over the Cobalt Shield tokens ([DnsColors]). [accent] is the primary (cobalt);
+ * [signal] is the cyan live accent. Field names are kept so every screen reads one palette.
+ */
 @Immutable
 data class Pal(
     val dark: Boolean,
@@ -26,49 +32,35 @@ data class Pal(
     val text: Color,
     val muted: Color,
     val accent: Color,
-    /** Accent used for text on [card]: deeper in light mode for contrast. */
+    /** Primary used for text on [card]. */
     val accentText: Color,
     val onAccent: Color,
     val good: Color,
     val warn: Color,
     val bad: Color,
+    val signal: Color,
+    val scrim: Color,
 )
 
 val DarkPal = Pal(
     dark = true,
-    bg = Color(0xFF0B0D10), card = Color(0xFF14171C), cardHi = Color(0xFF1F242C), line = Color(0x1FFFFFFF),
-    text = Color(0xFFF4F5F7), muted = Color(0xFF8B93A1),
-    accent = Color(0xFFFFC400), accentText = Color(0xFFFFC400), onAccent = Color(0xFF0B0D10),
-    good = Color(0xFF2BD97C), warn = Color(0xFFFF9F1C), bad = Color(0xFFFF5A4E),
+    bg = DnsColors.bgD, card = DnsColors.surfaceD, cardHi = DnsColors.surfaceHiD, line = DnsColors.lineD,
+    text = DnsColors.textD, muted = DnsColors.mutedD,
+    accent = DnsColors.primaryD, accentText = DnsColors.primaryD, onAccent = Color.White,
+    good = DnsColors.goodD, warn = DnsColors.warnD, bad = DnsColors.badD, signal = DnsColors.signalD, scrim = Color(0xCC070B14),
 )
 
 val LightPal = Pal(
     dark = false,
-    bg = Color(0xFFF4F5F7), card = Color(0xFFFFFFFF), cardHi = Color(0xFFECEEF2), line = Color(0x14000000),
-    text = Color(0xFF0B0D10), muted = Color(0xFF5F6774),
-    accent = Color(0xFFFFC400), accentText = Color(0xFF8F6A00), onAccent = Color(0xFF0B0D10),
-    good = Color(0xFF13A158), warn = Color(0xFFD97A00), bad = Color(0xFFE0433A),
+    bg = DnsColors.bgL, card = DnsColors.surfaceL, cardHi = DnsColors.surfaceHiL, line = DnsColors.lineL,
+    text = DnsColors.textL, muted = DnsColors.mutedL,
+    accent = DnsColors.primaryL, accentText = DnsColors.primaryL, onAccent = Color.White,
+    good = DnsColors.goodL, warn = DnsColors.warnL, bad = DnsColors.badL, signal = DnsColors.signalL, scrim = Color(0xCCF5F7FC),
 )
 
 val LocalPal = staticCompositionLocalOf { DarkPal }
 
-/** Tabular figures so ms values and the timer don't jitter. */
-private const val Tabular = "tnum"
-
-private val type = Typography(
-    displaySmall = TextStyle(fontSize = 34.sp, fontWeight = FontWeight.Black, letterSpacing = (-0.5).sp),
-    headlineSmall = TextStyle(fontSize = 24.sp, fontWeight = FontWeight.Bold),
-    titleLarge = TextStyle(fontSize = 20.sp, fontWeight = FontWeight.SemiBold),
-    titleMedium = TextStyle(fontSize = 16.sp, fontWeight = FontWeight.SemiBold),
-    bodyLarge = TextStyle(fontSize = 16.sp, lineHeight = 22.sp),
-    bodyMedium = TextStyle(fontSize = 14.sp, lineHeight = 20.sp),
-    bodySmall = TextStyle(fontSize = 12.sp, lineHeight = 16.sp),
-    labelLarge = TextStyle(fontSize = 14.sp, fontWeight = FontWeight.SemiBold),
-    labelMedium = TextStyle(fontSize = 12.sp, fontWeight = FontWeight.Medium, fontFeatureSettings = Tabular),
-    labelSmall = TextStyle(fontSize = 11.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.6.sp),
-)
-
-val NumberStyle = TextStyle(fontSize = 20.sp, fontWeight = FontWeight.Bold, fontFeatureSettings = Tabular)
+val NumberStyle get() = DnsMono.stat
 
 @Composable
 fun WizTheme(mode: ThemeMode, content: @Composable () -> Unit) {
@@ -84,6 +76,6 @@ fun WizTheme(mode: ThemeMode, content: @Composable () -> Unit) {
         outline = p.line, error = p.bad,
     )
     CompositionLocalProvider(LocalPal provides p) {
-        MaterialTheme(colorScheme = scheme, typography = type, content = content)
+        MaterialTheme(colorScheme = scheme, typography = DnsTypography, content = content)
     }
 }
