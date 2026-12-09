@@ -1,1 +1,1 @@
-Encrypted DNS in one tap. Cloudflare, Google, Quad9, AdGuard & family filter.
+Change DNS, no root. DNS over HTTPS, speed test, ad & family filters.

@@ -1,1 +1,1 @@
-Шифрованный DNS в одно касание. Cloudflare, Google, Quad9, AdGuard, семья.
+Смена DNS без root. DNS через HTTPS, тест скорости, фильтр рекламы и семьи.

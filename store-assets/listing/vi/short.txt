@@ -1,1 +1,1 @@
-DNS mã hóa chỉ một chạm. Cloudflare, Google, Quad9, AdGuard và bộ lọc gia đình.
+Đổi DNS không cần root. DNS over HTTPS, đo tốc độ, lọc quảng cáo & gia đình.

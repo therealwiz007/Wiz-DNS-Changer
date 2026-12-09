@@ -1,1 +1,1 @@
-Verschlüsseltes DNS per Tipp. Cloudflare, Google, Quad9, AdGuard, Familie.
+DNS ändern ohne Root. DNS over HTTPS, Speedtest, Werbe- und Familienfilter.

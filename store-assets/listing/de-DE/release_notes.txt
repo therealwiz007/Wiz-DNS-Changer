@@ -1,0 +1,8 @@
+Verschlüsseltes DNS mit einem Tipp, ohne Root.
+- 5 DNS-over-HTTPS-Anbieter plus eigener Server
+- 4 Profile: Standard, Sicherheit, Werbe- und Tracker-Filter, Familie
+- Speedtest und „Schnellsten nutzen“ mit einem Tipp
+- Gesundheitscheck bestätigt, dass Ihre Apps Ihren Anbieter nutzen
+- Netzwerkkarte: Verbindung, IPv6, Privates DNS
+- Pause für 5, 15 oder 60 Min., Widget, Schnelleinstellungs-Kachel
+- 12 Sprachen, helles und dunkles Design

@@ -1,0 +1,8 @@
+DNS criptografado em um toque, sem root.
+- 5 provedores DNS over HTTPS e seu próprio servidor
+- 4 perfis: Padrão, Segurança, Filtragem de anúncios e rastreadores, Família
+- Teste de velocidade e «Usar o mais rápido» em um toque
+- A verificação de saúde confirma que seus apps usam seu provedor
+- Cartão de rede: conexão, IPv6, DNS privado
+- Pausa de 5, 15 ou 60 min, widget e bloco de Configurações rápidas
+- 12 idiomas, tema claro e escuro

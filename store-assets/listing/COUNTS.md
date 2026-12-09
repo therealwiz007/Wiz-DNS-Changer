@@ -1,18 +1,28 @@
 # Listing character counts
 
-en-US is the source. All other locales are machine-written, flagged for native review.
+Counted by code (Python len()) on the files in store-assets/listing/<locale>/. Limits: title 30, short 80, full 4000, release note 500.
 
-| Locale | Title | Short | Full | Status |
-|---|---|---|---|---|
-| en-US | 28/30 | 77/80 | 1635/4000 | OK |
-| es-419 | 28/30 | 78/80 | 1174/4000 | OK |
-| pt-BR | 28/30 | 75/80 | 1192/4000 | OK |
-| id | 28/30 | 75/80 | 1161/4000 | OK |
-| hi-IN | 25/30 | 73/80 | 1109/4000 | OK |
-| ar | 24/30 | 72/80 | 1003/4000 | OK |
-| ru-RU | 28/30 | 74/80 | 1203/4000 | OK |
-| tr-TR | 25/30 | 79/80 | 1158/4000 | OK |
-| vi | 29/30 | 79/80 | 1202/4000 | OK |
-| fr-FR | 26/30 | 78/80 | 1236/4000 | OK |
-| de-DE | 29/30 | 74/80 | 1288/4000 | OK |
-| fa | 26/30 | 79/80 | 1124/4000 | OK |
+en-US and hi-IN are hand-written. Others are machine-translated and flagged in ASO_NOTES.md. Copy locales hold identical text to their parent.
+
+| Locale | Title /30 | Short /80 | Full /4000 | Release note /500 | Status |
+|---|---|---|---|---|---|
+| en-US | 28 | 69 | 2431 | 410 | OK |
+| en-IN | 28 | 69 | 2431 | 410 | OK |
+| en-GB | 28 | 69 | 2431 | 410 | OK |
+| en-AU | 28 | 69 | 2431 | 410 | OK |
+| en-CA | 28 | 69 | 2431 | 410 | OK |
+| hi-IN | 29 | 76 | 2485 | 423 | OK |
+| es-419 | 28 | 76 | 2601 | 426 | OK |
+| es-ES | 28 | 76 | 2601 | 426 | OK |
+| es-US | 28 | 76 | 2601 | 426 | OK |
+| pt-BR | 28 | 77 | 2663 | 440 | OK |
+| pt-PT | 28 | 77 | 2663 | 440 | OK |
+| id | 28 | 77 | 2572 | 402 | OK |
+| ar | 24 | 72 | 2149 | 338 | OK |
+| ru-RU | 28 | 75 | 2608 | 431 | OK |
+| tr-TR | 25 | 76 | 2592 | 404 | OK |
+| vi | 29 | 76 | 2579 | 404 | OK |
+| fr-FR | 26 | 79 | 2847 | 439 | OK |
+| fr-CA | 26 | 79 | 2847 | 439 | OK |
+| de-DE | 29 | 75 | 2847 | 439 | OK |
+| fa | 26 | 69 | 2501 | 384 | OK |

@@ -1,22 +1,33 @@
-Wiz DNS Changer bascule votre téléphone sur un DNS privé et chiffré en un geste. Choisissez un fournisseur de confiance ou ajoutez votre propre adresse DNS over HTTPS, avec un état en langage clair.
+Wiz DNS Changer est un changeur de DNS sans root pour Android. Activez un DNS privé en DNS over HTTPS en un geste, choisissez un DNS rapide ou ajoutez votre propre serveur.
 
-FONCTIONS
-• DNS chiffré (DNS over HTTPS) en un geste pour toutes les applis
-• Fournisseurs : Cloudflare, Google DNS, Quad9, AdGuard DNS, CleanBrowsing
-• Profils : Standard, Sécurité, Filtrage (publicités et traqueurs), Famille
-• DNS personnalisé : testé avant d'être enregistré
-• Test de vitesse puis « Utiliser le plus rapide »
-• Bilan de santé : confirme que votre DNS passe par le fournisseur choisi
-• Carte réseau : type de connexion, IPv6 et DNS privé d'Android
-• Pause de 5, 15 ou 60 minutes, réactivation automatique
-• Mode DNS privé d'Android, sans VPN
-• Tuile Réglages rapides et widget
-• 12 langues, dont l'arabe et le persan
+FONCTIONNALITÉS
+• Changez le DNS de toutes les applis en Wi-Fi et données mobiles, sans root
+• DNS chiffré en DNS over HTTPS (DoH) avec 5 fournisseurs : Cloudflare, Google DNS, Quad9, AdGuard DNS, CleanBrowsing
+• 4 profils : Standard, Sécurité (blocage des logiciels malveillants), Filtrage (DNS contre pubs et traqueurs), Famille
+• DNS personnalisé : ajoutez n'importe quelle adresse DNS over HTTPS ; elle est testée avant d'être enregistrée
+• Test de vitesse DNS : classe les fournisseurs selon le temps de réponse réel sur votre réseau, puis « Utiliser le plus rapide »
+• Contrôle de santé DNS : confirme que vos applis utilisent le fournisseur choisi
+• Carte réseau : type de connexion, IPv6 et état du DNS privé d'Android
+• Assistant DNS privé : copiez le nom d'hôte et utilisez le DNS privé intégré d'Android, sans VPN
+• Pause de 5, 15 ou 60 minutes, puis reprise automatique
+• Tuile Réglages rapides, widget d'accueil et prise en charge du VPN permanent
+• Thèmes clair et sombre, 12 langues dont l'arabe et le persan
 
-POURQUOI UNE ICÔNE DE CLÉ ?
-L'appli utilise la fonction VPN d'Android uniquement pour acheminer les requêtes DNS. Le reste de votre trafic ne passe pas par l'appli. Ping, notre guide réseau, explique chaque état.
+COMMENT ÇA MARCHE
+Touchez Connecter et acceptez une fois la demande VPN d'Android. L'appli crée un VPN local réservé au DNS : seules les requêtes DNS y passent et partent en HTTPS vers le fournisseur choisi. Le reste de votre trafic suit son chemin habituel. Ping, le petit guide réseau, explique chaque état en mots simples.
 
 CONFIDENTIALITÉ
-Sans compte. L'appli ne stocke ni n'enregistre les sites consultés. Les requêtes DNS vont au fournisseur choisi, pas à Wiz Labs.
+Aucun compte ni inscription. L'appli ne stocke ni n'enregistre les sites que vous consultez. Les requêtes DNS vont au fournisseur que vous choisissez, pas à Wiz Labs. Lisez la politique de confidentialité pour les détails.
 
-Wiz DNS Changer est conçu par Wiz Labs.
+QUESTIONS FRÉQUENTES
+Faut-il le root ? Non.
+Pourquoi Android affiche-t-il une clé ? L'appli utilise la fonction VPN d'Android uniquement pour transporter les requêtes DNS.
+Cache-t-il mon adresse IP comme un VPN ? Non. Il change seulement le fournisseur DNS qui répond à vos requêtes.
+Les téléchargements seront-ils plus rapides ? Pas forcément. Le test mesure le temps de réponse DNS, pas la vitesse d'Internet.
+Peut-il bloquer les pubs ? Le profil Filtrage utilise AdGuard DNS pour filtrer les domaines de pubs et de traqueurs au niveau DNS. Le résultat dépend du fournisseur.
+Y a-t-il un filtre DNS famille ? Oui, le profil Famille utilise un fournisseur adapté aux familles.
+Puis-je utiliser mon propre serveur DoH ? Oui, ajoutez n'importe quelle adresse https:// dans DNS personnalisé.
+Et si mon réseau bloque le DNS over HTTPS ? L'appli affiche le fournisseur comme indisponible et ne revient jamais à un DNS non chiffré.
+
+Plus de Wiz Labs sur Google Play : Wiz GPS Camera, Wiz Bill Box, Wiz PDF Master, Wiz Photo Fit, Wiz Mock GPS.
+Wiz DNS Changer est développé par Wiz Labs.

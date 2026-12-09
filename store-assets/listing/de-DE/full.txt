@@ -1,22 +1,33 @@
-Wiz DNS Changer stellt dein Handy mit einem Tipp auf privates, verschlüsseltes DNS um. Wähle einen vertrauenswürdigen Anbieter oder füge eine eigene DNS-over-HTTPS-Adresse hinzu – mit Status in klarer Sprache.
+Wiz DNS Changer ist ein DNS-Changer ohne Root für Android. Aktivieren Sie privates DNS über DNS over HTTPS mit einem Tipp, wählen Sie einen schnellen DNS-Anbieter oder fügen Sie Ihren eigenen Server hinzu.
 
 FUNKTIONEN
-• Verschlüsseltes DNS (DNS over HTTPS) mit einem Tipp für alle Apps
-• Anbieter: Cloudflare, Google DNS, Quad9, AdGuard DNS, CleanBrowsing
-• Profile: Standard, Sicherheit, Filter (Werbung und Tracker), Familie
-• Eigenes DNS: wird vor dem Speichern getestet
-• Geschwindigkeitstest mit „Schnellsten nutzen“
-• Health-Check: bestätigt, dass dein DNS über den gewählten Anbieter läuft
-• Netzwerkkarte: Verbindungsart, IPv6 und Privates DNS von Android
-• Pause für 5, 15 oder 60 Minuten, schaltet sich selbst wieder ein
-• Privates-DNS-Modus von Android ganz ohne VPN
-• Schnelleinstellungs-Kachel und Startbildschirm-Widget
-• 12 Sprachen, darunter Arabisch und Persisch
+• DNS für alle Apps in WLAN und mobilen Daten ändern, ohne Root
+• Verschlüsseltes DNS über HTTPS (DoH) mit 5 Anbietern: Cloudflare, Google DNS, Quad9, AdGuard DNS, CleanBrowsing
+• 4 Profile: Standard, Sicherheit (Malware-Blockierung), Filterung (DNS gegen Werbung und Tracker), Familie
+• Eigenes DNS: beliebige DNS-over-HTTPS-Adresse hinzufügen; sie wird vor dem Speichern getestet
+• DNS-Speedtest: ordnet Anbieter nach der echten Antwortzeit in Ihrem Netz, dann „Schnellsten nutzen“
+• DNS-Gesundheitscheck: bestätigt, dass Ihre Apps den gewählten Anbieter nutzen
+• Netzwerkkarte: Verbindungsart, IPv6 und Status von Androids Privatem DNS
+• Assistent für Privates DNS: Hostnamen kopieren und das eingebaute Private DNS von Android ohne VPN nutzen
+• Pause für 5, 15 oder 60 Minuten, danach schaltet es sich selbst wieder ein
+• Schnelleinstellungs-Kachel, Startbildschirm-Widget und Unterstützung für Always-on-VPN
+• Helles und dunkles Design, 12 Sprachen inklusive Arabisch und Persisch
 
-WARUM ZEIGT ANDROID EIN SCHLÜSSELSYMBOL?
-Die App nutzt die VPN-Funktion von Android nur für DNS-Abfragen. Dein übriger Datenverkehr läuft nicht über die App. Ping, unser Netzwerk-Guide, erklärt jeden Zustand.
+SO FUNKTIONIERT ES
+Tippen Sie auf Verbinden und bestätigen Sie die VPN-Anfrage von Android einmal. Die App erstellt ein lokales VPN nur für DNS: Nur DNS-Anfragen laufen darüber und gehen per HTTPS an Ihren gewählten Anbieter. Ihr restlicher Datenverkehr nimmt den normalen Weg. Ping, der kleine Netzwerk-Guide, erklärt jeden Zustand in einfachen Worten.
 
 DATENSCHUTZ
-Kein Konto. Die App speichert oder protokolliert die aufgerufenen Websites nicht. DNS-Abfragen gehen an den gewählten Anbieter, nicht an Wiz Labs.
+Kein Konto, keine Anmeldung. Die App speichert und protokolliert die von Ihnen aufgerufenen Websites nicht. DNS-Anfragen gehen an den gewählten Anbieter, nicht an Wiz Labs. Details stehen in der Datenschutzerklärung.
 
-Wiz DNS Changer ist von Wiz Labs.
+HÄUFIGE FRAGEN
+Braucht es Root? Nein.
+Warum zeigt Android ein Schlüssel-Symbol? Die App nutzt die VPN-Funktion von Android nur, um DNS-Anfragen zu transportieren.
+Versteckt es meine IP wie ein VPN? Nein. Es ändert nur, welcher DNS-Anbieter Ihre Anfragen beantwortet.
+Werden Downloads schneller? Nicht unbedingt. Der Test misst die DNS-Antwortzeit, nicht die Internetgeschwindigkeit.
+Kann es Werbung blockieren? Das Profil Filterung nutzt AdGuard DNS, um Werbe- und Tracker-Domains auf DNS-Ebene zu filtern. Das Ergebnis hängt vom Anbieter ab.
+Gibt es einen DNS-Familienfilter? Ja, das Profil Familie nutzt einen familienfreundlichen Anbieter.
+Kann ich meinen eigenen DoH-Server nutzen? Ja, fügen Sie unter Eigenes DNS eine beliebige https://-Adresse hinzu.
+Was, wenn mein Netz DNS over HTTPS blockiert? Die App zeigt den Anbieter als nicht verfügbar an und fällt nie auf unverschlüsseltes DNS zurück.
+
+Mehr von Wiz Labs bei Google Play: Wiz GPS Camera, Wiz Bill Box, Wiz PDF Master, Wiz Photo Fit, Wiz Mock GPS.
+Wiz DNS Changer wird von Wiz Labs entwickelt.

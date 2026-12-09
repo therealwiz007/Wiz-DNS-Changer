@@ -1,0 +1,8 @@
+DNS chiffré en un geste, sans root.
+- 5 fournisseurs DNS over HTTPS et votre propre serveur
+- 4 profils : Standard, Sécurité, Filtrage pubs et traqueurs, Famille
+- Test de vitesse et « Utiliser le plus rapide » en un geste
+- Le contrôle de santé confirme que vos applis utilisent votre fournisseur
+- Carte réseau : connexion, IPv6, DNS privé
+- Pause de 5, 15 ou 60 min, widget et tuile Réglages rapides
+- 12 langues, thèmes clair et sombre

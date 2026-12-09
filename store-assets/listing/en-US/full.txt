@@ -1,32 +1,33 @@
-Wiz DNS Changer switches your phone to private, encrypted DNS in one tap.
-Pick a trusted DNS provider, or add your own DNS-over-HTTPS address, and see
-plain-language status for everything the app changes.
+Wiz DNS Changer is a no-root DNS changer for Android. Switch to private DNS over HTTPS in one tap, choose a fast DNS provider, or add your own server.
 
-WHAT IT DOES
-• One-tap encrypted DNS (DNS over HTTPS) for every app on your phone
-• Providers: Cloudflare, Google DNS, Quad9, AdGuard DNS, CleanBrowsing
-• Profiles: Standard, Security (malware blocking), Filtering (ads and trackers), Family
+FEATURES
+• Change DNS for every app on Wi-Fi and mobile data, no root needed
+• Encrypted DNS over HTTPS (DoH) with 5 providers: Cloudflare, Google DNS, Quad9, AdGuard DNS, CleanBrowsing
+• 4 profiles: Standard, Security (malware blocking), Filtering (ad and tracker DNS), Family
 • Custom DNS: add any DNS-over-HTTPS address; it is tested before it is saved
-• Speed test: measures real response times on your network, then "Use fastest"
-• Health check: confirms the provider you chose answers your DNS lookups
+• Fast DNS speed test: ranks providers by real response time on your network, then "Use fastest"
+• DNS health check: confirms your apps really use the provider you chose
 • Network card: connection type, IPv6 and Android Private DNS status
-• Pause for 5, 15 or 60 minutes; it turns back on by itself
-• Private DNS mode: use Android's built-in Private DNS with no VPN at all
-• Quick Settings tile and home-screen widget
-• 12 languages, including Arabic and Persian
+• Private DNS assistant: copy the hostname and use Android's built-in Private DNS with no VPN
+• Pause for 5, 15 or 60 minutes, then it resumes by itself
+• Quick Settings tile, home-screen widget and Always-on VPN support
+• Light and dark themes, 12 languages including Arabic and Persian
 
-WHY ANDROID SHOWS A KEY ICON
-The app uses Android's VPN feature only to carry DNS lookups. Your other
-traffic is not routed through the app. Ping, our little network guide,
-explains each state as you go.
+HOW IT WORKS
+Tap Connect and approve Android's VPN prompt once. The app creates a local DNS-only VPN: only DNS lookups are routed to it, and they are sent to your chosen provider over HTTPS. All your other traffic stays on its normal path. Ping, the little network guide, explains each state in plain words.
 
 PRIVACY
-No account. The app does not store or log the websites you look up.
-DNS queries go to the provider you choose, not to Wiz Labs.
+No account and no sign-up. The app does not store or log the websites you look up. DNS queries go to the provider you choose, not to Wiz Labs. Read the privacy policy for details.
 
-QUESTIONS
-Does it change my IP address? No. It changes only which DNS provider answers your lookups.
+FAQ
+Does it need root? No.
+Why does Android show a key icon? The app uses Android's VPN feature only to carry DNS lookups.
+Does it hide my IP address like a VPN? No. It changes only which DNS provider answers your lookups.
 Will it make downloads faster? Not necessarily. The speed test measures DNS response time, not internet speed.
-What does filtering block? Only domains the chosen provider filters.
+Can it block ads? The Filtering profile uses AdGuard DNS to filter ad and tracker domains at DNS level. Results depend on the provider.
+Is there family DNS filtering? Yes, the Family profile uses a family-safe provider.
+Can I use my own DoH server? Yes, add any https:// address under Custom DNS.
+What if my network blocks DNS over HTTPS? The app shows the provider as unavailable and never falls back to plain DNS.
 
+More from Wiz Labs on Google Play: Wiz GPS Camera, Wiz Bill Box, Wiz PDF Master, Wiz Photo Fit, Wiz Mock GPS.
 Wiz DNS Changer is made by Wiz Labs.

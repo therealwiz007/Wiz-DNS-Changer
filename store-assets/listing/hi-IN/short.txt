@@ -1,1 +1,1 @@
-एक टैप में एन्क्रिप्टेड DNS। Cloudflare, Google, Quad9, AdGuard, फ़ैमिली।
+बिना रूट DNS बदलें। DNS over HTTPS, स्पीड टेस्ट, विज्ञापन व फ़ैमिली फ़िल्टर।

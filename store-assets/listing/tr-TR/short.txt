@@ -1,1 +1,1 @@
-Tek dokunuşla şifreli DNS. Cloudflare, Google, Quad9, AdGuard ve aile filtresi.
+Root'suz DNS değiştirme. DNS over HTTPS, hız testi, reklam ve aile filtresi.
