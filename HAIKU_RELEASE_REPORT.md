@@ -63,3 +63,15 @@ Date: 2026-11-26. Branch: redesign/wiz-dns-v2.0.0. Merged to main (fast-forward)
   BLOCKED: the form needs a video link (90 s or shorter showing the app and VPN in use). No such video exists and none was created. The user must supply the video or confirm how to proceed.
 - Stopped per step 3. Not done: store listing translations (step 4), Production countries/release/notes (step 5), send for review (step 6).
 - Production status: NOT live, not in review. Nothing was sent to Play.
+
+## 2026-12-09 — Production release (Wiz DNS Changer 2.0.0, code 3) — SENT FOR REVIEW
+
+- YouTube demo (own Chrome tab): uploaded `vpn_demo.mp4`, title "Wiz DNS Changer – VPN service demo", audience "not made for kids", visibility **Unlisted** (radio verified before Save; "Video published"). Link https://youtu.be/_aDexAmVWos (also shown by YouTube as https://youtube.com/shorts/_aDexAmVWos). Link opened and plays the title.
+- App content > VPN service (PASS, saved): Core purpose = Yes; General VPN service = No; personal/sensitive data = No; redirect/manipulate traffic for monetization = No; video instructions = https://youtu.be/_aDexAmVWos. App content overview now shows "You're all caught up" (no overdue declaration).
+- Store listing, default en-US (PASS, draft saved): title 28, short 69, full 2431 (matches COUNTS.md).
+- Translations (PASS, draft saved): 19 locales added via Manage languages and filled with title/short/full from store-assets/listing/<locale>/ (counts checked against COUNTS.md for every locale). The copy locales en-AU, en-CA, en-GB, en-IN and the es-ES/es-US files are identical to their parents; text was checked the same way. Play offered every repo locale (none missing): ar, en-AU, en-CA, en-GB, en-IN, fr-CA, fr-FR, de-DE, hi-IN, id, fa, pt-BR, pt-PT, ru-RU, es-419, es-ES, es-US, tr-TR, vi. Graphics inherit from the default listing; no per-locale graphics were added.
+- Production (PASS): countries = 178 (all available, same as Alpha). Release "3 (2.0.0)" with version code 3 from library. Release notes: tagged block for 20 locales (en-US default plus 19), no locales dropped. Rollout: Publishing overview shows "Start full rollout" (100 %, not staged).
+- Review errors: none after countries were added (the first attempt had 1 error: "No countries or regions have been selected for this track", now fixed).
+- Warnings: 1 — native code without debug symbols (non-blocking; symbol file not uploaded).
+- Publishing overview: "Submit 24 changes for review" > "Send changes for review" clicked (24 changes: release 3 (2.0.0) full rollout, 2 country changes, VPN declaration update, store listing and translations).
+- Status seen after send: "Changes in review" with "Running quick checks ... Up to 14 minutes remaining. Changes will be sent for review as soon as checks complete successfully." Google review has NOT started yet; final review outcome not known.
