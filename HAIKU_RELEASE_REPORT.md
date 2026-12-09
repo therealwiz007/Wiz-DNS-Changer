@@ -52,3 +52,14 @@ Date: 2026-11-26. Branch: redesign/wiz-dns-v2.0.0. Merged to main (fast-forward)
 
 ## Production approval status
 - Not approved. No production action taken.
+
+## 2026-12-09 — Production release attempt (Wiz DNS Changer 2.0.0, code 3)
+
+- Git: `aso/dns-production-2.0.0` (49c493d) merged `--no-ff` into `main` as 39b3abd, pushed. PASS.
+- Play Console: own tab used; the other tab (Wiz Photo Fit) was not touched.
+- App content > VPN service (overdue declaration): answers selected but NOT saved.
+  Core purpose = Yes; General VPN service = No; Data collection = No; Monetization redirect = No.
+  Video instructions field left empty. Save stayed disabled, so the declaration cannot be saved.
+  BLOCKED: the form needs a video link (90 s or shorter showing the app and VPN in use). No such video exists and none was created. The user must supply the video or confirm how to proceed.
+- Stopped per step 3. Not done: store listing translations (step 4), Production countries/release/notes (step 5), send for review (step 6).
+- Production status: NOT live, not in review. Nothing was sent to Play.
