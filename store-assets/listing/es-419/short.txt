@@ -1,1 +1,1 @@
-DNS cifrado en un toque. Cloudflare, Google, Quad9, AdGuard y filtro familiar.
+Cambia el DNS sin root. DNS over HTTPS, test de velocidad y filtro familiar.

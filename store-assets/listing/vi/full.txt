@@ -1,22 +1,33 @@
-Wiz DNS Changer chuyển điện thoại của bạn sang DNS riêng tư, được mã hóa chỉ với một chạm. Chọn nhà cung cấp đáng tin cậy hoặc thêm địa chỉ DNS-over-HTTPS của riêng bạn, kèm trạng thái dễ hiểu.
+Wiz DNS Changer là ứng dụng đổi DNS không cần root cho Android. Bật DNS riêng tư qua DNS over HTTPS chỉ một chạm, chọn nhà cung cấp DNS nhanh hoặc thêm máy chủ của riêng bạn.
 
 TÍNH NĂNG
-• DNS mã hóa (DNS over HTTPS) một chạm cho mọi ứng dụng
-• Nhà cung cấp: Cloudflare, Google DNS, Quad9, AdGuard DNS, CleanBrowsing
-• Hồ sơ: Tiêu chuẩn, Bảo mật, Lọc (quảng cáo và trình theo dõi), Gia đình
-• DNS tùy chỉnh: được kiểm tra trước khi lưu
-• Kiểm tra tốc độ và «Dùng nhanh nhất»
-• Kiểm tra sức khỏe: xác nhận DNS đi qua nhà cung cấp bạn chọn
-• Thẻ mạng: loại kết nối, IPv6 và DNS riêng tư của Android
-• Tạm dừng 5, 15 hoặc 60 phút, tự bật lại
-• Chế độ DNS riêng tư của Android, không cần VPN
-• Ô Cài đặt nhanh và tiện ích màn hình chính
-• 12 ngôn ngữ, gồm tiếng Ả Rập và Ba Tư
+• Đổi DNS cho mọi ứng dụng trên Wi-Fi và dữ liệu di động, không cần root
+• DNS mã hóa qua DNS over HTTPS (DoH) với 5 nhà cung cấp: Cloudflare, Google DNS, Quad9, AdGuard DNS, CleanBrowsing
+• 4 hồ sơ: Tiêu chuẩn, Bảo mật (chặn mã độc), Lọc (DNS chặn quảng cáo và trình theo dõi), Gia đình
+• DNS tùy chỉnh: thêm bất kỳ địa chỉ DNS over HTTPS nào; được kiểm tra trước khi lưu
+• Đo tốc độ DNS: xếp hạng nhà cung cấp theo thời gian phản hồi thực tế trên mạng của bạn, rồi «Dùng nhanh nhất»
+• Kiểm tra tình trạng DNS: xác nhận ứng dụng thật sự dùng nhà cung cấp bạn chọn
+• Thẻ mạng: loại kết nối, IPv6 và trạng thái DNS riêng tư của Android
+• Trợ lý DNS riêng tư: sao chép tên máy chủ và dùng DNS riêng tư có sẵn của Android mà không cần VPN
+• Tạm dừng 5, 15 hoặc 60 phút rồi tự bật lại
+• Ô Cài đặt nhanh, widget màn hình chính và hỗ trợ VPN luôn bật
+• Giao diện sáng và tối, 12 ngôn ngữ gồm tiếng Ả Rập và tiếng Ba Tư
 
-VÌ SAO HIỆN BIỂU TƯỢNG CHÌA KHÓA?
-Ứng dụng chỉ dùng tính năng VPN của Android để chuyển các truy vấn DNS. Lưu lượng khác không đi qua ứng dụng. Ping, người dẫn đường mạng của chúng tôi, giải thích từng trạng thái.
+CÁCH HOẠT ĐỘNG
+Nhấn Kết nối và đồng ý yêu cầu VPN của Android một lần. Ứng dụng tạo một VPN cục bộ chỉ dành cho DNS: chỉ các truy vấn DNS đi qua đó và được gửi qua HTTPS tới nhà cung cấp bạn chọn. Mọi lưu lượng khác vẫn đi đường bình thường. Ping, hướng dẫn viên mạng nhỏ, giải thích từng trạng thái bằng lời đơn giản.
 
 QUYỀN RIÊNG TƯ
-Không cần tài khoản. Ứng dụng không lưu hay ghi lại các trang bạn truy cập. Truy vấn DNS gửi tới nhà cung cấp bạn chọn, không gửi tới Wiz Labs.
+Không cần tài khoản hay đăng ký. Ứng dụng không lưu hay ghi lại các trang web bạn truy cập. Truy vấn DNS gửi tới nhà cung cấp bạn chọn, không gửi tới Wiz Labs. Xem chính sách quyền riêng tư để biết chi tiết.
 
-Wiz DNS Changer do Wiz Labs tạo ra.
+CÂU HỎI THƯỜNG GẶP
+Có cần root không? Không.
+Vì sao Android hiện biểu tượng chìa khóa? Ứng dụng chỉ dùng tính năng VPN của Android để chuyển các truy vấn DNS.
+Có ẩn địa chỉ IP như VPN không? Không. Nó chỉ đổi nhà cung cấp DNS trả lời truy vấn của bạn.
+Có tải nhanh hơn không? Không hẳn. Bài đo chỉ đo thời gian phản hồi DNS, không phải tốc độ internet.
+Có chặn quảng cáo không? Hồ sơ Lọc dùng AdGuard DNS để lọc tên miền quảng cáo và trình theo dõi ở cấp DNS. Kết quả tùy nhà cung cấp.
+Có lọc DNS cho gia đình không? Có, hồ sơ Gia đình dùng nhà cung cấp an toàn cho gia đình.
+Dùng máy chủ DoH riêng được không? Được, thêm bất kỳ địa chỉ https:// nào trong DNS tùy chỉnh.
+Nếu mạng chặn DNS over HTTPS? Ứng dụng báo nhà cung cấp không khả dụng và không bao giờ quay về DNS không mã hóa.
+
+Thêm từ Wiz Labs trên Google Play: Wiz GPS Camera, Wiz Bill Box, Wiz PDF Master, Wiz Photo Fit, Wiz Mock GPS.
+Wiz DNS Changer do Wiz Labs phát triển.

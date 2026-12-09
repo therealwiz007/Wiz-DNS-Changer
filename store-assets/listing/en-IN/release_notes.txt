@@ -1,0 +1,8 @@
+Encrypted DNS in one tap, no root needed.
+- 5 DNS-over-HTTPS providers plus your own custom server
+- 4 profiles: Standard, Security, Ad & Tracker Filtering, Family
+- Speed test with one-tap "Use fastest"
+- Health check confirms your apps use your provider
+- Network card: connection type, IPv6, Private DNS
+- Pause for 5, 15 or 60 minutes, home widget, Quick Settings tile
+- 12 languages, light and dark themes

@@ -1,0 +1,1 @@
+Change DNS, no root. DNS over HTTPS, speed test, ad & family filters.

@@ -1,0 +1,8 @@
+DNS mã hóa chỉ một chạm, không cần root.
+- 5 nhà cung cấp DNS over HTTPS và máy chủ riêng của bạn
+- 4 hồ sơ: Tiêu chuẩn, Bảo mật, Lọc quảng cáo & theo dõi, Gia đình
+- Đo tốc độ và «Dùng nhanh nhất» một chạm
+- Kiểm tra tình trạng xác nhận ứng dụng dùng nhà cung cấp của bạn
+- Thẻ mạng: kết nối, IPv6, DNS riêng tư
+- Tạm dừng 5, 15 hoặc 60 phút, widget, ô Cài đặt nhanh
+- 12 ngôn ngữ, giao diện sáng và tối

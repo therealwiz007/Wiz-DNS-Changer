@@ -1,0 +1,1 @@
+Troque o DNS sem root. DNS over HTTPS, teste de velocidade e filtro familiar.
