@@ -133,7 +133,7 @@
     <string name="pd_how">How to set it up</string>
     <string name="pd_step1">Copy a provider\'s hostname.</string>
     <string name="pd_step2">Open Android settings and find Private DNS (often under Network &amp; internet, Connections &gt; More connection settings, or Wi-Fi &amp; network).</string>
-    <string name="pd_step3">Choose "Private DNS provider hostname", paste the hostname and tap Save.</string>
+    <string name="pd_step3">Choose \"Private DNS provider hostname\", paste the hostname and tap Save.</string>
     <string name="pd_undo">To undo it, set Private DNS back to Automatic.</string>
     <string name="pd_copied">Copied %1$s</string>
     <string name="pd_clip_label">Private DNS hostname</string>
@@ -162,7 +162,7 @@
     <string name="get_started">Get started</string>
 
     <!-- 2.0.0: Cobalt Shield redesign, Ping, network card, profiles -->
-    <string name="app_label" translatable="false">DNS Changer</string>
+    <string name="app_label" translatable="false">Wiz DNS</string>
     <string name="ping_off_tap">Pick a provider and I\'ll show you how.</string>
     <string name="ping_private_via">DNS is private via %1$s.</string>
     <string name="ping_fastest">%1$s is fastest here.</string>

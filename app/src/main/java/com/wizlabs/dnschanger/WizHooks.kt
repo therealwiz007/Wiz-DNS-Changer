@@ -25,7 +25,7 @@ internal fun createWizUpdate(activity: Activity): WizUpdate = WizUpdate(activity
         return UpdatePalette(p.card.toArgb(), p.line.toArgb(), p.text.toArgb(), p.muted.toArgb(), p.accent.toArgb(), p.onAccent.toArgb(), 20)
     }
     override fun mayPromptNow() = !DnsUi.busy
-    override fun appName() = "Wiz DNS Changer"
+    override fun appName() = "Wiz DNS"
     override fun restartNote(): String? = null
 }, BuildConfig.DEBUG)
 

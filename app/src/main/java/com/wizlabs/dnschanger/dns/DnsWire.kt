@@ -1,7 +1,7 @@
 package com.wizlabs.dnschanger.dns
 
 /**
- * Minimal DNS wire-format helpers (RFC 1035 / 6891). The tunnel forwards each query to the
+ * Minimal DNS wire-format helpers (RFC 1035 / 6891). The speed test and health check send each query to the
  * provider unchanged, so only the header, the question and the section boundaries are parsed.
  */
 object DnsWire {
