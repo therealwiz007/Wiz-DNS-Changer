@@ -6,7 +6,6 @@ import android.net.DnsResolver
 import android.net.NetworkCapabilities
 import android.os.Build
 import android.os.CancellationSignal
-import com.wizlabs.dnschanger.vpn.NetType
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
@@ -90,7 +89,7 @@ data class HealthReport(
     val resolverReachable: Boolean,
     val resolverMs: Long?,
     val resolverError: DnsError?,
-    /** Hostname of Android Private DNS when it is in "hostname" mode (it overrides VPN DNS). */
+    /** Hostname of Android Private DNS when it is in "hostname" mode (it overrides the network's DNS). */
     val privateDnsHost: String?,
 )
 

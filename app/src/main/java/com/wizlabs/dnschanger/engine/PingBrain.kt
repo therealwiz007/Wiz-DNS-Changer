@@ -13,7 +13,7 @@ enum class PingAntenna { GOOD, WARN, BAD, OFF, PRIMARY }
 
 /** Which speech line to show. The UI maps this to a translated string. */
 enum class PingLineKind {
-    NONE, OFF_TAP, CONNECTING, PRIVATE_VIA, PAUSED, ERROR, FASTEST, ALL_PASSED, FIX_COUNT, WORKS_MS,
+    NONE, OFF_TAP, PRIVATE_VIA, FASTEST, ALL_PASSED, FIX_COUNT,
     ONB1, ONB2, ONB3, SPEED_EMPTY, PRIVATE_DNS_HELP, HEALTH_RUNNING,
 }
 
@@ -21,23 +21,21 @@ data class PingLine(val kind: PingLineKind, val text: String? = null, val number
 
 data class PingState(val expression: PingExpression, val action: PingAction, val antenna: PingAntenna, val line: PingLine)
 
-/** Tunnel phase as the brain sees it (mapped from the VPN state by the UI). */
-enum class PingPhase { OFF, CONNECTING, CONNECTED, PAUSED, ERROR }
+/** Android Private DNS as the brain sees it: OFF (off, automatic or unavailable) or ACTIVE (a hostname is set). */
+enum class PingPhase { OFF, ACTIVE }
 
-enum class PingScreen { HOME, SPEED, HEALTH, ONBOARDING, PRIVATE_DNS, CUSTOM_SAVED }
+enum class PingScreen { HOME, SPEED, HEALTH, ONBOARDING, PRIVATE_DNS }
 
 data class PingInput(
     val screen: PingScreen = PingScreen.HOME,
     val phase: PingPhase = PingPhase.OFF,
     val provider: String = "",
-    val pausedSecs: Long = 0,
     val speedRunning: Boolean = false,
     val speedWinner: String? = null,
     val healthRunning: Boolean = false,
     /** null = no report yet, 0 = all checks passed, n = number of problems. */
     val healthProblems: Int? = null,
     val onboardingPage: Int = 0,
-    val customMs: Long = 0,
 )
 
 object PingBrain {
@@ -60,20 +58,10 @@ object PingBrain {
             else -> PingState(PingExpression.HAPPY, PingAction.HOP, PingAntenna.PRIMARY, PingLine(PingLineKind.ONB3))
         }
         PingScreen.PRIVATE_DNS -> PingState(PingExpression.EXPLAIN, PingAction.POINT, PingAntenna.PRIMARY, PingLine(PingLineKind.PRIVATE_DNS_HELP))
-        PingScreen.CUSTOM_SAVED -> PingState(PingExpression.HAPPY, PingAction.NOD, PingAntenna.GOOD, PingLine(PingLineKind.WORKS_MS, number = i.customMs))
     }
 
     private fun home(i: PingInput) = when (i.phase) {
         PingPhase.OFF -> PingState(PingExpression.NEUTRAL, PingAction.IDLE_BREATHE, PingAntenna.OFF, PingLine(PingLineKind.OFF_TAP))
-        PingPhase.CONNECTING -> PingState(PingExpression.FOCUSED, PingAction.SCAN_BLINK, PingAntenna.WARN, PingLine(PingLineKind.CONNECTING, i.provider))
-        PingPhase.CONNECTED -> PingState(PingExpression.HAPPY, PingAction.HOP, PingAntenna.GOOD, PingLine(PingLineKind.PRIVATE_VIA, i.provider))
-        PingPhase.PAUSED -> PingState(PingExpression.SLEEPY, PingAction.SLOW_BREATHE, PingAntenna.WARN, PingLine(PingLineKind.PAUSED, formatClock(i.pausedSecs)))
-        PingPhase.ERROR -> PingState(PingExpression.WORRIED, PingAction.SHAKE, PingAntenna.BAD, PingLine(PingLineKind.ERROR))
-    }
-
-    /** mm:ss, minutes may exceed 59 (a 60 minute pause reads 60:00). */
-    fun formatClock(secs: Long): String {
-        val s = secs.coerceAtLeast(0)
-        return "%d:%02d".format(java.util.Locale.ROOT, s / 60, s % 60)
+        PingPhase.ACTIVE -> PingState(PingExpression.HAPPY, PingAction.HOP, PingAntenna.GOOD, PingLine(PingLineKind.PRIVATE_VIA, i.provider))
     }
 }

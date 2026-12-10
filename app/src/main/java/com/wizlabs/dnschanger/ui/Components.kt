@@ -181,17 +181,6 @@ fun RowDivider() {
 }
 
 @Composable
-fun StatTile(label: String, value: String, modifier: Modifier = Modifier, valueColor: Color = LocalPal.current.text, rolling: Boolean = false) {
-    val p = LocalPal.current
-    val c by animateColorAsState(valueColor, tween(300), label = "stat")
-    Column(modifier.clip(RoundedCornerShape(16.dp)).background(p.card).border(1.dp, p.line, RoundedCornerShape(16.dp)).padding(horizontal = 12.dp, vertical = 12.dp)) {
-        Text(label.uppercase(), style = MaterialTheme.typography.labelSmall, color = p.muted, maxLines = 1)
-        Spacer(Modifier.height(6.dp))
-        if (rolling) RollingNumber(value, c) else Text(value, style = NumberStyle, color = c, maxLines = 1, overflow = TextOverflow.Ellipsis)
-    }
-}
-
-@Composable
 fun SubPageHeader(title: String, onBack: () -> Unit) {
     val p = LocalPal.current
     Row(Modifier.fillMaxWidth().padding(top = 8.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -258,27 +247,21 @@ fun ShieldGlyph(color: Color, modifier: Modifier = Modifier.size(24.dp)) {
 
 /** Plain-language error text with a suggested action. Never a stack trace. */
 @StringRes fun errorTitle(e: DnsError?): Int = when (e) {
-    DnsError.PERMISSION_DENIED -> R.string.err_permission
     DnsError.PROVIDER_UNAVAILABLE -> R.string.err_unavailable
     DnsError.TLS_FAILED -> R.string.err_tls
     DnsError.TIMEOUT -> R.string.err_timeout
     DnsError.NO_INTERNET -> R.string.err_no_internet
     DnsError.INVALID_RESPONSE -> R.string.err_invalid
-    DnsError.INTERRUPTED -> R.string.err_interrupted
-    DnsError.REVOKED -> R.string.err_revoked
     DnsError.UNSUPPORTED -> R.string.err_unsupported
     null -> R.string.err_generic
 }
 
 @StringRes fun errorHint(e: DnsError?): Int = when (e) {
-    DnsError.PERMISSION_DENIED -> R.string.hint_permission
     DnsError.PROVIDER_UNAVAILABLE -> R.string.hint_unavailable
     DnsError.TLS_FAILED -> R.string.hint_tls
     DnsError.TIMEOUT -> R.string.hint_timeout
     DnsError.NO_INTERNET -> R.string.hint_no_internet
     DnsError.INVALID_RESPONSE -> R.string.hint_invalid
-    DnsError.INTERRUPTED -> R.string.hint_interrupted
-    DnsError.REVOKED -> R.string.hint_revoked
     DnsError.UNSUPPORTED -> R.string.hint_unsupported
     null -> R.string.hint_generic
 }

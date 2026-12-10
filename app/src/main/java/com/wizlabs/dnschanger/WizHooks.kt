@@ -26,10 +26,10 @@ internal fun createWizUpdate(activity: Activity): WizUpdate = WizUpdate(activity
     }
     override fun mayPromptNow() = !DnsUi.busy
     override fun appName() = "Wiz DNS Changer"
-    override fun restartNote(): String? = activity.getString(R.string.update_restart_note)
+    override fun restartNote(): String? = null
 }, BuildConfig.DEBUG)
 
-/** Review card: 5 successful connects on 3 or more active days, never in the same process as the update popup. */
+/** Review card: 5 completed speed tests on 3 or more active days, never in the same process as the update popup. */
 internal fun askForReview(activity: Activity) = WizReview.maybeAsk(activity, 5, 3, WizUpdate.wasShownThisProcess())
 
 internal fun reviewEvent(context: Context, key: String) = WizReview.event(context, key)

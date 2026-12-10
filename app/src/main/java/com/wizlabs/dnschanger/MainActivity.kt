@@ -1,17 +1,11 @@
 package com.wizlabs.dnschanger
 
-import android.Manifest
 import android.app.Activity
 import android.content.Intent
-import android.content.pm.PackageManager
-import android.net.VpnService
-import android.os.Build
 import android.os.Bundle
 import androidx.activity.ComponentActivity
-import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.tween
@@ -44,11 +38,9 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.automirrored.filled.List
 import androidx.compose.material.icons.filled.Settings
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -64,9 +56,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import com.wizlabs.dnschanger.ui.pressScale
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
-import androidx.core.content.ContextCompat
 import com.wizlabs.ads.WizAds
 import com.wizlabs.dnschanger.data.AppSettings
 import com.wizlabs.dnschanger.data.ThemeMode
@@ -75,7 +65,6 @@ import com.wizlabs.dnschanger.ui.AppViewModel
 import com.wizlabs.dnschanger.ui.GaugeGlyph
 import com.wizlabs.dnschanger.ui.HealthScreen
 import com.wizlabs.dnschanger.ui.HomeScreen
-import com.wizlabs.dnschanger.ui.Haptics
 import com.wizlabs.dnschanger.ui.LocalPal
 import com.wizlabs.dnschanger.ui.MotionIdle
 import com.wizlabs.dnschanger.ui.ProvideWizMotion
@@ -84,41 +73,24 @@ import com.wizlabs.dnschanger.ui.WizMotion
 import com.wizlabs.dnschanger.ui.backPeek
 import com.wizlabs.dnschanger.ui.Onboarding
 import com.wizlabs.dnschanger.ui.PrivacyScreen
-import com.wizlabs.dnschanger.ui.PrivateDnsScreen
 import com.wizlabs.dnschanger.ui.ProvidersScreen
 import com.wizlabs.dnschanger.ui.SettingsScreen
 import com.wizlabs.dnschanger.ui.SpeedScreen
 import com.wizlabs.dnschanger.ui.WizTheme
-import com.wizlabs.dnschanger.ui.errorHint
-import com.wizlabs.dnschanger.dns.DnsError
-import com.wizlabs.dnschanger.vpn.DnsVpnService
-import com.wizlabs.dnschanger.vpn.Phase
+import androidx.compose.ui.platform.LocalContext
 import com.wizlabs.update.WizUpdate
 import androidx.compose.ui.res.stringResource
 
 class MainActivity : ComponentActivity() {
-    companion object {
-        const val EXTRA_CONNECT = "wiz_connect"
-        /** Auto-connect runs once per process, not on every rotation or return to the app. */
-        private var autoConnectTried = false
-    }
-
     private val vm: AppViewModel by viewModels()
     private var update: WizUpdate? = null
-    private val connectRequest = mutableStateOf(0)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         installAds(this)
-        if (intent?.getBooleanExtra(EXTRA_CONNECT, false) == true && savedInstanceState == null) connectRequest.value++
-        setContent { ProvideWizMotion { App(vm, connectRequest.value, autoConnectAllowed = !autoConnectTried.also { autoConnectTried = true }) } }
+        setContent { ProvideWizMotion { App(vm) } }
         update = createWizUpdate(this)
-    }
-
-    override fun onNewIntent(intent: Intent) {
-        super.onNewIntent(intent)
-        if (intent.getBooleanExtra(EXTRA_CONNECT, false)) connectRequest.value++
     }
 
     override fun dispatchTouchEvent(ev: android.view.MotionEvent): Boolean {
@@ -136,7 +108,7 @@ class MainActivity : ComponentActivity() {
 private enum class Tab(val label: Int, val ad: String) { HOME(R.string.tab_home, "home"), PROVIDERS(R.string.tab_providers, "providers"), SPEED(R.string.tab_speed, "speed"), SETTINGS(R.string.tab_settings, "settings") }
 
 @Composable
-private fun App(vm: AppViewModel, connectRequest: Int, autoConnectAllowed: Boolean) {
+private fun App(vm: AppViewModel) {
     val prefs = vm.prefs.collectAsState().value
     val dark = prefs?.theme?.let { it == ThemeMode.DARK || (it == ThemeMode.SYSTEM && androidx.compose.foundation.isSystemInDarkTheme()) } ?: true
     DnsUi.dark = dark
@@ -155,89 +127,28 @@ private fun App(vm: AppViewModel, connectRequest: Int, autoConnectAllowed: Boole
                     DnsUi.busy = true
                     Box(Modifier.statusBarsPadding().navigationBarsPadding()) { Onboarding { vm.finishOnboarding(it); DnsUi.busy = false } }
                 }
-                else -> MainUi(vm, prefs, connectRequest, autoConnectAllowed)
+                else -> MainUi(vm, prefs)
             }
         }
     }
 }
 
 @Composable
-private fun MainUi(vm: AppViewModel, prefs: AppSettings, connectRequest: Int, autoConnectAllowed: Boolean) {
+private fun MainUi(vm: AppViewModel, prefs: AppSettings) {
     val p = LocalPal.current
     val ctx = LocalContext.current
-    val status by vm.status.collectAsState()
     val speed by vm.speed.collectAsState()
-    val customState by vm.customState.collectAsState()
     val health by vm.health.collectAsState()
     val healthRunning by vm.healthRunning.collectAsState()
     val privacyRequired by WizAds.privacyOptionsRequired.collectAsState()
 
     var tab by rememberSaveable { mutableStateOf(Tab.HOME) }
     var sub by rememberSaveable { mutableStateOf<String?>(null) }
-    var explain by remember { mutableStateOf(false) }
-    var denied by remember { mutableStateOf(false) }
-    var askedNotifications by rememberSaveable { mutableStateOf(false) }
-
-    val notifLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { }
-    val vpnLauncher = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { r ->
-        if (r.resultCode == Activity.RESULT_OK) { denied = false; vm.connect() } else denied = true
-    }
-
-    fun startConnect() {
-        if (Build.VERSION.SDK_INT >= 33 && !askedNotifications &&
-            ContextCompat.checkSelfPermission(ctx, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
-        ) {
-            askedNotifications = true
-            notifLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
-        }
-        if (VpnService.prepare(ctx) != null) explain = true else { denied = false; vm.connect() }
-    }
-
-    fun toggle() = when {
-        status.phase == Phase.PAUSED -> DnsVpnService.resume(ctx)
-        vm.isActive -> vm.disconnect()
-        else -> startConnect()
-    }
-
-    LaunchedEffect(connectRequest) { if (connectRequest > 0 && !vm.isActive) startConnect() }
-    LaunchedEffect(Unit) {
-        if (autoConnectAllowed && prefs.autoConnect && !vm.isActive && VpnService.prepare(ctx) == null) vm.connect()
-    }
-    var prevPhase by remember { mutableStateOf(status.phase) }
-    LaunchedEffect(status.phase) {
-        val was = prevPhase
-        prevPhase = status.phase
-        val fromBusy = was == Phase.CONNECTING || was == Phase.RECONNECTING
-        if (status.phase == Phase.CONNECTED && fromBusy) Haptics.confirm(ctx)
-        if (status.phase == Phase.FAILED && !status.tunnelUp && fromBusy) Haptics.reject(ctx)
-        if (status.phase == Phase.CONNECTED) {
-            reviewEvent(ctx, "connect:" + (System.currentTimeMillis() / 86_400_000L))
-            (ctx as? Activity)?.let(::askForReview)
-        }
-    }
     val screen = sub ?: tab.ad
     LaunchedEffect(screen) { WizAds.onScreen(screen) }
-    DnsUi.busy = explain || (tab == Tab.SPEED && speed.running)
+    DnsUi.busy = tab == Tab.SPEED && speed.running
 
     WizBackHandler(route = sub ?: tab.name, enabled = sub != null || tab != Tab.HOME) { if (sub != null) sub = null else tab = Tab.HOME }
-
-    if (explain) {
-        AlertDialog(
-            onDismissRequest = { explain = false },
-            containerColor = p.card,
-            title = { Text(stringResource(R.string.consent_title), color = p.text) },
-            text = {
-                Text(stringResource(R.string.consent_body, prefs.provider.name), color = p.muted)
-            },
-            confirmButton = {
-                TextButton(onClick = {
-                    explain = false
-                    VpnService.prepare(ctx)?.let { runCatching { vpnLauncher.launch(it) }.onFailure { denied = true } } ?: vm.connect()
-                }) { Text(stringResource(R.string.consent_continue), color = p.accentText) }
-            },
-            dismissButton = { TextButton(onClick = { explain = false }) { Text(stringResource(R.string.not_now), color = p.muted) } },
-        )
-    }
 
     Column(Modifier.fillMaxSize().imePadding()) {
         Box(Modifier.weight(1f).fillMaxWidth()) {
@@ -258,29 +169,23 @@ private fun MainUi(vm: AppViewModel, prefs: AppSettings, connectRequest: Int, au
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
                     Column(Modifier.widthIn(max = 560.dp).fillMaxWidth()) {
-                        if (denied && k == Tab.HOME.name) {
-                            com.wizlabs.dnschanger.ui.Notice(stringResource(R.string.err_permission), stringResource(errorHint(DnsError.PERMISSION_DENIED)), p.warn)
-                        }
                         when (k) {
-                            "health" -> HealthScreen(status, health, healthRunning, vm::runHealth, { sub = null }, { sub = null; tab = Tab.PROVIDERS }, ::toggle)
-                            "privatedns" -> PrivateDnsScreen(prefs.provider, status) { sub = null }
+                            "health" -> HealthScreen(prefs.provider, health, healthRunning, vm::runHealth, { sub = null }, { sub = null; tab = Tab.PROVIDERS })
                             "about" -> AboutScreen { sub = null }
                             Tab.PROVIDERS.name -> ProvidersScreen(
-                                status, prefs, customState, { vm.selectProvider(it) }, { vm.selectProfile(it) },
-                                vm::saveCustom, { vm.removeCustom() }, vm::clearCustomState,
+                                prefs, { vm.selectProvider(it) }, { vm.selectProfile(it) },
                                 speed.results.mapNotNull { (k, v) -> v.medianMs?.let { k to it } }.toMap(),
                             )
-                            Tab.SPEED.name -> SpeedScreen(speed, status, prefs.custom, prefs.provider.id, vm::runSpeedTest, vm::useFastest) { vm.selectProvider(it) }
+                            Tab.SPEED.name -> SpeedScreen(speed, prefs.provider.id, vm::runSpeedTest, vm::useFastest) { vm.selectProvider(it) }
                             Tab.SETTINGS.name -> SettingsScreen(
-                                prefs, privacyRequired, vm::setTheme, vm::setAutoConnect, vm::setRememberProfile,
+                                prefs, privacyRequired, vm::setTheme, vm::setRememberProfile,
                                 onOpen = { sub = it },
                                 onPrivacyOptions = { (ctx as? Activity)?.let(WizAds::showPrivacyOptions) },
                             )
                             else -> HomeScreen(
-                                status, prefs, ::toggle, { vm.selectProfile(it) },
-                                onOpenProviders = { tab = Tab.PROVIDERS }, onOpenSettings = { tab = Tab.SETTINGS },
-                                onOpenHealth = { sub = "health" }, onOpenPrivateDns = { sub = "privatedns" },
-                                onPause = { DnsVpnService.pause(ctx, it) }, onResume = { DnsVpnService.resume(ctx) },
+                                prefs, { vm.selectProfile(it) },
+                                onOpenProviders = { tab = Tab.PROVIDERS },
+                                onOpenHealth = { sub = "health" },
                             )
                         }
                     }

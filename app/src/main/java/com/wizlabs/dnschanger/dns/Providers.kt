@@ -27,18 +27,19 @@ data class DnsProvider(
     val dotHost: String,
     val bootstrap: List<String>,
     val privacyUrl: String,
+    /** Other hostnames of the same provider that Android Private DNS may show. */
+    val dotAliases: List<String> = emptyList(),
 ) {
     val dohHost: String get() = dohUrl.substringAfter("://").substringBefore('/')
 }
 
-/** The five built-in providers, plus at most one user-defined provider (id [CUSTOM_ID], see [CustomDns]). */
+/** The five built-in providers. */
 object Providers {
-    const val CUSTOM_ID = "custom"
-
     val CLOUDFLARE = DnsProvider(
         id = "cloudflare", name = "Cloudflare", purpose = Purpose.GENERAL,
         description = R.string.desc_cloudflare,
         dohUrl = "https://cloudflare-dns.com/dns-query", dotHost = "one.one.one.one",
+        dotAliases = listOf("1dot1dot1dot1.cloudflare-dns.com", "cloudflare-dns.com"),
         bootstrap = listOf("1.1.1.1", "1.0.0.1", "2606:4700:4700::1111", "2606:4700:4700::1001"),
         privacyUrl = "https://developers.cloudflare.com/1.1.1.1/privacy/public-dns-resolver/",
     )
@@ -73,12 +74,14 @@ object Providers {
 
     val all: List<DnsProvider> = listOf(CLOUDFLARE, GOOGLE, QUAD9, ADGUARD, CLEANBROWSING)
 
-    /** Built-in provider by id, or [custom] when the id is [CUSTOM_ID] and a custom provider is saved. */
-    fun byId(id: String?, custom: DnsProvider? = null): DnsProvider =
-        if (id == CUSTOM_ID && custom != null) custom else all.firstOrNull { it.id == id } ?: CLOUDFLARE
+    fun byId(id: String?): DnsProvider = all.firstOrNull { it.id == id } ?: CLOUDFLARE
 
-    /** Built-ins followed by the custom provider, when there is one. */
-    fun withCustom(custom: DnsProvider?): List<DnsProvider> = all + listOfNotNull(custom)
+    /** The built-in provider whose Private DNS hostname is [host] (case-insensitive, trailing dot ignored), or null. */
+    fun matchHost(host: String?): DnsProvider? {
+        val h = host?.trim()?.trimEnd('.')?.lowercase().orEmpty()
+        if (h.isEmpty()) return null
+        return all.firstOrNull { it.dotHost.equals(h, ignoreCase = true) || it.dotAliases.any { a -> a.equals(h, ignoreCase = true) } }
+    }
 }
 
 /** Usage profiles: shortcuts that pick one of the five providers. They only pick a built-in provider. */

@@ -1,6 +1,5 @@
 package com.wizlabs.dnschanger.ui
 
-import android.os.SystemClock
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.tween
@@ -34,9 +33,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -49,11 +46,11 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import com.wizlabs.dnschanger.data.AppSettings
-import com.wizlabs.dnschanger.dns.DnsError
+import com.wizlabs.dnschanger.dns.DnsProvider
+import com.wizlabs.dnschanger.dns.NetworkSnapshot
+import com.wizlabs.dnschanger.dns.PrivateDnsMode
 import com.wizlabs.dnschanger.dns.Profile
-import com.wizlabs.dnschanger.vpn.Phase
-import com.wizlabs.dnschanger.vpn.VpnStatus
-import kotlinx.coroutines.delay
+import com.wizlabs.dnschanger.dns.Providers
 import androidx.compose.ui.res.stringResource
 import com.wizlabs.dnschanger.R
 import androidx.compose.foundation.layout.heightIn
@@ -61,7 +58,6 @@ import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.runtime.mutableLongStateOf
 import com.wizlabs.dnschanger.HomeAdSlot
 import com.wizlabs.dnschanger.engine.PingBrain
 import com.wizlabs.dnschanger.engine.PingInput
@@ -72,38 +68,26 @@ import com.wizlabs.dnschanger.ui.mascot.localized
 
 @Composable
 fun HomeScreen(
-    status: VpnStatus,
     prefs: AppSettings,
-    onToggle: () -> Unit,
     onProfile: (Profile) -> Unit,
     onOpenProviders: () -> Unit,
-    onOpenSettings: () -> Unit,
     onOpenHealth: () -> Unit,
-    onOpenPrivateDns: () -> Unit,
-    onPause: (Int) -> Unit,
-    onResume: () -> Unit,
-    notices: @Composable () -> Unit = {},
 ) {
     val p = LocalPal.current
-    val provider = status.provider?.takeIf { status.tunnelUp || status.phase != Phase.DISCONNECTED } ?: prefs.provider
-    val landscape = LocalConfiguration.current.orientation == android.content.res.Configuration.ORIENTATION_LANDSCAPE
-    val (headline, color) = headline(status, p)
-    val netSnap = rememberNetworkSnapshot(status.tunnelUp)
-    var nowSecs by remember { mutableLongStateOf(0L) }
-    LaunchedEffect(status.phase, status.pausedUntil) {
-        while (status.phase == Phase.PAUSED) { nowSecs = ((status.pausedUntil - SystemClock.elapsedRealtime() + 999) / 1000).coerceAtLeast(0); delay(1000) }
+    val provider = prefs.provider
+    val snap = rememberNetworkSnapshot(Unit)
+    val matched = if (snap.privateDns == PrivateDnsMode.HOSTNAME) Providers.matchHost(snap.privateDnsHost) else null
+    val (headline, color) = when (snap.privateDns) {
+        PrivateDnsMode.HOSTNAME -> R.string.state_pd_on to p.good
+        PrivateDnsMode.AUTO -> R.string.state_pd_auto to p.muted
+        PrivateDnsMode.OFF -> R.string.state_pd_off to p.muted
+        PrivateDnsMode.UNAVAILABLE -> R.string.state_pd_na to p.warn
     }
     val ping = PingBrain.decide(
         PingInput(
             screen = PingScreen.HOME,
-            phase = when (status.phase) {
-                Phase.DISCONNECTED -> PingPhase.OFF
-                Phase.CONNECTING, Phase.RECONNECTING -> PingPhase.CONNECTING
-                Phase.CONNECTED -> PingPhase.CONNECTED
-                Phase.PAUSED -> PingPhase.PAUSED
-                Phase.FAILED -> PingPhase.ERROR
-            },
-            provider = provider.name, pausedSecs = nowSecs,
+            phase = if (snap.privateDns == PrivateDnsMode.HOSTNAME) PingPhase.ACTIVE else PingPhase.OFF,
+            provider = matched?.name ?: snap.privateDnsHost.orEmpty(),
         ),
     )
     Column(Modifier.fillMaxWidth()) {
@@ -123,37 +107,18 @@ fun HomeScreen(
         }
 
         Gap(8.dp)
-        StatusCard(ping, headline, color, { SubStatus(status, provider.name, ping) }, provider.name, Modifier.enterRise(0), onOpenProviders)
+        StatusCard(ping, headline, color, { SubStatus(snap, matched, ping) }, provider.name, Modifier.enterRise(0), onOpenProviders)
 
-        ConnectOrb(
-            status.phase, status.tunnelUp, onToggle,
-            Modifier.align(Alignment.CenterHorizontally).padding(top = 8.dp), diameter = if (landscape) 140.dp else 184.dp,
-        )
-
-        AnimatedVisibility(status.phase == Phase.PAUSED || (status.phase == Phase.CONNECTED && status.pauseAllowed), enter = expandVertically() + fadeIn(), exit = shrinkVertically() + fadeOut()) {
-            PauseRow(status, onResume, onPause, Modifier.padding(top = 8.dp))
+        Gap(12.dp)
+        WizCard(Modifier.fillMaxWidth().enterRise(1), border = p.accent.copy(alpha = 0.6f)) {
+            Text(stringResource(R.string.pd_hostname_for, provider.name).uppercase(), style = MaterialTheme.typography.labelSmall, color = p.accentText)
+            Gap(6.dp)
+            HostnameActions(provider)
+            Gap(6.dp)
+            GhostButton(stringResource(R.string.pd_how), onClick = onOpenProviders)
         }
 
-        notices()
-        AnimatedVisibility(status.privateDnsOverride && status.tunnelUp, enter = expandVertically() + fadeIn(), exit = shrinkVertically() + fadeOut()) {
-            Notice(
-                stringResource(R.string.private_dns_on),
-                stringResource(R.string.private_dns_on_body),
-                p.warn,
-                action = stringResource(R.string.private_dns_how) to onOpenPrivateDns,
-            )
-        }
-        AnimatedVisibility(status.phase == Phase.FAILED, enter = expandVertically() + fadeIn(), exit = shrinkVertically() + fadeOut()) {
-            Notice(
-                stringResource(if (status.tunnelUp) R.string.state_not_responding else errorTitle(status.error)),
-                stringResource(errorHint(status.error)),
-                p.bad,
-                action = stringResource(if (status.tunnelUp) R.string.try_another else R.string.retry) to (if (status.tunnelUp) onOpenProviders else onToggle),
-                second = stringResource(R.string.open_health) to onOpenHealth,
-            )
-        }
-
-        // Provider pill + profile chips.
+        // Profile chips: each one just picks a provider.
         SectionLabel(stringResource(R.string.quick_profile))
         Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
             Profile.entries.forEach { pr ->
@@ -161,53 +126,26 @@ fun HomeScreen(
             }
         }
 
-        AnimatedVisibility(status.tunnelUp && status.answered + status.failed > 0, enter = expandVertically() + fadeIn(), exit = shrinkVertically() + fadeOut()) {
-            Column { Gap(16.dp); SessionStatsCard(status) }
-        }
-
         Gap(16.dp)
-        NetworkCard(netSnap, status, Modifier.enterRise(2))
+        NetworkCard(snap, Modifier.enterRise(2))
         Gap(24.dp)
         HomeAdSlot()
     }
 }
 
-private fun Int.sp() = androidx.compose.ui.unit.TextUnit(this.toFloat(), androidx.compose.ui.unit.TextUnitType.Sp)
-
-private fun headline(s: VpnStatus, p: Pal) = when (s.phase) {
-    Phase.CONNECTED -> R.string.state_protected to p.good
-    Phase.CONNECTING -> R.string.state_connecting to p.warn
-    Phase.RECONNECTING -> (if (s.error == DnsError.NO_INTERNET) R.string.state_waiting else R.string.state_reconnecting) to p.warn
-    Phase.FAILED -> (if (s.tunnelUp) R.string.state_not_responding else R.string.state_failed) to p.bad
-    Phase.DISCONNECTED -> R.string.state_not_protected to p.muted
-    Phase.PAUSED -> R.string.state_paused to p.warn
-}
-
 @Composable
-private fun SubStatus(s: VpnStatus, providerName: String, ping: PingState) {
+private fun SubStatus(snap: NetworkSnapshot, matched: DnsProvider?, ping: PingState) {
     val p = LocalPal.current
-    val text = when (s.phase) {
-        Phase.CONNECTED -> null
-        Phase.CONNECTING -> stringResource(R.string.sub_connecting, providerName)
-        Phase.RECONNECTING -> if (s.error == DnsError.NO_INTERNET) stringResource(R.string.sub_waiting) else stringResource(R.string.sub_reconnecting, providerName)
-        Phase.FAILED -> if (s.tunnelUp) stringResource(R.string.sub_not_responding, providerName) else stringResource(R.string.sub_failed)
-        Phase.DISCONNECTED -> if (s.error == DnsError.REVOKED) stringResource(errorHint(DnsError.REVOKED)) else ping.line.localized()
-        Phase.PAUSED -> null
+    val text = when (snap.privateDns) {
+        PrivateDnsMode.HOSTNAME ->
+            if (matched != null) stringResource(R.string.sub_pd_match, matched.name, snap.privateDnsHost.orEmpty())
+            else stringResource(R.string.sub_pd_other, snap.privateDnsHost.orEmpty())
+        PrivateDnsMode.AUTO -> stringResource(R.string.sub_pd_auto)
+        PrivateDnsMode.OFF -> stringResource(R.string.sub_pd_off)
+        PrivateDnsMode.UNAVAILABLE -> stringResource(R.string.sub_pd_na)
     }
     Column(Modifier.fillMaxWidth()) {
-        if (text != null) {
-            Text(text, style = MaterialTheme.typography.bodyMedium, color = p.muted)
-        } else {
-            var now by remember { mutableLongStateOf(SystemClock.elapsedRealtime()) }
-            LaunchedEffect(s.connectedSince, s.pausedUntil, s.phase) { while (true) { now = SystemClock.elapsedRealtime(); delay(1000) } }
-            val paused = s.phase == Phase.PAUSED
-            val secs = (if (paused) (s.pausedUntil - now + 999) / 1000 else (now - s.connectedSince) / 1000).coerceAtLeast(0)
-            val clock = "%d:%02d:%02d".format(java.util.Locale.ROOT, secs / 3600, (secs / 60) % 60, secs % 60)
-            Text(
-                if (paused) stringResource(R.string.sub_paused, clock) else stringResource(R.string.sub_connected, providerName, clock),
-                style = MaterialTheme.typography.bodyMedium.copy(fontFeatureSettings = "tnum"), color = p.muted,
-            )
-        }
+        Text(text, style = MaterialTheme.typography.bodyMedium, color = p.muted)
     }
 }
 

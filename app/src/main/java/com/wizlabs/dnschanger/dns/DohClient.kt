@@ -18,15 +18,14 @@ import java.net.InetAddress
 import java.net.NoRouteToHostException
 import java.net.UnknownHostException
 import java.util.concurrent.TimeUnit
-import javax.net.SocketFactory
 import javax.net.ssl.SSLException
 import kotlin.coroutines.resume
 import kotlin.coroutines.resumeWithException
 
 /** Why an encrypted lookup failed. Mapped to plain-language messages in the UI. */
 enum class DnsError {
-    PERMISSION_DENIED, PROVIDER_UNAVAILABLE, TLS_FAILED, TIMEOUT, NO_INTERNET,
-    INVALID_RESPONSE, INTERRUPTED, REVOKED, UNSUPPORTED,
+    PROVIDER_UNAVAILABLE, TLS_FAILED, TIMEOUT, NO_INTERNET,
+    INVALID_RESPONSE, UNSUPPORTED,
 }
 
 class DohException(val kind: DnsError, cause: Throwable? = null) : IOException(kind.name, cause)
@@ -35,13 +34,10 @@ class DohException(val kind: DnsError, cause: Throwable? = null) : IOException(k
  * RFC 8484 DNS-over-HTTPS client for one provider. Always HTTPS with the platform's certificate
  * validation and hostname verification: there is no plaintext fallback anywhere in the app.
  *
- * [socketFactory] lets the VPN service hand in protected sockets so upstream traffic never loops
- * back into the tunnel. [resolve] resolves the provider hostname on the real (non-VPN) network;
- * if that fails, the provider's bootstrap IPs are tried. TLS still checks the certificate.
+ * [resolve] resolves the provider hostname; if that fails, the provider's bootstrap IPs are tried. TLS still checks the certificate.
  */
 class DohClient(
     val provider: DnsProvider,
-    socketFactory: SocketFactory? = null,
     private val resolve: ((String) -> List<InetAddress>)? = null,
 ) {
     private val dns = object : Dns {
@@ -64,7 +60,6 @@ class DohClient(
         .callTimeout(6, TimeUnit.SECONDS)
         .followRedirects(false)
         .dns(dns)
-        .apply { if (socketFactory != null) socketFactory(socketFactory) }
         .build()
 
     /**

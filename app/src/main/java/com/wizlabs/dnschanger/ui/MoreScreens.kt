@@ -1,6 +1,5 @@
 package com.wizlabs.dnschanger.ui
 
-import android.annotation.SuppressLint
 import androidx.compose.ui.text.withStyle
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -13,17 +12,13 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.ui.unit.sp
 import com.wizlabs.dnschanger.SettingsAdSlot
 import com.wizlabs.dnschanger.dns.NetworkInfo
+import com.wizlabs.dnschanger.dns.PrivateDnsMode
 import com.wizlabs.dnschanger.engine.PingBrain
 import com.wizlabs.dnschanger.engine.PingInput
 import com.wizlabs.dnschanger.engine.PingScreen
 import com.wizlabs.dnschanger.ui.mascot.Ping
-import android.app.StatusBarManager
-import android.content.ClipData
-import android.content.ClipboardManager
-import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
-import android.graphics.drawable.Icon
 import android.net.Uri
 import android.os.Build
 import android.provider.Settings as SystemSettings
@@ -55,7 +50,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Lock
-import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material.icons.filled.Share
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.filled.Warning
@@ -86,9 +80,6 @@ import com.wizlabs.dnschanger.dns.DnsProvider
 import com.wizlabs.dnschanger.dns.HealthReport
 import com.wizlabs.dnschanger.dns.Profile
 import com.wizlabs.dnschanger.dns.Providers
-import com.wizlabs.dnschanger.vpn.DnsTileService
-import com.wizlabs.dnschanger.vpn.Phase
-import com.wizlabs.dnschanger.vpn.VpnStatus
 import androidx.compose.ui.res.stringResource
 
 const val PLAY_LINK = "https://play.google.com/store/apps/details?id=com.wizlabs.dnschanger"
@@ -100,7 +91,6 @@ fun SettingsScreen(
     prefs: AppSettings,
     privacyOptionsRequired: Boolean,
     onTheme: (ThemeMode) -> Unit,
-    onAutoConnect: (Boolean) -> Unit,
     onRememberProfile: (Boolean) -> Unit,
     onOpen: (String) -> Unit,
     onPrivacyOptions: () -> Unit,
@@ -133,35 +123,14 @@ fun SettingsScreen(
                 }
             }
         }
-        SectionLabel(stringResource(R.string.connection))
+        SectionLabel(stringResource(R.string.profiles))
         WizCard(Modifier.fillMaxWidth(), padding = PaddingValues(0.dp)) {
-            ToggleRow(stringResource(R.string.auto_connect), stringResource(R.string.auto_connect_sub), prefs.autoConnect, onAutoConnect)
-            RowDivider()
-            NavRow(stringResource(R.string.start_after_restart), stringResource(R.string.start_after_restart_sub)) {
-                ctx.safeStart(Intent(SystemSettings.ACTION_VPN_SETTINGS))
-            }
-            RowDivider()
             ToggleRow(stringResource(R.string.remember_profile), stringResource(R.string.remember_profile_sub), prefs.rememberProfile, onRememberProfile)
-            RowDivider()
-            NavRow(stringResource(R.string.conn_notification), stringResource(R.string.conn_notification_sub), icon = Icons.Filled.Notifications) {
-                ctx.safeStart(Intent(SystemSettings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(SystemSettings.EXTRA_APP_PACKAGE, ctx.packageName))
-            }
-            RowDivider()
-            NavRow(stringResource(R.string.qs_tile), stringResource(if (Build.VERSION.SDK_INT >= 33) R.string.qs_tile_sub_add else R.string.qs_tile_sub_manual)) {
-                requestTile(ctx)
-            }
-            RowDivider()
-            Column(Modifier.padding(horizontal = 16.dp, vertical = 12.dp)) {
-                Text(stringResource(R.string.widget_hint_title), style = MaterialTheme.typography.bodyLarge, color = p.text)
-                Text(stringResource(R.string.widget_hint_sub), style = MaterialTheme.typography.bodySmall, color = p.muted)
-            }
         }
 
         SectionLabel(stringResource(R.string.tools))
         WizCard(Modifier.fillMaxWidth(), padding = PaddingValues(0.dp)) {
             NavRow(stringResource(R.string.dns_health)) { onOpen("health") }
-            RowDivider()
-            NavRow(stringResource(R.string.private_assistant)) { onOpen("privatedns") }
         }
 
         SectionLabel(stringResource(R.string.about))
@@ -186,26 +155,6 @@ fun SettingsScreen(
     }
 }
 
-@SuppressLint("WrongConstant")
-private fun requestTile(ctx: Context) {
-    if (Build.VERSION.SDK_INT >= 33) {
-        val sbm = ctx.getSystemService(StatusBarManager::class.java)
-        sbm.requestAddTileService(
-            ComponentName(ctx, DnsTileService::class.java), ctx.getString(R.string.tile_label),
-            Icon.createWithResource(ctx, R.drawable.ic_stat_dns), ctx.mainExecutor,
-        ) { result ->
-            val msg = when (result) {
-                StatusBarManager.TILE_ADD_REQUEST_RESULT_TILE_ADDED -> ctx.getString(R.string.tile_added)
-                StatusBarManager.TILE_ADD_REQUEST_RESULT_TILE_ALREADY_ADDED -> ctx.getString(R.string.tile_already)
-                else -> null
-            }
-            msg?.let { Toast.makeText(ctx, it, Toast.LENGTH_SHORT).show() }
-        }
-    } else {
-        Toast.makeText(ctx, R.string.tile_manual, Toast.LENGTH_LONG).show()
-    }
-}
-
 fun Context.safeStart(i: Intent) {
     try { startActivity(i) } catch (_: Exception) {
         runCatching { startActivity(Intent(SystemSettings.ACTION_SETTINGS)) }
@@ -215,16 +164,14 @@ fun Context.safeStart(i: Intent) {
 // ------------------------------------------------------------------ DNS Health
 
 @Composable
-fun HealthScreen(status: VpnStatus, report: HealthReport?, running: Boolean, onRun: () -> Unit, onBack: () -> Unit, onProviders: () -> Unit, onToggle: () -> Unit) {
+fun HealthScreen(provider: DnsProvider, report: HealthReport?, running: Boolean, onRun: () -> Unit, onBack: () -> Unit, onProviders: () -> Unit) {
     val p = LocalPal.current
     val ctx = LocalContext.current
     val snap = remember(report) { NetworkInfo.read(ctx) }
     LaunchedEffect(Unit) { onRun() }
     Column(Modifier.fillMaxWidth()) {
         SubPageHeader(stringResource(R.string.dns_health), onBack)
-        val provider = status.provider ?: Providers.CLOUDFLARE
-        val connOk = if (status.tunnelUp) status.phase == Phase.CONNECTED else null
-        val checks = report?.let { listOfNotNull(connOk, it.resolutionOk, it.resolverReachable, it.internet) }.orEmpty()
+        val checks = report?.let { listOf(it.resolutionOk, it.resolverReachable, it.internet) }.orEmpty()
         val problems = checks.count { !it }
         val ping = PingBrain.decide(PingInput(screen = PingScreen.HEALTH, healthRunning = running, healthProblems = if (report == null) null else problems))
         // Hero: score ring with Ping beside it.
@@ -240,17 +187,18 @@ fun HealthScreen(status: VpnStatus, report: HealthReport?, running: Boolean, onR
             }
         }
         WizCard(Modifier.fillMaxWidth(), padding = PaddingValues(0.dp)) {
-            val conn = when (status.phase) {
-                Phase.CONNECTED -> stringResource(R.string.connected) to true
-                Phase.CONNECTING -> stringResource(R.string.state_connecting) to null
-                Phase.RECONNECTING -> stringResource(R.string.state_reconnecting) to null
-                Phase.FAILED -> stringResource(if (status.tunnelUp) R.string.tile_not_responding else R.string.h_failed) to false
-                Phase.DISCONNECTED -> stringResource(R.string.h_off) to null
-                Phase.PAUSED -> stringResource(R.string.state_paused) to null
-            }
-            HealthRow(stringResource(R.string.h_connection), conn.first, conn.second, if (conn.second == false) stringResource(R.string.fix_conn) else null)
-            RowDivider()
-            HealthRow(stringResource(R.string.h_resolver), if (status.tunnelUp) provider.name else stringResource(R.string.h_resolver_off), null)
+            val pdMode = snap.privateDns
+            val matched = if (pdMode == PrivateDnsMode.HOSTNAME) Providers.matchHost(snap.privateDnsHost) else null
+            HealthRow(
+                stringResource(R.string.h_private_row),
+                if (report == null) "…" else when (pdMode) {
+                    PrivateDnsMode.HOSTNAME -> snap.privateDnsHost ?: stringResource(R.string.nc_on)
+                    PrivateDnsMode.AUTO -> stringResource(R.string.nc_auto)
+                    PrivateDnsMode.OFF -> stringResource(R.string.nc_off)
+                    PrivateDnsMode.UNAVAILABLE -> stringResource(R.string.state_pd_na)
+                },
+                if (report == null) null else if (matched != null) true else null,
+            )
             RowDivider()
             HealthRow(stringResource(R.string.h_resolution), report?.let { stringResource(if (it.resolutionOk) R.string.h_working else R.string.h_not_working) } ?: "…", report?.resolutionOk, if (report?.resolutionOk == false) stringResource(R.string.fix_resolution) else null)
             RowDivider()
@@ -262,36 +210,22 @@ fun HealthScreen(status: VpnStatus, report: HealthReport?, running: Boolean, onR
                 report?.resolverReachable, if (report?.resolverReachable == false) stringResource(R.string.fix_reach) else null,
             )
             RowDivider()
-            // N6: "confirmed" only when the system lookup provably went through the tunnel.
-            val confirmed = report != null && status.tunnelUp && status.phase == Phase.CONNECTED && report.resolutionOk && report.privateDnsHost == null
-            HealthRow(
-                stringResource(R.string.h_leak),
-                if (report == null) "…" else if (confirmed) stringResource(R.string.h_leak_ok, provider.name) else stringResource(R.string.h_leak_unknown),
-                if (report == null) null else if (confirmed) true else null,
-            )
-            RowDivider()
             HealthRow(stringResource(R.string.h_internet), report?.let { stringResource(if (it.internet) R.string.h_available else R.string.h_not_available) } ?: "…", report?.internet, if (report?.internet == false) stringResource(R.string.fix_internet) else null)
-            RowDivider()
-            HealthRow(stringResource(R.string.h_private_row), report?.let { it.privateDnsHost ?: stringResource(R.string.nc_off) } ?: "…", null)
             RowDivider()
             HealthRow(stringResource(R.string.h_ipv6), if (report == null) "…" else stringResource(if (snap.ipv6) R.string.nc_yes else R.string.nc_no), null)
             RowDivider()
             HealthRow(stringResource(R.string.h_network), report?.net?.let { stringResource(it.label) } ?: "…", null)
         }
-        report?.privateDnsHost?.let { host ->
-            Notice(stringResource(R.string.h_private_title, host), stringResource(R.string.h_private_body), p.warn)
-        }
-        val problem = report != null && (!report.resolutionOk || !report.internet || !report.resolverReachable || status.phase == Phase.FAILED)
+        val problem = report != null && (!report.resolutionOk || !report.internet || !report.resolverReachable)
         if (problem) {
             SectionLabel(stringResource(R.string.h_try))
             WizCard(Modifier.fillMaxWidth()) {
-                listOf(R.string.h_tip1, R.string.h_tip2, R.string.h_tip3, R.string.h_tip4).map { stringResource(it) }.forEachIndexed { i, t ->
+                listOf(R.string.h_tip1, R.string.h_tip2, R.string.h_tip3).map { stringResource(it) }.forEachIndexed { i, t ->
                     Text("${i + 1}.  $t", style = MaterialTheme.typography.bodyMedium, color = p.text, modifier = Modifier.padding(vertical = 3.dp))
                 }
                 Gap(10.dp)
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     GhostButton(stringResource(R.string.providers), color = p.accentText, onClick = onProviders)
-                    GhostButton(stringResource(if (status.tunnelUp) R.string.disconnect else R.string.connect), onClick = onToggle)
                 }
             }
         }
@@ -317,78 +251,6 @@ private fun HealthRow(label: String, value: String, ok: Boolean?, fix: String? =
             }
         }
         if (fix != null) Text(fix, style = MaterialTheme.typography.bodySmall, color = p.bad, modifier = Modifier.padding(top = 4.dp))
-    }
-}
-
-// ------------------------------------------------------------------ Private DNS Assistant
-
-@Composable
-fun PrivateDnsScreen(selected: DnsProvider, status: VpnStatus, onBack: () -> Unit) {
-    val p = LocalPal.current
-    val ctx = LocalContext.current
-    Column(Modifier.fillMaxWidth()) {
-        SubPageHeader(stringResource(R.string.private_assistant), onBack)
-        Row(verticalAlignment = Alignment.Top) {
-            Ping(PingBrain.decide(PingInput(screen = PingScreen.PRIVATE_DNS)), 72.dp)
-            Spacer(Modifier.width(12.dp))
-            Text(
-                stringResource(R.string.pd_intro),
-                style = MaterialTheme.typography.bodyMedium, color = p.muted, modifier = Modifier.weight(1f),
-            )
-        }
-        Gap(14.dp)
-        WizCard(Modifier.fillMaxWidth(), border = p.accent.copy(alpha = 0.6f)) {
-            Text(stringResource(R.string.pd_hostname_for, selected.name).uppercase(), style = MaterialTheme.typography.labelSmall, color = p.accentText)
-            Gap(6.dp)
-            Text(selected.dotHost, style = MaterialTheme.typography.titleLarge, color = p.text)
-            Gap(12.dp)
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                PrimaryButton(stringResource(R.string.copy)) { copy(ctx, selected.dotHost) }
-                GhostButton(stringResource(R.string.pd_open_settings)) { openPrivateDnsSettings(ctx) }
-            }
-        }
-        SectionLabel(stringResource(R.string.pd_how))
-        WizCard(Modifier.fillMaxWidth()) {
-            listOf(R.string.pd_step1, R.string.pd_step2, R.string.pd_step3, R.string.pd_step4).map { stringResource(it) }.forEachIndexed { i, t ->
-                Row(Modifier.padding(vertical = 5.dp)) {
-                    Box(Modifier.size(24.dp).clip(CircleShape).background(p.cardHi), contentAlignment = Alignment.Center) {
-                        Text("${i + 1}", style = MaterialTheme.typography.labelMedium, color = p.accentText)
-                    }
-                    Spacer(Modifier.width(10.dp))
-                    Text(t, style = MaterialTheme.typography.bodyMedium, color = p.text)
-                }
-            }
-        }
-        if (status.tunnelUp) {
-            Notice(stringResource(R.string.pd_one_or_other), stringResource(R.string.pd_one_or_other_body), p.warn)
-        }
-        SectionLabel(stringResource(R.string.pd_others))
-        WizCard(Modifier.fillMaxWidth(), padding = PaddingValues(0.dp)) {
-            Providers.all.filter { it.id != selected.id }.forEachIndexed { i, pr ->
-                if (i > 0) RowDivider()
-                NavRow(pr.name, pr.dotHost, value = stringResource(R.string.copy)) { copy(ctx, pr.dotHost) }
-            }
-        }
-        Gap(8.dp)
-        Text(stringResource(R.string.pd_undo), style = MaterialTheme.typography.bodySmall, color = p.muted)
-        Gap(24.dp)
-    }
-}
-
-private fun copy(ctx: Context, text: String) {
-    ctx.getSystemService(ClipboardManager::class.java).setPrimaryClip(ClipData.newPlainText(ctx.getString(R.string.pd_clip_label), text))
-    if (Build.VERSION.SDK_INT < 33) Toast.makeText(ctx, ctx.getString(R.string.pd_copied, text), Toast.LENGTH_SHORT).show()
-}
-
-private fun openPrivateDnsSettings(ctx: Context) {
-    // There is no public intent for the Private DNS dialog; try the common network screens in order.
-    val tries = listOf(
-        Intent("android.settings.NETWORK_AND_INTERNET_SETTINGS"),
-        Intent(SystemSettings.ACTION_WIRELESS_SETTINGS),
-        Intent(SystemSettings.ACTION_SETTINGS),
-    )
-    for (i in tries) {
-        try { ctx.startActivity(i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); return } catch (_: Exception) {}
     }
 }
 

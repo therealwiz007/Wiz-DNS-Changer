@@ -2,7 +2,8 @@ package com.wizlabs.dnschanger
 
 import com.wizlabs.dnschanger.dns.NetworkInfo
 import com.wizlabs.dnschanger.dns.PrivateDnsMode
-import com.wizlabs.dnschanger.vpn.NetType
+import com.wizlabs.dnschanger.dns.NetType
+import com.wizlabs.dnschanger.dns.Providers
 import java.net.InetAddress
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -30,5 +31,21 @@ class NetworkInfoTest {
         assertFalse(NetworkInfo.isUsableIpv6(InetAddress.getByName("fe80::1")))
         assertFalse(NetworkInfo.isUsableIpv6(InetAddress.getByName("::1")))
         assertFalse(NetworkInfo.isUsableIpv6(InetAddress.getByName("192.168.1.2")))
+    }
+
+    @Test fun matchesKnownProviderHostnames() {
+        assertEquals(Providers.CLOUDFLARE, Providers.matchHost("one.one.one.one"))
+        assertEquals(Providers.CLOUDFLARE, Providers.matchHost("1dot1dot1dot1.cloudflare-dns.com"))
+        assertEquals(Providers.GOOGLE, Providers.matchHost("DNS.Google."))
+        assertEquals(Providers.QUAD9, Providers.matchHost(" dns.quad9.net "))
+        assertEquals(Providers.ADGUARD, Providers.matchHost("dns.adguard-dns.com"))
+        assertEquals(Providers.CLEANBROWSING, Providers.matchHost("family-filter-dns.cleanbrowsing.org"))
+        assertEquals(null, Providers.matchHost("dns.example.com"))
+        assertEquals(null, Providers.matchHost(null))
+        assertEquals(null, Providers.matchHost(""))
+    }
+
+    @Test fun everyProviderHasAHostnameThatMatchesItself() {
+        Providers.all.forEach { assertEquals(it, Providers.matchHost(it.dotHost)) }
     }
 }

@@ -138,14 +138,10 @@ private fun DrawScope.drawEyes(pose: PingPose, eye: Color) {
 fun PingLine.localized(): String = when (kind) {
     PingLineKind.NONE -> ""
     PingLineKind.OFF_TAP -> stringResource(R.string.ping_off_tap)
-    PingLineKind.CONNECTING -> stringResource(R.string.ping_connecting, text.orEmpty())
     PingLineKind.PRIVATE_VIA -> stringResource(R.string.ping_private_via, text.orEmpty())
-    PingLineKind.PAUSED -> stringResource(R.string.ping_paused, text.orEmpty())
-    PingLineKind.ERROR -> stringResource(R.string.ping_error)
     PingLineKind.FASTEST -> stringResource(R.string.ping_fastest, text.orEmpty())
     PingLineKind.ALL_PASSED -> stringResource(R.string.ping_all_passed)
     PingLineKind.FIX_COUNT -> stringResource(R.string.ping_fix_count, number.toInt())
-    PingLineKind.WORKS_MS -> stringResource(R.string.ping_works_ms, number.toInt())
     PingLineKind.ONB1 -> stringResource(R.string.ping_onb1)
     PingLineKind.ONB2 -> stringResource(R.string.ping_onb2)
     PingLineKind.ONB3 -> stringResource(R.string.ping_onb3)

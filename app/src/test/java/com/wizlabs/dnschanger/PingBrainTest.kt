@@ -13,28 +13,11 @@ class PingBrainTest {
         assertEquals(PingAntenna.OFF, s.antenna); assertEquals(PingLineKind.OFF_TAP, s.line.kind)
     }
 
-    @Test fun connecting() {
-        val s = st(PingInput(phase = PingPhase.CONNECTING, provider = "Quad9"))
-        assertEquals(PingExpression.FOCUSED, s.expression); assertEquals(PingAction.SCAN_BLINK, s.action)
-        assertEquals(PingAntenna.WARN, s.antenna); assertEquals("Quad9", s.line.text)
-    }
-
-    @Test fun connected() {
-        val s = st(PingInput(phase = PingPhase.CONNECTED, provider = "Cloudflare"))
+    @Test fun privateDnsActive() {
+        val s = st(PingInput(phase = PingPhase.ACTIVE, provider = "Cloudflare"))
         assertEquals(PingExpression.HAPPY, s.expression); assertEquals(PingAction.HOP, s.action)
         assertEquals(PingAntenna.GOOD, s.antenna); assertEquals(PingLineKind.PRIVATE_VIA, s.line.kind)
-    }
-
-    @Test fun paused() {
-        val s = st(PingInput(phase = PingPhase.PAUSED, pausedSecs = 305))
-        assertEquals(PingExpression.SLEEPY, s.expression); assertEquals(PingAction.SLOW_BREATHE, s.action)
-        assertEquals(PingAntenna.WARN, s.antenna); assertEquals("5:05", s.line.text)
-    }
-
-    @Test fun errorOrRefused() {
-        val s = st(PingInput(phase = PingPhase.ERROR))
-        assertEquals(PingExpression.WORRIED, s.expression); assertEquals(PingAction.SHAKE, s.action)
-        assertEquals(PingAntenna.BAD, s.antenna); assertEquals(PingLineKind.ERROR, s.line.kind)
+        assertEquals("Cloudflare", s.line.text)
     }
 
     @Test fun speedRunning() {
@@ -73,15 +56,5 @@ class PingBrainTest {
         assertEquals(PingExpression.NEUTRAL to PingAction.WAVE, st(PingInput(screen = PingScreen.ONBOARDING, onboardingPage = 0)).let { it.expression to it.action })
         assertEquals(PingExpression.EXPLAIN to PingAction.POINT, st(PingInput(screen = PingScreen.ONBOARDING, onboardingPage = 1)).let { it.expression to it.action })
         assertEquals(PingExpression.HAPPY to PingAction.HOP, st(PingInput(screen = PingScreen.ONBOARDING, onboardingPage = 2)).let { it.expression to it.action })
-    }
-
-    @Test fun customSaved() {
-        val s = st(PingInput(screen = PingScreen.CUSTOM_SAVED, customMs = 38))
-        assertEquals(PingExpression.HAPPY, s.expression); assertEquals(PingAction.NOD, s.action)
-        assertEquals(PingAntenna.GOOD, s.antenna); assertEquals(38L, s.line.number)
-    }
-
-    @Test fun clockFormat() {
-        assertEquals("60:00", PingBrain.formatClock(3600)); assertEquals("0:00", PingBrain.formatClock(-4))
     }
 }

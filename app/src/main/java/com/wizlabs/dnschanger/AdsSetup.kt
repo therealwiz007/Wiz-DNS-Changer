@@ -29,8 +29,8 @@ object AdsSetup {
     /** Screens where a slot may appear at all. */
     val screens = setOf("home", "speed", "settings")
 
-    /** Never any ad here (handoff section 16A). Providers has no slot; its custom editor is a no-ad area. */
-    val noAdScreens = setOf("onboarding", "consent", "providers", "health", "privatedns", "privacy", "about", "dialog")
+    /** Never any ad here (handoff section 16A). Providers has no slot (it holds the Private DNS setup steps). */
+    val noAdScreens = setOf("onboarding", "providers", "health", "privacy", "about", "dialog")
 
     fun config() = AdsConfig(
         enabled = ENABLED,

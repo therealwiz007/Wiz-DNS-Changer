@@ -15,8 +15,8 @@ class AdsSetupTest {
     @Test fun adScreensAndNoAdScreensDoNotOverlap() = assertTrue(AdsSetup.screens.intersect(AdsSetup.noAdScreens).isEmpty())
 
     @Test fun listedNoAdScreensExistInTheApp() {
-        // Screen ids used by MainActivity (tabs, pushed screens, onboarding, VPN consent dialog).
-        val known = setOf("home", "providers", "speed", "settings", "health", "privatedns", "privacy", "about", "onboarding", "consent", "dialog")
+        // Screen ids used by MainActivity (tabs, pushed screens, onboarding, dialogs).
+        val known = setOf("home", "providers", "speed", "settings", "health", "privacy", "about", "onboarding", "dialog")
         assertTrue(known.containsAll(AdsSetup.noAdScreens))
     }
 }

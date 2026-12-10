@@ -52,16 +52,17 @@ import android.net.ConnectivityManager
 import android.net.Network
 import android.net.NetworkRequest
 import com.wizlabs.dnschanger.R
+import com.wizlabs.dnschanger.dns.NetType
 import com.wizlabs.dnschanger.dns.NetworkInfo
 import com.wizlabs.dnschanger.dns.NetworkSnapshot
 import com.wizlabs.dnschanger.dns.PrivateDnsMode
 import com.wizlabs.dnschanger.dns.Profile
+import com.wizlabs.dnschanger.dns.Providers
 import com.wizlabs.dnschanger.engine.PingLine
 import com.wizlabs.dnschanger.engine.PingState
 import com.wizlabs.dnschanger.ui.mascot.Ping
 import com.wizlabs.dnschanger.ui.mascot.localized
 import com.wizlabs.dnschanger.ui.theme.DnsMono
-import com.wizlabs.dnschanger.vpn.VpnStatus
 
 /** Filled status dot (8 dp): ok / warn / bad / neutral. */
 @Composable
@@ -129,23 +130,28 @@ fun rememberNetworkSnapshot(refreshKey: Any?): NetworkSnapshot {
     return snap
 }
 
-/** 2x3 grid of label/value pairs, values in mono (N4). Only connection type, IPv6 and Private DNS state; no SSID. */
+/** 2x2 grid of label/value pairs, values in mono. Connection type, IPv6, Private DNS and the matched resolver; no SSID. */
 @Composable
-fun NetworkCard(snap: NetworkSnapshot, status: VpnStatus, modifier: Modifier = Modifier) {
+fun NetworkCard(snap: NetworkSnapshot, modifier: Modifier = Modifier) {
     val p = LocalPal.current
     val yes = stringResource(R.string.nc_yes); val no = stringResource(R.string.nc_no)
     val pd = when (snap.privateDns) {
         PrivateDnsMode.OFF -> stringResource(R.string.nc_off)
         PrivateDnsMode.AUTO -> stringResource(R.string.nc_auto)
         PrivateDnsMode.HOSTNAME -> snap.privateDnsHost ?: stringResource(R.string.nc_on)
+        PrivateDnsMode.UNAVAILABLE -> "—"
     }
+    val resolver = when (snap.privateDns) {
+        PrivateDnsMode.HOSTNAME -> Providers.matchHost(snap.privateDnsHost)?.name ?: snap.privateDnsHost ?: "—"
+        PrivateDnsMode.UNAVAILABLE -> "—"
+        else -> stringResource(R.string.nc_network_dns)
+    }
+    val none = snap.transport == NetType.NONE
     val cells = listOf(
-        stringResource(R.string.nc_connection) to (if (snap.transport == com.wizlabs.dnschanger.vpn.NetType.NONE) "—" else stringResource(snap.transport.label)),
-        stringResource(R.string.nc_ipv6) to (if (snap.transport == com.wizlabs.dnschanger.vpn.NetType.NONE) "—" else if (snap.ipv6) yes else no),
+        stringResource(R.string.nc_connection) to (if (none) "—" else stringResource(snap.transport.label)),
+        stringResource(R.string.nc_ipv6) to (if (none) "—" else if (snap.ipv6) yes else no),
         stringResource(R.string.nc_private_dns) to pd,
-        stringResource(R.string.nc_vpn) to stringResource(if (status.tunnelUp) R.string.nc_active else R.string.nc_off),
-        stringResource(R.string.nc_resolver) to (if (status.tunnelUp) status.provider?.name ?: "—" else stringResource(R.string.nc_network_dns)),
-        stringResource(R.string.stat_protocol) to (if (status.tunnelUp) "DoH" else "—"),
+        stringResource(R.string.nc_resolver) to resolver,
     )
     WizCard(modifier.fillMaxWidth()) {
         Text(stringResource(R.string.nc_title).uppercase(), style = MaterialTheme.typography.labelSmall, color = p.muted)
