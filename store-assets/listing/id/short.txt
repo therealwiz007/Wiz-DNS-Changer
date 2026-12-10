@@ -1,1 +1,1 @@
-Ganti DNS tanpa root. DNS over HTTPS, tes kecepatan, filter iklan & keluarga.
+Uji kecepatan DNS dan atur DNS Pribadi Android hanya dengan beberapa ketukan.

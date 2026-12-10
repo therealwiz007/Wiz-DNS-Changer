@@ -1,1 +1,1 @@
-Đổi DNS không cần root. DNS over HTTPS, đo tốc độ, lọc quảng cáo & gia đình.
+Kiểm tra tốc độ DNS và đặt DNS riêng tư của Android chỉ với vài lần chạm.

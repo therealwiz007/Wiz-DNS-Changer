@@ -1,8 +1,6 @@
-Verschlüsseltes DNS mit einem Tipp, ohne Root.
-- 5 DNS-over-HTTPS-Anbieter plus eigener Server
-- 4 Profile: Standard, Sicherheit, Werbe- und Tracker-Filter, Familie
-- Speedtest und „Schnellsten nutzen“ mit einem Tipp
-- Gesundheitscheck bestätigt, dass Ihre Apps Ihren Anbieter nutzen
-- Netzwerkkarte: Verbindung, IPv6, Privates DNS
-- Pause für 5, 15 oder 60 Min., Widget, Schnelleinstellungs-Kachel
-- 12 Sprachen, helles und dunkles Design
+Neu in 2.1.0
+- Hilfe für Privates DNS: den DNS-over-TLS-Hostnamen jedes Anbieters kopieren und die Android-Einstellungen für Privates DNS mit einem Tipp öffnen
+- Die Startseite zeigt, ob Privates DNS an ist und zu welchem Anbieter es passt
+- Der Sieger des Geschwindigkeitstests bietet seinen Hostnamen zum Kopieren an
+- Vereinfacht: Dauerdienst, Benachrichtigung, Schnelleinstellungs-Kachel und Widget entfallen
+- Eigenes DNS und Timer entfernt

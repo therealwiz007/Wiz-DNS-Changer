@@ -1,33 +1,31 @@
-Wiz DNS Changer is a no-root DNS changer for Android. Switch to private DNS over HTTPS in one tap, choose a fast DNS provider, or add your own server.
+Wiz DNS tests how fast popular DNS providers answer on your network, then helps you set up Android's built-in Private DNS (DNS-over-TLS) with the one you pick. Wiz DNS does not change your DNS itself: you copy a hostname and paste it into Android settings. It takes a few taps and needs no root.
 
 FEATURES
-• Change DNS for every app on Wi-Fi and mobile data, no root needed
-• Encrypted DNS over HTTPS (DoH) with 5 providers: Cloudflare, Google DNS, Quad9, AdGuard DNS, CleanBrowsing
-• 4 profiles: Standard, Security (malware blocking), Filtering (ad and tracker DNS), Family
-• Custom DNS: add any DNS-over-HTTPS address; it is tested before it is saved
-• Fast DNS speed test: ranks providers by real response time on your network, then "Use fastest"
-• DNS health check: confirms your apps really use the provider you chose
-• Network card: connection type, IPv6 and Android Private DNS status
-• Private DNS assistant: copy the hostname and use Android's built-in Private DNS with no VPN
-• Pause for 5, 15 or 60 minutes, then it resumes by itself
-• Quick Settings tile, home-screen widget and Always-on VPN support
+• DNS speed test: ranks 5 providers by real response time on your network
+• Private DNS helper: the DNS-over-TLS hostname of each provider, with a Copy button
+• Open Private DNS settings in one tap, with 3 short steps to follow
+• Providers: Cloudflare, Google DNS, Quad9, AdGuard DNS, CleanBrowsing
+• 4 profiles: Standard, Security (malware blocking), Filtering (ad and tracker DNS), Family filtering
+• Home status: shows whether Android Private DNS is on, which hostname it uses and whether it matches a known provider
+• DNS health check: resolution, response time and provider reachability
+• Network card: network type, IPv6 and Private DNS status
 • Light and dark themes, 12 languages including Arabic and Persian
 
 HOW IT WORKS
-Tap Connect and approve Android's VPN prompt once. The app creates a local DNS-only VPN: only DNS lookups are routed to it, and they are sent to your chosen provider over HTTPS. All your other traffic stays on its normal path. Ping, the little network guide, explains each state in plain words.
+1. Run the speed test to find the fastest provider on your network.
+2. Tap Copy to copy its Private DNS hostname.
+3. Open Private DNS settings, choose "Private DNS provider hostname", paste and tap Save.
+Android then handles your DNS lookups. Private DNS needs Android 9 or newer; on older versions you can still run the speed test.
 
 PRIVACY
-No account and no sign-up. The app does not store or log the websites you look up. DNS queries go to the provider you choose, not to Wiz Labs. Read the privacy policy for details.
+No account and no sign-up. Wiz DNS does not see the websites you visit and does not store DNS history. The speed test sends its own test lookups from your phone to each provider. Read the privacy policy for details.
 
 FAQ
 Does it need root? No.
-Why does Android show a key icon? The app uses Android's VPN feature only to carry DNS lookups.
-Does it hide my IP address like a VPN? No. It changes only which DNS provider answers your lookups.
+Does it change my DNS by itself? No. Android's Private DNS setting is yours to apply; the app shows exactly what to enter.
+Does it hide my IP address? No. It only helps you choose which DNS provider answers your lookups.
 Will it make downloads faster? Not necessarily. The speed test measures DNS response time, not internet speed.
-Can it block ads? The Filtering profile uses AdGuard DNS to filter ad and tracker domains at DNS level. Results depend on the provider.
-Is there family DNS filtering? Yes, the Family profile uses a family-safe provider.
-Can I use my own DoH server? Yes, add any https:// address under Custom DNS.
-What if my network blocks DNS over HTTPS? The app shows the provider as unavailable and never falls back to plain DNS.
+Can it block ads? Some providers, such as AdGuard DNS, filter ad and tracker domains at DNS level. Results depend on the provider.
 
 More from Wiz Labs on Google Play: Wiz GPS Camera, Wiz Bill Box, Wiz PDF Master, Wiz Photo Fit, Wiz Mock GPS.
-Wiz DNS Changer is made by Wiz Labs.
+Wiz DNS is made by Wiz Labs.

@@ -1,33 +1,31 @@
-Wiz DNS Changer là ứng dụng đổi DNS không cần root cho Android. Bật DNS riêng tư qua DNS over HTTPS chỉ một chạm, chọn nhà cung cấp DNS nhanh hoặc thêm máy chủ của riêng bạn.
+Wiz DNS kiểm tra tốc độ phản hồi của các nhà cung cấp DNS phổ biến trên mạng của bạn, rồi giúp bạn đặt DNS riêng tư có sẵn của Android (DNS-over-TLS) với nhà cung cấp bạn chọn. Wiz DNS không tự đổi DNS của bạn: bạn sao chép tên máy chủ và dán vào cài đặt Android. Chỉ vài lần chạm và không cần root.
 
 TÍNH NĂNG
-• Đổi DNS cho mọi ứng dụng trên Wi-Fi và dữ liệu di động, không cần root
-• DNS mã hóa qua DNS over HTTPS (DoH) với 5 nhà cung cấp: Cloudflare, Google DNS, Quad9, AdGuard DNS, CleanBrowsing
-• 4 hồ sơ: Tiêu chuẩn, Bảo mật (chặn mã độc), Lọc (DNS chặn quảng cáo và trình theo dõi), Gia đình
-• DNS tùy chỉnh: thêm bất kỳ địa chỉ DNS over HTTPS nào; được kiểm tra trước khi lưu
-• Đo tốc độ DNS: xếp hạng nhà cung cấp theo thời gian phản hồi thực tế trên mạng của bạn, rồi «Dùng nhanh nhất»
-• Kiểm tra tình trạng DNS: xác nhận ứng dụng thật sự dùng nhà cung cấp bạn chọn
-• Thẻ mạng: loại kết nối, IPv6 và trạng thái DNS riêng tư của Android
-• Trợ lý DNS riêng tư: sao chép tên máy chủ và dùng DNS riêng tư có sẵn của Android mà không cần VPN
-• Tạm dừng 5, 15 hoặc 60 phút rồi tự bật lại
-• Ô Cài đặt nhanh, widget màn hình chính và hỗ trợ VPN luôn bật
+• Kiểm tra tốc độ DNS: xếp hạng 5 nhà cung cấp theo thời gian phản hồi thực trên mạng của bạn
+• Trợ giúp DNS riêng tư: tên máy chủ DNS-over-TLS của từng nhà cung cấp, kèm nút Sao chép
+• Mở cài đặt DNS riêng tư bằng một chạm, kèm 3 bước ngắn
+• Nhà cung cấp: Cloudflare, Google DNS, Quad9, AdGuard DNS, CleanBrowsing
+• 4 hồ sơ: Chuẩn, Bảo mật (chặn mã độc), Lọc (DNS quảng cáo và trình theo dõi), Lọc gia đình
+• Trạng thái ở màn hình chính: cho biết DNS riêng tư của Android có bật không, dùng tên máy chủ nào và có khớp nhà cung cấp đã biết không
+• Kiểm tra sức khỏe DNS: phân giải, thời gian phản hồi và khả năng truy cập nhà cung cấp
+• Thẻ mạng: loại mạng, IPv6 và trạng thái DNS riêng tư
 • Giao diện sáng và tối, 12 ngôn ngữ gồm tiếng Ả Rập và tiếng Ba Tư
 
 CÁCH HOẠT ĐỘNG
-Nhấn Kết nối và đồng ý yêu cầu VPN của Android một lần. Ứng dụng tạo một VPN cục bộ chỉ dành cho DNS: chỉ các truy vấn DNS đi qua đó và được gửi qua HTTPS tới nhà cung cấp bạn chọn. Mọi lưu lượng khác vẫn đi đường bình thường. Ping, hướng dẫn viên mạng nhỏ, giải thích từng trạng thái bằng lời đơn giản.
+1. Chạy kiểm tra tốc độ để tìm nhà cung cấp nhanh nhất trên mạng của bạn.
+2. Nhấn Sao chép để chép tên máy chủ DNS riêng tư của nhà cung cấp đó.
+3. Mở cài đặt DNS riêng tư, chọn “Tên máy chủ của nhà cung cấp DNS riêng tư”, dán rồi nhấn Lưu.
+Sau đó Android xử lý các truy vấn DNS của bạn. DNS riêng tư cần Android 9 trở lên; trên bản cũ hơn bạn vẫn dùng được phần kiểm tra tốc độ.
 
 QUYỀN RIÊNG TƯ
-Không cần tài khoản hay đăng ký. Ứng dụng không lưu hay ghi lại các trang web bạn truy cập. Truy vấn DNS gửi tới nhà cung cấp bạn chọn, không gửi tới Wiz Labs. Xem chính sách quyền riêng tư để biết chi tiết.
+Không cần tài khoản hay đăng ký. Wiz DNS không thấy các trang bạn truy cập và không lưu lịch sử DNS. Bài kiểm tra tốc độ gửi các truy vấn thử của riêng nó từ điện thoại của bạn tới từng nhà cung cấp. Xem chính sách quyền riêng tư để biết chi tiết.
 
 CÂU HỎI THƯỜNG GẶP
 Có cần root không? Không.
-Vì sao Android hiện biểu tượng chìa khóa? Ứng dụng chỉ dùng tính năng VPN của Android để chuyển các truy vấn DNS.
-Có ẩn địa chỉ IP như VPN không? Không. Nó chỉ đổi nhà cung cấp DNS trả lời truy vấn của bạn.
-Có tải nhanh hơn không? Không hẳn. Bài đo chỉ đo thời gian phản hồi DNS, không phải tốc độ internet.
-Có chặn quảng cáo không? Hồ sơ Lọc dùng AdGuard DNS để lọc tên miền quảng cáo và trình theo dõi ở cấp DNS. Kết quả tùy nhà cung cấp.
-Có lọc DNS cho gia đình không? Có, hồ sơ Gia đình dùng nhà cung cấp an toàn cho gia đình.
-Dùng máy chủ DoH riêng được không? Được, thêm bất kỳ địa chỉ https:// nào trong DNS tùy chỉnh.
-Nếu mạng chặn DNS over HTTPS? Ứng dụng báo nhà cung cấp không khả dụng và không bao giờ quay về DNS không mã hóa.
+Nó có tự đổi DNS của tôi không? Không. Bạn tự áp dụng cài đặt DNS riêng tư của Android; ứng dụng chỉ rõ cần nhập gì.
+Nó có ẩn địa chỉ IP của tôi không? Không. Nó chỉ giúp bạn chọn nhà cung cấp DNS trả lời các truy vấn của bạn.
+Tải xuống có nhanh hơn không? Chưa chắc. Bài kiểm tra đo thời gian phản hồi DNS, không phải tốc độ internet.
+Nó có chặn quảng cáo không? Một số nhà cung cấp, như AdGuard DNS, lọc tên miền quảng cáo và trình theo dõi ở mức DNS. Kết quả phụ thuộc vào nhà cung cấp.
 
 Thêm từ Wiz Labs trên Google Play: Wiz GPS Camera, Wiz Bill Box, Wiz PDF Master, Wiz Photo Fit, Wiz Mock GPS.
-Wiz DNS Changer do Wiz Labs phát triển.
+Wiz DNS do Wiz Labs tạo ra.

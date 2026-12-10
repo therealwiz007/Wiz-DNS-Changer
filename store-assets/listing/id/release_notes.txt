@@ -1,8 +1,6 @@
-DNS terenkripsi sekali ketuk, tanpa root.
-- 5 penyedia DNS over HTTPS plus server kustom Anda
-- 4 profil: Standar, Keamanan, Filter iklan & pelacak, Keluarga
-- Tes kecepatan dan «Pakai tercepat» sekali ketuk
-- Cek kesehatan memastikan aplikasi memakai penyedia Anda
-- Kartu jaringan: koneksi, IPv6, DNS pribadi
-- Jeda 5, 15, atau 60 mnt, widget, ubin Pengaturan Cepat
-- 12 bahasa, tema terang dan gelap
+Baru di 2.1.0
+- Pemandu DNS Pribadi: salin nama host DNS-over-TLS tiap penyedia dan buka setelan DNS Pribadi Android dengan satu ketukan
+- Beranda menampilkan apakah DNS Pribadi Android aktif dan cocok dengan penyedia mana
+- Pemenang uji kecepatan menawarkan nama hostnya untuk disalin
+- Disederhanakan: layanan permanen, notifikasi, ubin Setelan Cepat, dan widget dihapus
+- DNS kustom dan pengatur waktu dihapus

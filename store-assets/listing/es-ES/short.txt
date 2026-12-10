@@ -1,1 +1,1 @@
-Cambia el DNS sin root. DNS over HTTPS, test de velocidad y filtro familiar.
+Prueba la velocidad del DNS y configura el DNS privado de Android fácilmente.

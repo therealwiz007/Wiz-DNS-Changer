@@ -1,33 +1,31 @@
-Wiz DNS Changer, Android için root gerektirmeyen bir DNS değiştirici. Tek dokunuşla DNS over HTTPS ile özel DNS'e geçin, hızlı bir DNS sağlayıcı seçin veya kendi sunucunuzu ekleyin.
+Wiz DNS, popüler DNS sağlayıcılarının ağınızda ne kadar hızlı yanıt verdiğini test eder, ardından seçtiğiniz sağlayıcıyla Android’in yerleşik Özel DNS’ini (DNS-over-TLS) ayarlamanıza yardım eder. Wiz DNS DNS’inizi kendisi değiştirmez: bir ana makine adını kopyalar ve Android ayarlarına yapıştırırsınız. Birkaç dokunuş yeter, root gerekmez.
 
 ÖZELLİKLER
-• Wi-Fi ve mobil veride tüm uygulamalar için DNS değiştirin, root gerekmez
-• 5 sağlayıcıyla şifreli DNS over HTTPS (DoH): Cloudflare, Google DNS, Quad9, AdGuard DNS, CleanBrowsing
-• 4 profil: Standart, Güvenlik (zararlı yazılım engelleme), Filtreleme (reklam ve izleyici DNS'i), Aile
-• Özel DNS: istediğiniz DNS over HTTPS adresini ekleyin; kaydedilmeden önce test edilir
-• DNS hız testi: sağlayıcıları ağınızdaki gerçek yanıt süresine göre sıralar, sonra «En hızlıyı kullan»
-• DNS sağlık kontrolü: uygulamalarınızın seçtiğiniz sağlayıcıyı kullandığını doğrular
-• Ağ kartı: bağlantı türü, IPv6 ve Android Özel DNS durumu
-• Özel DNS yardımcısı: ana makine adını kopyalayın ve VPN olmadan Android'in yerleşik Özel DNS'ini kullanın
-• 5, 15 veya 60 dakika duraklatın, kendiliğinden devam eder
-• Hızlı Ayarlar karosu, ana ekran widget'ı ve Her zaman açık VPN desteği
+• DNS hız testi: 5 sağlayıcıyı ağınızdaki gerçek yanıt süresine göre sıralar
+• Özel DNS yardımcısı: her sağlayıcının DNS-over-TLS ana makine adı ve Kopyala düğmesi
+• Özel DNS ayarlarını tek dokunuşla açın, izlemeniz için 3 kısa adım
+• Sağlayıcılar: Cloudflare, Google DNS, Quad9, AdGuard DNS, CleanBrowsing
+• 4 profil: Standart, Güvenlik (kötü amaçlı yazılım engelleme), Filtreleme (reklam ve izleyici DNS’i), Aile filtresi
+• Ana ekran durumu: Android Özel DNS’in açık olup olmadığını, hangi ana makine adını kullandığını ve bilinen bir sağlayıcıyla eşleşip eşleşmediğini gösterir
+• DNS sağlık kontrolü: çözümleme, yanıt süresi ve sağlayıcıya erişilebilirlik
+• Ağ kartı: ağ türü, IPv6 ve Özel DNS durumu
 • Açık ve koyu tema, Arapça ve Farsça dahil 12 dil
 
 NASIL ÇALIŞIR
-Bağlan'a dokunun ve Android'in VPN iznini bir kez onaylayın. Uygulama yalnızca DNS için yerel bir VPN oluşturur: sadece DNS sorguları buradan geçer ve HTTPS ile seçtiğiniz sağlayıcıya gönderilir. Diğer tüm trafiğiniz normal yolundan gider. Küçük ağ rehberi Ping her durumu sade bir dille anlatır.
+1. Ağınızdaki en hızlı sağlayıcıyı bulmak için hız testini çalıştırın.
+2. Özel DNS ana makine adını kopyalamak için Kopyala’ya dokunun.
+3. Özel DNS ayarlarını açın, “Özel DNS sağlayıcı ana makine adı”nı seçin, yapıştırın ve Kaydet’e dokunun.
+Bundan sonra DNS sorgularınızı Android yönetir. Özel DNS için Android 9 veya üstü gerekir; eski sürümlerde hız testini yine kullanabilirsiniz.
 
 GİZLİLİK
-Hesap ve kayıt yok. Uygulama baktığınız siteleri saklamaz ve kaydetmez. DNS sorguları Wiz Labs'e değil, seçtiğiniz sağlayıcıya gider. Ayrıntılar için gizlilik politikasını okuyun.
+Hesap ve kayıt yok. Wiz DNS ziyaret ettiğiniz siteleri görmez ve DNS geçmişi tutmaz. Hız testi kendi test sorgularını telefonunuzdan her sağlayıcıya gönderir. Ayrıntılar için gizlilik politikasını okuyun.
 
 SIK SORULAN SORULAR
 Root gerekir mi? Hayır.
-Android neden anahtar simgesi gösteriyor? Uygulama, Android'in VPN özelliğini yalnızca DNS sorgularını taşımak için kullanır.
-VPN gibi IP adresimi gizler mi? Hayır. Yalnızca sorgularınızı hangi DNS sağlayıcının yanıtladığını değiştirir.
-İndirmeleri hızlandırır mı? Şart değil. Test, internet hızını değil DNS yanıt süresini ölçer.
-Reklamları engeller mi? Filtreleme profili, AdGuard DNS ile reklam ve izleyici alan adlarını DNS düzeyinde süzer. Sonuç sağlayıcıya bağlıdır.
-Aile DNS filtresi var mı? Evet, Aile profili aile için güvenli bir sağlayıcı kullanır.
-Kendi DoH sunucumu kullanabilir miyim? Evet, Özel DNS bölümüne istediğiniz https:// adresini ekleyin.
-Ağım DNS over HTTPS'i engellerse? Uygulama sağlayıcıyı kullanılamaz gösterir ve asla şifresiz DNS'e dönmez.
+DNS’imi kendiliğinden değiştirir mi? Hayır. Android’in Özel DNS ayarını siz uygularsınız; uygulama tam olarak neyi gireceğinizi gösterir.
+IP adresimi gizler mi? Hayır. Yalnızca sorgularınızı hangi DNS sağlayıcısının yanıtlayacağını seçmenize yardım eder.
+İndirmeleri hızlandırır mı? Zorunlu değil. Test, internet hızını değil DNS yanıt süresini ölçer.
+Reklamları engelleyebilir mi? AdGuard DNS gibi bazı sağlayıcılar reklam ve izleyici alan adlarını DNS düzeyinde filtreler. Sonuçlar sağlayıcıya bağlıdır.
 
-Google Play'de Wiz Labs'ten daha fazlası: Wiz GPS Camera, Wiz Bill Box, Wiz PDF Master, Wiz Photo Fit, Wiz Mock GPS.
-Wiz DNS Changer, Wiz Labs tarafından geliştirildi.
+Wiz Labs’ten Google Play’de daha fazlası: Wiz GPS Camera, Wiz Bill Box, Wiz PDF Master, Wiz Photo Fit, Wiz Mock GPS.
+Wiz DNS, Wiz Labs tarafından yapılmıştır.

@@ -1,1 +1,1 @@
-Root'suz DNS değiştirme. DNS over HTTPS, hız testi, reklam ve aile filtresi.
+DNS hızını test edin ve Android Özel DNS’i birkaç dokunuşla ayarlayın.

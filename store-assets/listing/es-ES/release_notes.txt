@@ -1,8 +1,6 @@
-DNS cifrado en un toque, sin root.
-- 5 proveedores DNS over HTTPS y tu propio servidor
-- 4 perfiles: Estándar, Seguridad, Filtrado de anuncios y rastreadores, Familia
-- Test de velocidad y «Usar el más rápido» en un toque
-- El chequeo de salud confirma que tus apps usan tu proveedor
-- Tarjeta de red: conexión, IPv6, DNS privado
-- Pausa de 5, 15 o 60 min, widget y mosaico de Ajustes rápidos
-- 12 idiomas, tema claro y oscuro
+Novedades de 2.1.0
+- Ayuda de DNS privado: copia el nombre de host DNS sobre TLS de cada proveedor y abre los ajustes de DNS privado de Android con un toque
+- El inicio muestra si el DNS privado de Android está activado y con qué proveedor coincide
+- El ganador de la prueba de velocidad ofrece su nombre de host para copiar
+- Más simple: se eliminan el servicio permanente, la notificación, el ajuste rápido y el widget
+- Se eliminan el DNS personalizado y los temporizadores

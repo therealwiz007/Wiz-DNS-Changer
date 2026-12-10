@@ -1,1 +1,1 @@
-Change DNS, no root. DNS over HTTPS, speed test, ad & family filters.
+Test DNS speed and set up Android Private DNS in a few taps. No root.

@@ -1,8 +1,6 @@
-DNS mã hóa chỉ một chạm, không cần root.
-- 5 nhà cung cấp DNS over HTTPS và máy chủ riêng của bạn
-- 4 hồ sơ: Tiêu chuẩn, Bảo mật, Lọc quảng cáo & theo dõi, Gia đình
-- Đo tốc độ và «Dùng nhanh nhất» một chạm
-- Kiểm tra tình trạng xác nhận ứng dụng dùng nhà cung cấp của bạn
-- Thẻ mạng: kết nối, IPv6, DNS riêng tư
-- Tạm dừng 5, 15 hoặc 60 phút, widget, ô Cài đặt nhanh
-- 12 ngôn ngữ, giao diện sáng và tối
+Có gì mới trong 2.1.0
+- Trợ giúp DNS riêng tư: sao chép tên máy chủ DNS-over-TLS của từng nhà cung cấp và mở cài đặt DNS riêng tư của Android bằng một chạm
+- Màn hình chính cho biết DNS riêng tư của Android có đang bật không và khớp nhà cung cấp nào
+- Nhà cung cấp thắng cuộc trong bài kiểm tra tốc độ cho phép sao chép tên máy chủ
+- Đơn giản hóa: bỏ dịch vụ chạy nền, thông báo, ô Cài đặt nhanh và widget
+- Bỏ DNS tùy chỉnh và hẹn giờ

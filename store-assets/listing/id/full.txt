@@ -1,33 +1,31 @@
-Wiz DNS Changer adalah aplikasi ganti DNS tanpa root untuk Android. Aktifkan DNS pribadi dengan DNS over HTTPS sekali ketuk, pilih DNS cepat, atau tambahkan server Anda sendiri.
+Wiz DNS menguji seberapa cepat penyedia DNS populer menjawab di jaringan Anda, lalu membantu Anda mengatur DNS Pribadi bawaan Android (DNS-over-TLS) dengan penyedia pilihan Anda. Wiz DNS tidak mengubah DNS Anda sendiri: Anda menyalin nama host dan menempelkannya di setelan Android. Cukup beberapa ketukan dan tanpa root.
 
 FITUR
-• Ganti DNS untuk semua aplikasi di Wi-Fi dan data seluler, tanpa root
-• DNS terenkripsi dengan DNS over HTTPS (DoH) dan 5 penyedia: Cloudflare, Google DNS, Quad9, AdGuard DNS, CleanBrowsing
-• 4 profil: Standar, Keamanan (blokir malware), Filter (DNS anti iklan dan pelacak), Keluarga
-• DNS kustom: tambahkan alamat DNS over HTTPS apa pun; diuji dulu sebelum disimpan
-• Tes kecepatan DNS: mengurutkan penyedia berdasarkan waktu respons nyata di jaringan Anda, lalu «Pakai tercepat»
-• Cek kesehatan DNS: memastikan aplikasi Anda memakai penyedia yang dipilih
-• Kartu jaringan: jenis koneksi, IPv6, dan status DNS pribadi Android
-• Asisten DNS pribadi: salin nama host dan pakai DNS pribadi bawaan Android tanpa VPN
-• Jeda 5, 15, atau 60 menit, lalu aktif lagi otomatis
-• Ubin Pengaturan Cepat, widget layar utama, dan dukungan VPN selalu aktif
+• Uji kecepatan DNS: mengurutkan 5 penyedia berdasarkan waktu respons nyata di jaringan Anda
+• Pemandu DNS Pribadi: nama host DNS-over-TLS tiap penyedia, dengan tombol Salin
+• Buka setelan DNS Pribadi dengan satu ketukan, dengan 3 langkah singkat
+• Penyedia: Cloudflare, Google DNS, Quad9, AdGuard DNS, CleanBrowsing
+• 4 profil: Standar, Keamanan (pemblokiran malware), Filter (DNS iklan dan pelacak), Filter keluarga
+• Status di beranda: menunjukkan apakah DNS Pribadi Android aktif, nama host yang dipakai, dan apakah cocok dengan penyedia yang dikenal
+• Pemeriksaan kesehatan DNS: resolusi, waktu respons, dan keterjangkauan penyedia
+• Kartu jaringan: jenis jaringan, IPv6, dan status DNS Pribadi
 • Tema terang dan gelap, 12 bahasa termasuk Arab dan Persia
 
 CARA KERJA
-Ketuk Hubungkan dan setujui permintaan VPN Android satu kali. Aplikasi membuat VPN lokal khusus DNS: hanya kueri DNS yang melewatinya dan dikirim lewat HTTPS ke penyedia pilihan Anda. Lalu lintas lainnya tetap lewat jalur biasa. Ping, pemandu jaringan kecil kami, menjelaskan setiap status dengan bahasa sederhana.
+1. Jalankan uji kecepatan untuk menemukan penyedia tercepat di jaringan Anda.
+2. Ketuk Salin untuk menyalin nama host DNS Pribadinya.
+3. Buka setelan DNS Pribadi, pilih “Nama host penyedia DNS pribadi”, tempel, lalu ketuk Simpan.
+Setelah itu Android yang menangani kueri DNS Anda. DNS Pribadi memerlukan Android 9 atau lebih baru; di versi lama Anda tetap bisa menjalankan uji kecepatan.
 
 PRIVASI
-Tanpa akun dan tanpa pendaftaran. Aplikasi tidak menyimpan atau mencatat situs yang Anda cari. Kueri DNS dikirim ke penyedia pilihan Anda, bukan ke Wiz Labs. Baca kebijakan privasi untuk detailnya.
+Tanpa akun dan tanpa pendaftaran. Wiz DNS tidak melihat situs yang Anda kunjungi dan tidak menyimpan riwayat DNS. Uji kecepatan mengirim kueri ujinya sendiri dari ponsel Anda ke tiap penyedia. Baca kebijakan privasi untuk detailnya.
 
-TANYA JAWAB
+PERTANYAAN UMUM
 Perlu root? Tidak.
-Kenapa Android menampilkan ikon kunci? Aplikasi memakai fitur VPN Android hanya untuk membawa kueri DNS.
-Apakah menyembunyikan IP seperti VPN? Tidak. Hanya mengubah penyedia DNS yang menjawab kueri Anda.
-Apakah unduhan jadi lebih cepat? Belum tentu. Tes ini mengukur waktu respons DNS, bukan kecepatan internet.
-Bisa blokir iklan? Profil Filter memakai AdGuard DNS untuk menyaring domain iklan dan pelacak di level DNS. Hasil tergantung penyedia.
-Ada filter DNS keluarga? Ya, profil Keluarga memakai penyedia yang aman untuk keluarga.
-Bisa pakai server DoH sendiri? Ya, tambahkan alamat https:// apa pun di DNS kustom.
-Bagaimana jika jaringan memblokir DNS over HTTPS? Aplikasi menandai penyedia sebagai tidak tersedia dan tidak pernah kembali ke DNS tanpa enkripsi.
+Apakah mengubah DNS saya sendiri? Tidak. Setelan DNS Pribadi Android Anda terapkan sendiri; aplikasi menunjukkan persis apa yang harus diisi.
+Apakah menyembunyikan alamat IP saya? Tidak. Aplikasi hanya membantu memilih penyedia DNS yang menjawab kueri Anda.
+Apakah unduhan jadi lebih cepat? Belum tentu. Uji ini mengukur waktu respons DNS, bukan kecepatan internet.
+Bisakah memblokir iklan? Beberapa penyedia, seperti AdGuard DNS, memfilter domain iklan dan pelacak di tingkat DNS. Hasilnya bergantung pada penyedia.
 
 Lainnya dari Wiz Labs di Google Play: Wiz GPS Camera, Wiz Bill Box, Wiz PDF Master, Wiz Photo Fit, Wiz Mock GPS.
-Wiz DNS Changer dibuat oleh Wiz Labs.
+Wiz DNS dibuat oleh Wiz Labs.

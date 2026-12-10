@@ -1,8 +1,6 @@
-Tek dokunuşla şifreli DNS, root gerekmez.
-- 5 DNS over HTTPS sağlayıcı ve kendi özel sunucunuz
-- 4 profil: Standart, Güvenlik, Reklam ve izleyici filtresi, Aile
-- Hız testi ve tek dokunuşla «En hızlıyı kullan»
-- Sağlık kontrolü uygulamaların sağlayıcınızı kullandığını doğrular
-- Ağ kartı: bağlantı, IPv6, Özel DNS
-- 5, 15 veya 60 dk duraklatma, widget ve Hızlı Ayarlar karosu
-- 12 dil, açık ve koyu tema
+2.1.0 yenilikleri
+- Özel DNS yardımcısı: her sağlayıcının DNS-over-TLS ana makine adını kopyalayın, Android Özel DNS ayarlarını tek dokunuşla açın
+- Ana ekran, Android Özel DNS’in açık olup olmadığını ve hangi sağlayıcıyla eşleştiğini gösterir
+- Hız testinin kazananı ana makine adını kopyalamayı önerir
+- Sadeleştirildi: sürekli çalışan hizmet, bildirim, Hızlı Ayarlar karosu ve widget kaldırıldı
+- Özel DNS ve zamanlayıcılar kaldırıldı

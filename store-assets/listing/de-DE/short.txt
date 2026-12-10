@@ -1,1 +1,1 @@
-DNS ändern ohne Root. DNS over HTTPS, Speedtest, Werbe- und Familienfilter.
+DNS-Tempo testen und Privates DNS von Android in wenigen Tipps einrichten.

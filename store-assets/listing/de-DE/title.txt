@@ -1,1 +1,1 @@
-Wiz DNS Changer: Privates DNS
+Wiz DNS: Privates DNS & Test

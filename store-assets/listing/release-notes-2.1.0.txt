@@ -1,0 +1,6 @@
+New in 2.1.0
+- Private DNS helper: copy each provider's DNS-over-TLS hostname and open Android's Private DNS settings in one tap
+- Home shows whether Android Private DNS is on and which provider it matches
+- The speed test winner now offers its hostname to copy
+- Simplified: the always-on service, notification, Quick Settings tile and home-screen widget are gone
+- Custom DNS and timers removed

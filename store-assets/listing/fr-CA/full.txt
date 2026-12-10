@@ -1,33 +1,31 @@
-Wiz DNS Changer est un changeur de DNS sans root pour Android. Activez un DNS privé en DNS over HTTPS en un geste, choisissez un DNS rapide ou ajoutez votre propre serveur.
+Wiz DNS teste la rapidité de réponse des principaux fournisseurs DNS sur votre réseau, puis vous aide à régler le DNS privé intégré d’Android (DNS-over-TLS) avec celui que vous choisissez. Wiz DNS ne modifie pas votre DNS lui-même : vous copiez un nom d’hôte et le collez dans les paramètres Android. Quelques gestes suffisent, sans root.
 
-FONCTIONNALITÉS
-• Changez le DNS de toutes les applis en Wi-Fi et données mobiles, sans root
-• DNS chiffré en DNS over HTTPS (DoH) avec 5 fournisseurs : Cloudflare, Google DNS, Quad9, AdGuard DNS, CleanBrowsing
-• 4 profils : Standard, Sécurité (blocage des logiciels malveillants), Filtrage (DNS contre pubs et traqueurs), Famille
-• DNS personnalisé : ajoutez n'importe quelle adresse DNS over HTTPS ; elle est testée avant d'être enregistrée
-• Test de vitesse DNS : classe les fournisseurs selon le temps de réponse réel sur votre réseau, puis « Utiliser le plus rapide »
-• Contrôle de santé DNS : confirme que vos applis utilisent le fournisseur choisi
-• Carte réseau : type de connexion, IPv6 et état du DNS privé d'Android
-• Assistant DNS privé : copiez le nom d'hôte et utilisez le DNS privé intégré d'Android, sans VPN
-• Pause de 5, 15 ou 60 minutes, puis reprise automatique
-• Tuile Réglages rapides, widget d'accueil et prise en charge du VPN permanent
-• Thèmes clair et sombre, 12 langues dont l'arabe et le persan
+FONCTIONS
+• Test de vitesse DNS : classe 5 fournisseurs selon le temps de réponse réel sur votre réseau
+• Aide DNS privé : le nom d’hôte DNS-over-TLS de chaque fournisseur, avec un bouton Copier
+• Ouverture des paramètres DNS privé en un geste, avec 3 étapes courtes
+• Fournisseurs : Cloudflare, Google DNS, Quad9, AdGuard DNS, CleanBrowsing
+• 4 profils : Standard, Sécurité (blocage des malwares), Filtrage (DNS des pubs et traqueurs), Filtre familial
+• État sur l’accueil : indique si le DNS privé d’Android est activé, quel nom d’hôte il utilise et s’il correspond à un fournisseur connu
+• Bilan de santé DNS : résolution, temps de réponse et accessibilité du fournisseur
+• Carte réseau : type de réseau, IPv6 et état du DNS privé
+• Thèmes clair et sombre, 12 langues dont l’arabe et le persan
 
-COMMENT ÇA MARCHE
-Touchez Connecter et acceptez une fois la demande VPN d'Android. L'appli crée un VPN local réservé au DNS : seules les requêtes DNS y passent et partent en HTTPS vers le fournisseur choisi. Le reste de votre trafic suit son chemin habituel. Ping, le petit guide réseau, explique chaque état en mots simples.
+FONCTIONNEMENT
+1. Lancez le test de vitesse pour trouver le fournisseur le plus rapide sur votre réseau.
+2. Appuyez sur Copier pour copier son nom d’hôte DNS privé.
+3. Ouvrez les paramètres DNS privé, choisissez « Nom d’hôte du fournisseur DNS privé », collez et appuyez sur Enregistrer.
+Android gère ensuite vos requêtes DNS. Le DNS privé nécessite Android 9 ou plus récent ; sur les versions antérieures, le test de vitesse reste utilisable.
 
 CONFIDENTIALITÉ
-Aucun compte ni inscription. L'appli ne stocke ni n'enregistre les sites que vous consultez. Les requêtes DNS vont au fournisseur que vous choisissez, pas à Wiz Labs. Lisez la politique de confidentialité pour les détails.
+Aucun compte, aucune inscription. Wiz DNS ne voit pas les sites que vous visitez et ne conserve pas d’historique DNS. Le test de vitesse envoie ses propres requêtes de test depuis votre téléphone à chaque fournisseur. Consultez la politique de confidentialité pour en savoir plus.
 
 QUESTIONS FRÉQUENTES
 Faut-il le root ? Non.
-Pourquoi Android affiche-t-il une clé ? L'appli utilise la fonction VPN d'Android uniquement pour transporter les requêtes DNS.
-Cache-t-il mon adresse IP comme un VPN ? Non. Il change seulement le fournisseur DNS qui répond à vos requêtes.
-Les téléchargements seront-ils plus rapides ? Pas forcément. Le test mesure le temps de réponse DNS, pas la vitesse d'Internet.
-Peut-il bloquer les pubs ? Le profil Filtrage utilise AdGuard DNS pour filtrer les domaines de pubs et de traqueurs au niveau DNS. Le résultat dépend du fournisseur.
-Y a-t-il un filtre DNS famille ? Oui, le profil Famille utilise un fournisseur adapté aux familles.
-Puis-je utiliser mon propre serveur DoH ? Oui, ajoutez n'importe quelle adresse https:// dans DNS personnalisé.
-Et si mon réseau bloque le DNS over HTTPS ? L'appli affiche le fournisseur comme indisponible et ne revient jamais à un DNS non chiffré.
+Modifie-t-il mon DNS tout seul ? Non. Le réglage DNS privé d’Android, c’est vous qui l’appliquez ; l’appli indique exactement quoi saisir.
+Masque-t-il mon adresse IP ? Non. Il vous aide seulement à choisir quel fournisseur DNS répond à vos requêtes.
+Les téléchargements seront-ils plus rapides ? Pas forcément. Le test mesure le temps de réponse DNS, pas la vitesse d’internet.
+Peut-il bloquer les pubs ? Certains fournisseurs, comme AdGuard DNS, filtrent les domaines de pubs et de traqueurs au niveau DNS. Les résultats dépendent du fournisseur.
 
 Plus de Wiz Labs sur Google Play : Wiz GPS Camera, Wiz Bill Box, Wiz PDF Master, Wiz Photo Fit, Wiz Mock GPS.
-Wiz DNS Changer est développé par Wiz Labs.
+Wiz DNS est créé par Wiz Labs.
