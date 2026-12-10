@@ -20,8 +20,8 @@ Written 2026-12-10 by Claude Opus/Sonnet. Actual values only. Read STATUS.md "2.
 4. DO NOT upload the local unsigned/debug-signed APK. Do not use `app-release-unsigned.apk`.
 
 ## Step 1: Store assets are not ready until the user decides
-- `store-assets/screenshots/1.png`..`8.png` and `store-assets/feature-graphic-1024x500.png` are 2.0.0 art that show Connect / VPN / pause UI. Do NOT upload them to a 2.1.0 listing. Ask the user whether to (a) keep them only if Play allows leaving the old set (it would be misleading, so recommend NO), or (b) provide new framed screenshots. Raw 1080x2400 captures of the new UI are in `store-assets/screenshots-2.1.0-raw/` (home, providers, speed, health); Play needs a max 2:1 aspect ratio, so they need cropping/framing first. NOT done.
-- `store-assets/vpn-declaration/` (demo video and frames) is obsolete. Do not upload it anywhere.
+- New 2.1.0 store art is READY (no VPN/Connect UI): `store-assets/screenshots/1.png`..`6.png` (1080x1920, order: 1 Home, 2 Providers setup steps, 3 Speed test winner, 4 Provider hostnames, 5 DNS Health, 6 Settings) and `store-assets/feature-graphic-1024x500.png` (title "Wiz DNS: Private DNS & Speed"). Captions are in `store-assets/CAPTIONS.md`. Upload these, replacing every older screenshot and the old feature graphic on the listing.
+- The old VPN declaration folder was deleted; there is no VPN declaration to upload.
 
 ## Step 2: Open the app in Play Console
 1. https://play.google.com/console and select the Wiz DNS app (`com.wizlabs.dnschanger`).
@@ -65,7 +65,7 @@ Source of truth: `store-assets/listing/<locale>/{title,short,full}.txt` (counts 
    en-US, en-IN, en-GB, en-AU, en-CA (same text), hi-IN, es-419, es-ES, es-US (same text), pt-BR, pt-PT (same text), id, ar, ru-RU, tr-TR, vi, fr-FR, fr-CA (same text), de-DE, fa.
    Play locale names to match: Indonesian `id`, Persian `fa`, Arabic `ar`, Vietnamese `vi`, Spanish (Latin America) `es-419`.
 4. Hindi title is exactly 30 UTF-16 units and Vietnamese is 30: paste exactly, do not retype.
-5. Graphics: do NOT replace screenshots or the feature graphic until the user supplies new ones (Step 1). If Play requires at least 2 phone screenshots and the old ones are still there, tell the user; do not remove them without approval.
+5. Graphics: replace the listing's screenshots with `store-assets/screenshots/1..6.png` (Home first) and the feature graphic with `store-assets/feature-graphic-1024x500.png`. Remove all older screenshots.
 6. Save each translation. Report any locale that Play rejects (for example a character count shown by Play differing from COUNTS.md).
 
 ## Step 8: Review and STOP

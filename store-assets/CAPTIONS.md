@@ -1,16 +1,14 @@
-# Screenshot captions (1080x1920 framed, real emulator captures)
+# Screenshot captions (1080x1920 framed, real emulator captures, 2.1.0)
 
-Order and headlines (max 32 characters) as planned in the handoff, section 22. Raw captures are in `raw/`, the frame is `shot-frame.html` (`?n=1..8`).
+Raw 1080x2400 captures are in `screenshots-2.1.0-raw/`, the frame is `shot-frame.html` (`?n=1..6`, render at 1080x1920 with headless Chrome). Captions describe Private DNS setup help and DNS speed testing only (no VPN, connecting or protection claims).
 
 | # | Headline | Chars | Screen (real capture) |
 |---|---|---|---|
-| 1 | Private DNS in one tap | 22 | Home, connected, session stats |
-| 2 | Pick a trusted provider | 23 | Providers list |
-| 3 | Profiles for every need | 23 | Profile cards |
-| 4 | Find the fastest DNS | 20 | Speed results + Use fastest |
-| 5 | Check your DNS health | 21 | Health, all checks passed |
-| 6 | Add your own DNS | 16 | Custom DNS saved (Ping, 32 dp) |
-| 7 | Pause when you need to | 22 | Home paused, countdown |
-| 8 | 12 languages, dark & light | 26 | Arabic, light theme, Home (RTL) |
+| 1 | Set Private DNS in a few taps | 29 | Home: "Private DNS is on", hostname with Copy / Open Private DNS settings |
+| 2 | Easy Private DNS setup | 22 | Providers: How to set it up steps + hostnames |
+| 3 | Find the fastest DNS | 20 | Speed test results, fastest provider with Copy / Open settings |
+| 4 | Copy trusted provider hostnames | 31 | Providers list with Copy buttons |
+| 5 | Check your DNS health | 21 | DNS Health, 3/3 checks |
+| 6 | Dark, light & 12 languages | 26 | Settings (appearance, language, version 2.1.0) |
 
-Translated captions: not produced. Other locales use these same images (Play falls back to the default graphics).
+Translated captions: not produced. Other locales use these same images.

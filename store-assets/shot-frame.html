@@ -1,5 +1,5 @@
 <!doctype html><meta charset="utf-8">
-<!-- Frame + headline around a REAL emulator capture (store-assets/raw/N-*.png). Open with ?n=1..8 and screenshot at 1080x1920. -->
+<!-- Frame + headline around a REAL emulator capture (store-assets/screenshots-2.1.0-raw/*.png). Open with ?n=1..6 and screenshot at 1080x1920. -->
 <style>
 @font-face{font-family:SG;src:url(space_grotesk.ttf);font-weight:300 700}
 html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#070B14}
@@ -11,8 +11,8 @@ h1{position:absolute;left:60px;right:60px;top:92px;margin:0;font-size:68px;line-
 </style>
 <div class="glow"></div><h1 id="h"></h1><div class="phone"><img id="i"></div>
 <script>
-const T={1:["Private DNS in one tap","1-home"],2:["Pick a trusted provider","2-providers"],3:["Profiles for every need","3-profiles"],4:["Find the fastest DNS","4-speed"],5:["Check your DNS health","5-health"],6:["Add your own DNS","6-custom"],7:["Pause when you need to","7-paused"],8:["12 languages, dark & light","8-arabic-light"]};
+const T={1:["Set Private DNS in a few taps","home-private-dns-on"],2:["Easy Private DNS setup","providers-helper"],3:["Find the fastest DNS","speed-winner"],4:["Copy trusted provider hostnames","providers-list"],5:["Check your DNS health","health"],6:["Dark, light & 12 languages","settings"]};
 const n=new URLSearchParams(location.search).get("n")||"1";
 document.getElementById("h").textContent=T[n][0];
-document.getElementById("i").src="raw/"+T[n][1]+".png";
+document.getElementById("i").src="screenshots-2.1.0-raw/"+T[n][1]+".png";
 </script>

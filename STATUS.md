@@ -22,7 +22,7 @@
 - Physical phone, Android 8 (API 26-27) and 9-13 images, Private DNS "Automatic" state visually, strict-mode private DNS failure, non-English locales visually (RTL ar/fa), tablet/landscape, TalkBack, 200% font, clipboard toast on API < 33.
 - Copy button was not tap-verified on the emulator (code path only).
 - Baseline profile (`baseline-prof.txt`) not regenerated; it may still list deleted classes (harmless).
-- Store screenshots in `store-assets/screenshots/` and the feature graphic are the 2.0.0 art and still show Connect/VPN UI: they MUST be replaced before Production upload. Raw 1080x2400 captures of the new UI are in `store-assets/screenshots-2.1.0-raw/` (Play needs a max 2:1 ratio, so they need framing/cropping). `store-assets/vpn-declaration/` is obsolete.
+- Store screenshots `store-assets/screenshots/1..6.png` (1080x1920) and `feature-graphic-1024x500.png` were rebuilt for 2.1.0 from real emulator captures (no VPN/Connect UI). Raw captures in `store-assets/screenshots-2.1.0-raw/`, captions in `store-assets/CAPTIONS.md`. The obsolete `store-assets/vpn-declaration/` was deleted. Still to upload in Play Console.
 - Non-English listing and string translations are machine-written, no native review.
 - No push, no CI run, no signed AAB. Play Console was not touched.
 
