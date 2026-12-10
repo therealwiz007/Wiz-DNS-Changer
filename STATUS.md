@@ -1,4 +1,32 @@
-# Wiz DNS Changer — STATUS
+# Wiz DNS — STATUS
+
+## 2.1.0 VPN removal (Sonnet, 2026-12-10) — branch `fix/remove-vpn-2.1.0` (not pushed, not merged)
+
+**Why:** Google Play flagged 2.0.0 under its VpnService policy (a DNS-only local VPN is not an allowed VPN use) and the user unpublished the app. Decision: remove the VPN entirely. The app is now a DNS speed test plus a Private DNS helper.
+
+**What changed**
+- Deleted: `vpn/` (DnsVpnService, IpPacket, DnsTileService, DnsWidget, VpnState), `ui/ConnectButton.kt`, `ui/SessionStats.kt`, `ui/Haptics.kt`, `dns/CustomDns.kt`, widget layout/xml/drawable, notification icon, `IpPacketTest`, `CustomDnsTest`. Gone: connect/disconnect, pause alarm, Always-on handling, tile, widget, notification, custom DoH slot, auto-connect, session stats.
+- Manifest: only `INTERNET` and `ACCESS_NETWORK_STATE`. No `<service>`, `<receiver>`, `BIND_VPN_SERVICE`, `FOREGROUND_SERVICE*`, `POST_NOTIFICATIONS`. Launcher label is now "Wiz DNS" (was "DNS Changer").
+- New Private DNS helper (`ui/PrivateDnsUi.kt`, Providers tab, Home card, Speed winner card): DoT hostname per provider + Copy + "Open Private DNS settings" (PRIVATE_DNS_SETTINGS, NETWORK_AND_INTERNET_SETTINGS, WIRELESS, SETTINGS, all try/catch) + 3 steps.
+- Home reads `LinkProperties.isPrivateDnsActive/privateDnsServerName` (API 28+; "Not available on this Android version" below), shows off / automatic / hostname and whether it matches a built-in provider (`Providers.matchHost`, incl. `1dot1dot1dot1.cloudflare-dns.com`). Network card and Health use the same source.
+- Speed "Use fastest" winner card now shows hostname, Copy, Open settings, and selects the provider for Home.
+- Strings: VPN/connect/protected/pause wording removed in all 12 locales (25 new/changed strings, machine translation). Privacy policy (both copies), index.html, README, store listing (20 locale folders) rewritten; title "Wiz DNS: Private DNS & Speed" (28), release notes `store-assets/listing/release-notes-2.1.0.txt`.
+- Version 2.1.0 (versionCode 4). Ads unchanged (`AdsSetup.ENABLED=false`, no ad SDK); `AdsSetup` no-ad screen list and `AdsSetupTest` updated (removed "consent", "privatedns").
+
+**Verified**
+- `gradle :app:testDebugUnitTest :app:assembleRelease` (Gradle 8.11.1, online, ANDROID_HOME=`C:/Users/theaa/tools/sdk`): PASS. 61 tests, 0 failures (includes live DoH tests on all 5 providers).
+- Release R8 APK (unsigned) 1,429,424 bytes (1.36 MB; 2.0.0 was 1.74 MB). `aapt2 dump permissions` = INTERNET, ACCESS_NETWORK_STATE (+ AndroidX `DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`). Merged release manifest has 0 matches for VpnService / BIND_VPN / FOREGROUND / QS_TILE / appwidget / POST_NOTIFICATIONS.
+- Emulator `wiz35` (API 35), release build re-signed with the debug key: onboarding, Home with Private DNS off and with `private_dns_mode=hostname` + `one.one.one.one` (headline "Private DNS is on", "Cloudflare · one.one.one.one", Network card Resolver = Cloudflare), Providers (steps, hostnames, Copy), Speed test (all 5 answered, Cloudflare 28 ms winner with hostname/Copy/Open), Health 3/3, Settings; "Open Private DNS settings" opened Settings > Network & internet (fallback; `PRIVATE_DNS_SETTINGS` is not handled on this image). No FATAL EXCEPTION in logcat.
+
+**NOT TESTED / NOT DONE**
+- Physical phone, Android 8 (API 26-27) and 9-13 images, Private DNS "Automatic" state visually, strict-mode private DNS failure, non-English locales visually (RTL ar/fa), tablet/landscape, TalkBack, 200% font, clipboard toast on API < 33.
+- Copy button was not tap-verified on the emulator (code path only).
+- Baseline profile (`baseline-prof.txt`) not regenerated; it may still list deleted classes (harmless).
+- Store screenshots in `store-assets/screenshots/` and the feature graphic are the 2.0.0 art and still show Connect/VPN UI: they MUST be replaced before Production upload. Raw 1080x2400 captures of the new UI are in `store-assets/screenshots-2.1.0-raw/` (Play needs a max 2:1 ratio, so they need framing/cropping). `store-assets/vpn-declaration/` is obsolete.
+- Non-English listing and string translations are machine-written, no native review.
+- No push, no CI run, no signed AAB. Play Console was not touched.
+
+---
 
 ## 2.0.0 redesign (Sonnet, 2026-11-26) — branch `redesign/wiz-dns-v2.0.0`
 

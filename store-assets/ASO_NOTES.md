@@ -1,4 +1,10 @@
-# ASO notes: Wiz DNS Changer (Production 2.0.0 (3))
+# ASO notes: Wiz DNS (2.1.0 (4); history below is the 2.0.0 research)
+
+**2.1.0 update:** the VPN is gone and the app only helps the user set Android's Private DNS, so the listing no longer says it changes DNS. Title is now `Wiz DNS: Private DNS & Speed` (28/30). "DNS changer" is dropped from title, short, full text and launcher label. Short: "Test DNS speed and set up Android Private DNS in a few taps. No root." Words VPN, connect, protect and pause are not used anywhere in the listing.
+
+---
+
+# 2.0.0 notes (superseded)
 
 Research date 2026-12-09 (Play search pages via the built-in browser, `gl=US` plus `gl=IN` and `hl=hi`, and local-language terms). Re-check date: **2027-01-08**.
 Time-boxed (about 30 min). The search page shows title, developer, rating and (for the first hit only) short line and installs, so rival short descriptions and install counts were NOT collected for most apps.
