@@ -12,8 +12,8 @@ android {
         applicationId = "com.wizlabs.dnschanger"
         minSdk = 26
         targetSdk = 36
-        versionCode = 5
-        versionName = "2.1.1"
+        versionCode = 6
+        versionName = "2.1.2"
         resourceConfigurations += listOf("en", "es", "pt-rBR", "in", "hi", "ar", "ru", "tr", "vi", "fr", "de", "fa")
     }
 
