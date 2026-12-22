@@ -155,3 +155,10 @@ Not tested: no unit test for the oversized body (MockWebServer not in offline ca
 - Pending (user): test the widget and Doze auto-resume on the phone (see Not verified).
 - All work committed and pushed.
 - Blocked: none.
+
+## KPIs 2026-12-22 (Haiku pull)
+
+| Date | Production (live) | Alpha / closed | Review / publishing | Installs 28 d (card) | Device acq. 28 d | Conversion 90 d | Avg rating | Crash | ANR | Vitals recs | Gaps |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 2026-12-22 | live version not read; Production Active, 8 active devices (dashboard) | not read | REJECTED: Some recent changes were rejected; 11 changes unsubmitted incl. Production 5 (2.1.1) start full rollout; not submitted | 6 | 6 | 85.71 % | n/a | n/a | n/a | no data | do not submit without policy check |
+

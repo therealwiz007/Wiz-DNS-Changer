@@ -75,3 +75,113 @@ Date: 2026-11-26. Branch: redesign/wiz-dns-v2.0.0. Merged to main (fast-forward)
 - Warnings: 1 — native code without debug symbols (non-blocking; symbol file not uploaded).
 - Publishing overview: "Submit 24 changes for review" > "Send changes for review" clicked (24 changes: release 3 (2.0.0) full rollout, 2 country changes, VPN declaration update, store listing and translations).
 - Status seen after send: "Changes in review" with "Running quick checks ... Up to 14 minutes remaining. Changes will be sent for review as soon as checks complete successfully." Google review has NOT started yet; final review outcome not known.
+
+## 2026-12-10 — 2.1.0 Production release (partial, stopped before submission)
+
+Status: NOT SUBMITTED. Nothing sent for review, availability not changed.
+
+### What was done
+- Production > Create release (Releases tab): uploaded `D:\Claude Code\Wiz-DNS-Changer\dist\ci\run-48554300121\Wiz DNS Changer (2.1.0) AAB\Wiz DNS Changer (2.1.0).aab`. Play showed version `4 (2.1.0)`, Target SDK 36, API levels 26+. Release name `4 (2.1.0)`.
+- The previous bundle `3 (2.0.0)` is listed under "Not Included" (not carried into the release).
+- Release notes: pasted 20 `<locale>...</locale>` blocks from `store-assets/listing/<locale>/release_notes.txt` (en-US first, then the rest in file order). Play's per-locale counter was not read back (NOT VERIFIED). Text was set with the form tool, not typed.
+- Countries: not changed in the release step.
+- Clicked Save on the Review step. Play showed the modal: "Your change has been saved. To send it to Google for review, go to Publishing overview." Not sent.
+- VPN service declaration: opened and inspected, then discarded my own unsaved edits. Nothing saved (see below).
+
+### Play statuses and messages seen (verbatim)
+- Policy status / Publishing overview banner: "Some recent changes were rejected" / "Some changes that you recently sent for review were rejected by Google. Fix the issues and make sure that your app meets all policy requirements before sending changes for review again."
+- Publishing overview: "Managed publishing off"; "Last published on November 26, 2026"; button "Submit 25 changes for review" (not clicked).
+- Quick checks: "Running quick checks for commonly found issues" ("Up to 14 minutes remaining" at time of check).
+- Production track summary: "Active • Release 3 (2.0.0) rejected • 178 countries / regions • 17 installs".
+- Release review warning (only one, for version code 4): "This App Bundle contains native code, and you've not uploaded debug symbols. We recommend you upload a symbol file to make your crashes and ANRs easier to analyze and debug. Learn More"
+- App content > Need attention: "You're all caught up. See completed declarations on the Actioned tab. Any policy declarations that you need to complete in the future will be shown here."
+- App content > Actioned: "11 actioned declarations". VPN service: "Ready to send for review", last edited Dec 9, 2026.
+
+### Pending changes found in "Changes not yet submitted for review" (NOT created by this session, NOT approved)
+Publishing overview lists 25 changes. Submitting them all would send more than the 2.1.0 release. Items seen:
+- Production: `4 (2.1.0)` "Start full rollout" (this release).
+- Production: Countries / regions "Add 177 countries / regions: Albania, Algeria, and 175 more" (Affects other tracks; expanded: "The following tracks will be updated because they already share country targeting with production: Open testing").
+- Production: Countries / regions "Add rest of world" (Affects other tracks).
+- Closed testing - Alpha: Testers "Remove 2 Google Groups: aitricker-testers@googlegroups.com, testers-community@googlegroups.com".
+- Store listings: several "Add language" entries, e.g. Arabic – ar "Provided app name (Wiz DNS Changer: DNS خاص)" and English (Australia) – en-AU "Provided app name (Wiz DNS Changer: Private DNS)". The old-name wording suggests stale drafts. Not all 25 were read.
+- The pending 2.0.0 "Start full rollout" seen earlier is gone; only the 2.1.0 start remains in Production.
+
+### App content > VPN service (NOT CHANGED)
+- Saved state: "Your app uses android.permission.BIND_VPN_SERVICE which has been declared". Core purpose: Yes. General VPN service: No. Video instructions: https://youtu.be/_aDexAmVWos. Data collection: No. Monetization: No.
+- Required by the corrections: say the app does NOT use VpnService. I set Core purpose to "No" and checked "None of the above" for permitted functionality, then saved nothing: Save stayed disabled, and the demo-video field (which describes VPN use) still appeared. I discarded the edits ("Changes discarded").
+- Open question for the user: is it OK to answer "No" / "None of the above" and to remove or replace the demo video (the video field is required by the form)?
+
+### Not done
+- Step 3 Main store listing (20 locales, title/short/full) and graphics (screenshots 1-6, feature graphic): NOT DONE.
+- Step 5 Data safety: NOT CHECKED.
+- Step 6 "Send changes for review": NOT DONE (blocked by the pending changes above and the VPN declaration).
+- Step 7 App availability (un-unpublish, same countries as before): NOT DONE.
+
+### NOT VERIFIED
+- Release notes counter per locale in Play (COUNTS.md UTF-16 limits are 343-476 for all locales; raw byte counts of the files are higher, which is not the Play limit).
+- Whether the country additions are the availability restore or an unrelated change.
+- Whether the VPN declaration needs video or a different answer in 2.1.0.
+- Policy status detail text (the Policy status page was loading when checked).
+
+### Continuation 2026-12-10 (coordinator follow-up, steps A-F)
+
+Still NOT SUBMITTED. Nothing sent for review. No testers, countries or track settings changed. Nothing reverted (including the Alpha tester-group removal).
+
+A) Closed testing - Alpha new release: PASS (saved, not submitted)
+- Track id 4700960242962022007. Created release 4 with the SAME bundle `4 (2.1.0)` via Add from library (library showed 4 (2.1.0), 2 (1.1.0), 1 (1.0.0)). Not uploaded again.
+- Previous-release section: "Not Included: 3 (2.0.0)".
+- Release name `4 (2.1.0)`. Release notes: same 20 tagged blocks as Production.
+- Review step: "We found some problems with your release", "1 Warning" (not expanded, NOT VERIFIED).
+- Clicked Save: modal "Your change has been saved. To send it to Google for review, go to Publishing overview." Dismissed with Not now.
+- Before: Alpha "Rollout halted at 100% on Dec 10. New users will get your previous release 1.1.0 (2)." Track summary "Release halted (3 (2.0.0))", "178 countries / regions". 1.1.0 (2) "Available to testers on Google Play".
+
+B) Other tracks: PASS (read-only)
+- Dashboard "Test tracks": Open testing "Inactive"; Closed testing "Active - 1 track"; Internal testing "Inactive".
+- Releases overview bundles: 4 = "Active"; 3 = "Inactive"; 2 = "Inactive"; 1 = "Inactive".
+- Latest releases: 4 (2.1.0) Production "Full rollout" (Dec 10, 6:54 PM, 178 of 178); 3 (2.0.0) Production "Release not approved" (Dec 9); 3 (2.0.0) Closed testing - Alpha "Rollout halted" (Dec 10, 6:08 PM); 1.1.0 (2) Closed testing - Alpha "Available to testers on Google Play" (Nov 23).
+- Not verified: Open and Internal track detail pages were not opened; status taken from the dashboard and bundle list.
+
+C) App content > VPN service: NOT CHANGED (re-read only)
+- "Your app uses android.permission.BIND_VPN_SERVICE which has been declared". Core purpose: Yes. General VPN service: No. Save: disabled (no unsaved edits). Still stale.
+
+D) Main store listing en-US: PARTIAL, BLOCKED ON GRAPHICS
+- Text saved with "Save as draft" ("Draft saved"). Verified on reload: App name "Wiz DNS: Private DNS & Speed" (28/30); Short description "Test DNS speed and set up Android Private DNS in a few taps. No root." (69/80); Full description "2225 / 4000".
+- Phone screenshots: removed all 8 old ones (1.png..8.png) via their remove controls. Upload of new 1.png..6.png: NOT DONE. Asset-library Upload button is a submit button and the Phone-assets drop zone has no file input; file_upload refused both. Play now shows "Upload at least 2 phone or tablet screenshots", so the en-US listing is invalid until screenshots are uploaded. Do NOT restore the old VPN-era screenshots from the asset library.
+- Feature graphic: NOT replaced (old feature-graphic-1024x500.png still present; upload blocked as above).
+
+E) Translations: NOT DONE (19 locales). Title, short and full were not edited for ar, en-AU, en-CA, en-GB, en-IN, fr-CA, fr-FR, de-DE, hi-IN, id, fa, pt-BR, pt-PT, ru-RU, es-419, es-ES, es-US, tr-TR, vi. Direct URL .../store-listings/<tag>/edit fails with "An unexpected error has occurred (46031813)"; the locale editor is reached via "Next language" from the default listing.
+
+F) Publishing overview: read verbatim. Header "Changes not yet submitted for review", button "Submit 26 changes for review" (NOT clicked). Rows:
+- Production: "4 (2.1.0)" - "Start full rollout"
+- Production: Countries / regions - "Add 177 countries / regions: Albania, Algeria, and 175 more" - "Affects other tracks" (expanded: "The following tracks will be updated because they already share country targeting with production: Open testing")
+- Production: Countries / regions - "Add rest of world" - "Affects other tracks"
+- Closed testing - Alpha: "4 (2.1.0)" - "Start full rollout" (from step A)
+- Closed testing - Alpha: Testers - "Remove 2 Google Groups: aitricker-testers@googlegroups.com, testers-community@googlegroups.com" (NOT reverted)
+- Store listings (default-listing rows, "Default store listing"):
+  - Arabic - ar: "Add language. Provided app name (Wiz DNS Changer: DNS خاص), and all other required information."
+  - English (Australia) - en-AU: "Add language. Provided app name (Wiz DNS Changer: Private DNS), and all other required information."
+  - English (Canada) - en-CA: same wording as en-AU
+  - English (United Kingdom) - en-GB: same wording
+  - English - en-IN: same wording
+  - Spanish (Latin America) - es-419: "Add language. Provided app name (Wiz DNS Changer: DNS privado), and all other required information."
+  - Spanish (Spain) - es-ES: same as es-419
+  - Spanish (United States) - es-US: same as es-419
+  - Portuguese (Brazil) - pt-BR: same as es-419
+  - Portuguese (Portugal) - pt-PT: same as es-419
+  - French (Canada) - fr-CA: "Add language. Provided app name (Wiz DNS Changer: DNS privé), and all other required information."
+  - French (France) - fr-FR: same as fr-CA
+  - German - de-DE: "Add language. Provided app name (Wiz DNS Changer: Privates DNS), and all other required information."
+  - Hindi - hi-IN: "Add language. Provided app name (Wiz DNS Changer: प्राइवेट DNS), and all other required information."
+  - Indonesian - id: "Add language. Provided app name (Wiz DNS Changer: DNS pribadi), and all other required information."
+  - Persian - fa: "Add language. Provided app name (Wiz DNS Changer: DNS خصوصی), and all other required information."
+  - Russian - ru-RU: "Add language. Provided app name (Wiz DNS Changer: Частный DNS), and all other required information."
+  - Turkish - tr-TR: "Add language. Provided app name (Wiz DNS Changer: Özel DNS), and all other required information."
+  - Vietnamese - vi: "Add language. Provided app name (Wiz DNS Changer: DNS riêng tư), and all other required information."
+  - English (United States) - en-US: "Change short description to 'Change DNS, no root. DNS over HTTPS, speed test, ad & family filters.'" (STALE row: the saved short description is the 2.1.0 text, see D. Re-check after reload.)
+  - English (United States) - en-US: "Change full description" (row has no preview text; saved full description is 2.1.0 text, see D.)
+- "What you've told us": "App content: 'VPN service' declaration updated" (this is the page's own note, not verified against the declaration in C).
+
+Summary for the main session
+- Blockers for submission: en-US has no phone screenshots (upload blocked); feature graphic not replaced; 19 translations still have old "Wiz DNS Changer" names and VPN-era text; VPN service declaration still says BIND_VPN_SERVICE / Core purpose Yes; pending country additions and Alpha tester-group removal still pending.
+- Needs a decision: whether the 177-country and rest-of-world rows are the availability restore; whether the Alpha tester-group removal stays; whether the VPN declaration answers can be changed (No / "None of the above", and the required demo video).
+- Not done: E (translations), D graphics, F already read; no submission; no availability change.
